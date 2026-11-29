@@ -114,6 +114,12 @@ Every newly proposed candidate must state:
 
 Novelty, popularity, leaderboard position, availability, or a new paper/repository is not by itself a valid research delta.
 
+## External grounding before original research
+
+At a new or materially changed research question, after resolving the existing owner and evidence gap, perform a targeted search of publicly accessible primary papers and relevant GitHub/open-source implementations before designing an original experiment. Include engineering practice notes, replication studies, negative results, and known failure boundaries when informative. A new project without maintained evidence starts from its design goal and uncertainty; do not invent an internal research history.
+
+Compare the strongest relevant methods and actual implementations against the proposed claim, experimental conditions, and available native capabilities. Identify what is already established, what can be directly reused, what is only analogous, and what remains worth measuring. Read claim-bearing text and inspect actual code when implementation reuse or behavior is asserted; distinguish availability from verified execution. An external result may be sufficient to choose STOP without a new experiment. Do not run a broad systematic review by default, require a particular provider, or repeat the intake for an unchanged frozen experiment. If relevant search access is unavailable, or no comparable evidence is found, record that limitation rather than infer novelty. Retain only decision-relevant citations, code identities, and claim boundaries in the existing owner under the retention rule below.
+
 ### Literature intake qualification
 
 When an external paper is being considered for a maintained research program, do not equate topical relevance with research value. First qualify whether the paper can create a defensible change in the current research state: challenge or support an active hypothesis, introduce a materially new mechanism, change an experiment or gate, supply missing evidence, or alter the next research action. Use `literature-qualification.md` for the bounded `ResearchCatalystAssessment` contract and depth-of-reading policy. Use `scholar-catalyst-benchmark.md` only when evaluating or benchmarking this qualification behavior against ScholarCatalyst-style positive versus topical-hard-negative cases.

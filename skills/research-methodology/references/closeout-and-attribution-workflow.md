@@ -41,6 +41,21 @@ Use `UNRESOLVED` when intervals, reference quality, support, or confounds preven
 
 A terminal experiment does not authorize implementation, admission, activation, deployment, or another experiment. Those remain owned by the destination workflow.
 
+## External grounding at a research wall
+
+A material negative/null result, unexpected tradeoff, recurring failure, or failed assumption that changes the research frontier triggers a second targeted search **before recommending an adaptation or successor experiment**. This is not another authoring census or a reason to interrupt a frozen run. First preserve and localize the actual observation; distinguish apparatus/transport failure from a valid scientific negative. Routine operational faults stay with their ordinary debugging owner unless they materially change a research claim.
+
+Search public papers, replication and negative-result reports, engineering notes, and relevant GitHub/open-source code using the observed failure mechanism, affected stage, comparator, and conditions, not just the original topic or preferred remedy. Ask:
+
+- Has the same phenomenon been independently observed, or does a stronger counterexample contradict our explanation?
+- What mechanism and boundary conditions were actually measured (data, model, representation, budget, implementation, evaluation)?
+- Were proposed remedies tested against adequate controls, and where did they fail?
+- Does this evidence corroborate the local observation, merely suggest an analogy, or identify a different unresolved cause?
+
+Compare original claim-bearing evidence and implementation where available. Treat shared assumptions, shared datasets, overlapping authorship and weak controls as limits on independent corroboration. External agreement can strengthen a diagnosis, but cannot establish local causality, qualify a changed implementation or erase a negative result. Lack of a match is not proof of novelty or a reason to keep experimenting. If search is unavailable, state what remains unverified.
+
+Use the search to eliminate redundant trials, refine the smallest remaining uncertainty, or STOP. Record the relevant references, condition/mechanism match or mismatch, and decision in the existing research owner; no extra checklist, report, approval gate, retrospective protocol change or automatic rerun. A wall can be a useful terminal result. This checkpoint is more targeted than the initial literature intake because concrete observed evidence now constrains the search.
+
 ## One-next-question-or-stop rule
 
 After closeout:

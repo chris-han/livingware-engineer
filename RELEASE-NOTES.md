@@ -1,3 +1,10 @@
+# 6.17.8 (2026-11-29)
+
+- Add dual external grounding to `research-methodology`: search public research and open implementations before original experiments; at material negative/null results, tradeoffs or recurring research failures, search for independently observed failures, explanations, boundary conditions, tested remedies and contradictions before adapting.
+- Preserve the existing-evidence-first law, frozen experiment integrity, proportionate research effort and zero-or-one-next-question-or-STOP rule. No new skill, mandatory report, automatic rerun or project-specific dependency.
+- Motivation: observed research sessions in a consuming project, where post-result literature comparison exposed known context-selection tradeoffs and a previously untested reader interaction. This is owner-directed methodology refinement, not measured generalized behavior improvement.
+- Qualification: affected source contract and distribution version consistency checked; live skill activation, behavioral pressure testing and measured cost/quality improvements remain unverified.
+
 # 6.17.7 (2026-11-29)
 
 - Batch mechanical renames in `executing-plans`. Coordinate routes and callers that ship together, account for values that outlive the change, and use one residual review with focused regressions.

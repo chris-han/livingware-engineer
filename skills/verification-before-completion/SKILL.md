@@ -1,6 +1,6 @@
 ---
 name: verification-before-completion
-description: Use at an imminent final goal, integration, merge or release claim when evidence sufficiency needs checking. Do not preload during implementation or invoke for routine task/test progress.
+description: Use at imminent delivery, final-goal, integration, merge or release claims for software and non-code artifacts (presentations, documents, reports, spreadsheets, designs) when acceptance evidence needs checking. Do not preload during implementation or invoke for routine progress.
 ---
 
 # Verification Before Completion
@@ -10,6 +10,16 @@ description: Use at an imminent final goal, integration, merge or release claim 
 1. Name the claim and read the latest checkpoint plus relevant change. Reuse existing assertions/results when their relevant source, configuration, dependencies, fixtures, environment and acceptance contract still apply. Inspect only missing, failed, changed or uncertain coverage; read original requirements when coverage is absent, ambiguous or changed.
 2. Apply [Verification Impact Analysis](../../docs/verification-impact-analysis-v1.md#goal-level-e2e-task-level-focused-verification). Tasks use focused tests. Required UI E2E runs once as a consolidated campaign after all implementation tasks are integration-ready, before goal completion; consume that result here. Do not restart it for a skill transition or unchanged merge. Rerun only failed or invalidated paths unless wider impact is demonstrated.
 3. Check the actual assertions and outcomes, not just a green command or another agent's claim. A required connected UI journey starts in the real UI and proves effects through real internal components. Keep unverified conditions visible; never infer PASS from mocks, labels or screenshots alone. If an accepted behavioral-spec delta is in scope, check only the changed claims against applicable existing evidence and confirm the authoritative owner reflects the authorized final behavior. Fill a genuine evidence gap with the smallest affected check; do not require a separate spec audit, traceability matrix, report, or E2E solely for spec synchronization.
+
+## Deliverable acceptance — all production work
+
+**Local correctness ≠ integrated correctness ≠ user acceptance.** Use the intended user, job, deliverable and usage context from the authoritative requirements. At final acceptance, consider three distinct evidence layers:
+
+- **Unit verification:** individual elements meet applicable correctness and domain constraints.
+- **Integration verification:** assembled elements work together; check peer groups, shared contracts, cross-element consistency and whole-artifact coherence.
+- **User acceptance testing (UAT):** exercise or inspect the actual integrated deliverable in its intended use, against the user's goal and observable acceptance criteria. Use a bounded reviewer-perspective acceptance pass for static artifacts when actual user participation is not required. Record it as agent-performed UAT, not human acceptance or measured benefit.
+
+A local correction must preserve global consistency: verify the repaired element, affected peer group, containing composition and impacted deliverable relationships. Select only the smallest relevant checks, reuse valid evidence, and avoid repeating an existing E2E or domain review under a new label. These are evidence layers, not three mandatory separate test campaigns. Use domain skills for concrete criteria and the [deliverable acceptance examples](references/detailed-playbook.md#deliverable-acceptance-across-production-work) when needed. Do not invent user approval gates, reports or tests unrelated to the claim. Required actual human acceptance remains unverified until observed.
 
 ## Plan completion gate
 

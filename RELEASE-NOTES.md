@@ -1,3 +1,10 @@
+# 6.17.9 (2026-11-29)
+
+- Extend the existing `research-methodology` skill with experimental apparatus fidelity: protocol-to-apparatus conformance of actual assembled tasks, interventions, measurement, resource feasibility and execution before decisive inference.
+- Use proportionate tiered evaluation, conditional oracle/headroom checks, bounded apparatus repair distinct from scientific falsification, and risk-proportionate evidence-to-claim review. Preserve protected evidence, comparable measurements, dual external grounding and MVL STOP. No mandatory pilot campaign, additional approval, reviewer model, report or new skill.
+- Motivation: two observed apparatus failures in a consuming R&D project (truncated output and mismatched task/source semantics), corroborated by inspected ResearchAgentLab failure cases; mechanisms drawn from The Agentic Researcher, RE-experiment and ARIS, with source/scope limitations in the existing references. No external framework adoption or claim of measured improvement.
+- Qualification: affected static source contract, reference links and distribution version consistency checked. Live pressure testing, installed-plugin activation and generalized behavior improvement remain unverified.
+
 # 6.17.8 (2026-11-29)
 
 - Add dual external grounding to `research-methodology`: search public research and open implementations before original experiments; at material negative/null results, tradeoffs or recurring research failures, search for independently observed failures, explanations, boundary conditions, tested remedies and contradictions before adapting.

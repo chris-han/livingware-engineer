@@ -41,6 +41,18 @@ Use `UNRESOLVED` when intervals, reference quality, support, or confounds preven
 
 A terminal experiment does not authorize implementation, admission, activation, deployment, or another experiment. Those remain owned by the destination workflow.
 
+## Apparatus failure versus scientific failure
+
+A failure of protocol-to-apparatus conformance, implementation, data/reference integrity, resource delivery or measurement may invalidate an observation without testing the intended hypothesis. Preserve the actual inputs, failure boundary, consumed resources, valid partial evidence and invalid denominators. Do not count a successful but wrong-task run as a scientific negative, or erase an invalid run after repair.
+
+When the defect is concrete and narrowly repairable, isolate it with the smallest reproducer or conformance check, retain the original result, and propose only a bounded corrected run if the research question still warrants it and authorization/budget permit. Preserve the intended scientific protocol and unaffected controls. Version any changed measurement basis; if comparison cannot be restored, say so. Reusing exposed materials can be appropriate for explicitly labeled development diagnosis, not independent confirmation. Do not use prior answers to tune a purportedly apparatus-only repair. A valid negative/null or unexplained consequential pattern instead informs hypothesis refinement via external grounding below; do not repeatedly repair a correct apparatus to obtain the preferred result.
+
+## Risk-proportionate evidence-to-claim review
+
+Before accepting a consequential research claim, trace it back to the actual task/condition, evidence receipts and reduction/measurement path, not just a summary, manuscript, PASS label or aggregate score. Verify that cited results exist, correspond to the declared comparison and support the claim's scope; distinguish measured, inferred, invalid and unmeasured effects. Use deterministic evidence checks and targeted raw-input/output inspection first. Where residual methodological judgment risk justifies the cost (e.g., consequential claims, disputed validity or confounded comparisons), seek a fresh-context critical review, optionally another model family or an independent qualified reviewer. Keep provenance, actual reviewer independence and the limitations of model review explicit. A different model does not by itself establish scientific independence or validity. Do not mandate cross-model review for every MVL, create parallel audit ledgers, repeat equivalent checks, or require a separate report. A review may narrow a claim or justify STOP without new execution.
+
+Precedent: [ARIS experiment-audit](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep/blob/0a6382cd10d4507d9b5ae60b6884fbd6a15c8ece/skills/experiment-audit/SKILL.md) and [result-to-claim](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep/blob/0a6382cd10d4507d9b5ae60b6884fbd6a15c8ece/skills/result-to-claim/SKILL.md) inspect raw artifacts and verify claim/evidence correspondence. Borrow the mechanism selectively; their broader review framework and performance are not qualified here.
+
 ## External grounding at a research wall
 
 A material negative/null result, unexpected tradeoff, recurring failure, or failed assumption that changes the research frontier triggers a second targeted search **before recommending an adaptation or successor experiment**. This is not another authoring census or a reason to interrupt a frozen run. First preserve and localize the actual observation; distinguish apparatus/transport failure from a valid scientific negative. Routine operational faults stay with their ordinary debugging owner unless they materially change a research claim.

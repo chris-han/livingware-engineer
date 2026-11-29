@@ -50,6 +50,41 @@ A research experiment is eligible only when all are true:
 
 Prefer the smallest experiment that can produce the first defensible decision-changing insight.
 
+## Apparatus qualification and tiered evaluation
+
+### Protocol-to-apparatus conformance
+
+The existing scientific protocol owns the intended task, conditions, measurement, evidence basis and decision rule. Freeze that basis before decisive evaluation; construct the apparatus from it instead of allowing generated code, task templates, defaults or setup scripts to independently redefine the science. Use one authoritative value for shared parameters and task objectives where practical. A protocol hash, successful compile, passing syntax/schema checks, or reproducible replay alone does not establish scientific conformance.
+
+Before consuming decisive resources, inspect the real assembled path that will produce and reduce evidence. Qualify only dimensions material to the current claim:
+
+- **Semantic fidelity:** compare the actual fully rendered task/input (including inherited instructions, substitutions, data/source scope and any system/tool context) with the scientific objective and evaluation construct; inspect each materially different template/condition. A prompt about the wrong task can execute perfectly and invalidate the comparison.
+- **Intervention fidelity:** check actual conditions, assignment/order/counterbalancing where relevant, baseline parity and the intended changed factors; declared factorial interactions are valid interventions, not a requirement to change exactly one variable in every experiment.
+- **Measurement fidelity:** check the actual observation-to-score path, output schema, reference, denominator, invalid/abstention handling and discriminating controls. Exercise a cheap known-positive/negative or boundary fixture when it can detect a real measurement error; a successful parser or valid metric name does not establish that it measures the intended construct.
+- **Resource feasibility:** verify the actual input/output capacities, time, hardware, tool access and cost constraints can support the intended evidence. Consider truncation, incomplete output and failure classification. A nominally valid budget does not prove a complete answer will fit.
+- **Execution fidelity:** verify the intended real model/system, data/version, configuration, entrypoint and result capture. Do not substitute a mocked or reduced setup for the claim-bearing path.
+
+Reuse verified apparatus, unchanged invariants and existing tests. Inspect one representative actual rendered case per materially distinct path plus targeted contrasts needed to detect meaningful divergence. Prefer construction from authoritative protocol values, deterministic comparisons, offline dry runs and existing checks over new infrastructure. Record the minimum useful result in the existing experiment owner. Repair a conformance defect before decisive execution or state the precise unresolved validity limit; this is a scientific eligibility decision, not an additional human approval ceremony.
+
+### Tiered evaluation: qualify, observe signal, qualify the claim
+
+Spend resources progressively, with tiers selected by the intended claim:
+
+1. **Apparatus:** cheapest sufficient static/assembled-path inspection, deterministic controls and offline replay; use one bounded real smoke/calibration only for an unresolved material live-path or resource-feasibility question.
+2. **Signal:** the smallest valid discriminating experiment. A reduced-scale run may supply exploratory evidence within that scope; do not extrapolate to a larger or materially different regime.
+3. **Claim qualification:** expand coverage, replication, scale or independent evaluation only when the intended decision/claim actually requires it. Reuse earlier valid results when their basis remains comparable; STOP at the first sufficient bounded result.
+
+These are evidence levels, not three mandatory campaigns. A small experiment can itself be decisive for a narrow development decision. Budget any calibration within the authorized scope, use development/non-protected cases, separate calibration identities/results from decisive evidence, and freeze the qualified apparatus before decisive outcomes are inspected. Do not repeatedly tune against held-out evidence or automatically retry invalid runs.
+
+### Conditional oracle bounds and opportunity checks
+
+Before optimizing an uncertain component, use an existing theoretical bound, feasible reference/oracle control, or inexpensive headroom calculation when it can distinguish a component limitation from another bottleneck or avoid an otherwise costly experiment. For example, supply known-complete evidence to isolate a reader from retrieval; an oracle with privileged labels or evidence is diagnostic, not a deployable competitor or a fair end-to-end score. A feasible reference establishes opportunity, not guaranteed model performance; an empirical oracle result is not necessarily a mathematical upper bound. Disclose privileged information and cost differences; keep hidden references out of candidate selection, and do not require a new oracle experiment when existing evidence already resolves the decision.
+
+Methodological precedents (mechanisms inspected, not dependencies or independent qualification of this skill):
+- [ResearchAgentLab, Protocol Before Code — scientific conformance](https://github.com/hncpyj/research-agent-lab/blob/abb4b90d6a8676eed4cb43480eaa2891ad6b41a9/agents/scientific_conformance.py) and [failure corpus](https://github.com/hncpyj/research-agent-lab/blob/abb4b90d6a8676eed4cb43480eaa2891ad6b41a9/research_logs/failure_corpus/README.md): protocol drift and wrong-task apparatus can survive executable checks; borrow conformance, not the full control framework. Some failures are incident records rather than controlled results.
+- Zimmer et al., [The Agentic Researcher (2026)](https://arxiv.org/abs/2603.15914), [instructions at inspected revision](https://github.com/ZIB-IOL/The-Agentic-Researcher/blob/82d1e3fec5f78863c70c015d2090b9823966e97b/INSTRUCTIONS.md): repair implementation failures, evaluate in tiers, bound attainable improvement. Adapt scale and scope to the actual claim; do not mandate full evaluation or single-factor designs.
+- [RE-experiment, execution preflight](https://github.com/Research-Equality/RE-experiment/blob/0e160fc4df711c1ef3c91eb194f62bd87acc3efa/skills/execution-preflight/SKILL.md): resource and runnable-path checks; environment readiness alone does not establish scientific validity.
+
 ## Evidence discipline
 
 Separate:

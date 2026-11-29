@@ -31,6 +31,24 @@ Keep plan disposition separate from the host goal. A predeclared negative/inconc
 
 A focused result is not full-suite success. Preserve the declared MVL's target user/job, trial inputs, technical/UX measures, feedback, justified improvement, comparable retest and stopping criterion when applicable; do not invent an MVL for maintenance. Automated clicks/screenshots cannot establish measured human benefit.
 
+## Deliverable acceptance across production work
+
+Select the evidence needed for the actual user goal, not a uniform test count. Unit and integration checks are transferable verification concepts; non-code artifacts do not need artificial test suites. UAT tests fitness for use, not merely whether the file opens or the layout looks polished. Establish the intended user, job, medium and material success criteria from the request and authoritative domain specification. Do not invent an audience or change approved content just to satisfy a checklist.
+
+| Deliverable | Unit verification | Integration verification | UAT / fitness for intended use |
+|---|---|---|---|
+| Software | Focused function/component assertions and domain invariants | Real internal components, interfaces, state and cross-boundary behavior | Actual user entry point, representative task, observable outcome; verify persistence/effects where required |
+| Presentation | Facts, numbers, individual text/diagram, typography and rendering | Peer cards, repeated roles, alignment, punctuation convention, sequence, narrative, brand and source consistency | Inspect the integrated rendered deck in audience reading or presentation mode; check whether the intended conclusion, evidence, caveats and next action are understandable without author explanations |
+| Document or report | Paragraph, calculation, citation, factual and language checks | Argument, terminology, section relationships, cross-references, tables and source agreement | Read or navigate the final artifact as the intended reader; answer its intended decision or task questions using the actual content and verify that required evidence and limitations are discoverable |
+| Spreadsheet | Formulas, inputs, types, units, number formats | References, sheet dependencies, totals, scenarios and calculation consistency | Open the workbook in a compatible calculation environment, exercise representative user inputs, and inspect resulting outputs against the intended decision; disclose recalculation or compatibility limits |
+| Design or other artifact | Individual elements, assets and applicable constraints | Composition, repeated elements, shared visual/semantic system and technical compatibility | View or exercise the final artifact in its intended context; check the requested communication or task outcome, not merely source-code or image-file validity |
+
+For a local correction, inspect the repaired element, the affected peer group, the containing composition and any impacted cross-artifact relationships. A fix that removes punctuation from one parallel card while leaving an inconsistent editorial convention in its peers has not completed integration verification. Apply consistent conventions within comparable semantic roles, preserving meaningful exceptions and the authorized edit scope. Domain rules remain with the domain owner; this example is not a universal punctuation rule.
+
+For final UAT, use the integrated candidate and one or more representative user jobs proportionate to material risk. An existing real E2E journey can supply the same evidence; do not run it twice. For static artifacts, an agent can perform a bounded reader-perspective pass using the final rendered or opened artifact; distinguish this from an observed human test. Report the actual basis and unresolved gaps, not a fabricated human approval, usability measurement or audience response. If the request requires actual stakeholder acceptance, record that requirement as pending until observed. Otherwise, do not create a human sign-off prerequisite for ordinary deliverables.
+
+For simple or tightly scoped work, the same observation may establish all relevant layers. Reuse unchanged evidence and recheck only the affected scope after repair. Retain the existing result reference, scoped verdict and material limitations; a new UAT report, matrix, workflow, script or exhaustive checklist is not required unless the user or authoritative contract requires it.
+
 ## Required artifacts and records
 
 When the requested deliverable is a human-readable evidence/research artifact, independently inspect its provenance, denominators, limitations, stopping reason and demonstrated versus unproved claims. This does not require an extra report about that inspection. Governance hashes attest to a performed review; recomputing a hash is not reviewing the changed content. Refresh only affected reviewed bindings.

@@ -1,3 +1,8 @@
+# 6.17.7 (2026-11-29)
+
+- Batch mechanical renames in `executing-plans`. Coordinate routes and callers that ship together, account for values that outlive the change, and use one residual review with focused regressions.
+- Qualification covers source contracts and distribution version consistency. Live behavior and token savings remain unmeasured.
+
 # 6.17.6 (2026-11-29)
 
 - Extend `verification-before-completion` to all production deliverables: unit verification, integration verification and user acceptance testing (UAT), including presentations, documents, reports, spreadsheets and designs.

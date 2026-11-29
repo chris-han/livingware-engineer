@@ -1,3 +1,10 @@
+# 6.17.6 (2026-11-29)
+
+- Extend `verification-before-completion` to all production deliverables: unit verification, integration verification and user acceptance testing (UAT), including presentations, documents, reports, spreadsheets and designs.
+- Require local corrections to preserve affected peer-group and deliverable consistency; use the actual integrated artifact and intended user task for acceptance. Agent-performed review is not actual human acceptance or measured user benefit.
+- Reuse valid domain verification and real E2E results; choose the smallest sufficient evidence scope. No separate UAT campaign, approval, report or new skill is required by default.
+- Qualification: GitHub source and distribution manifest consistency checked; live skill activation, behavioral pressure tests and installed-plugin execution not run. No measured usability or efficiency improvement claimed.
+
 # 6.17.5 (2026-11-25)
 
 - Make minimum sufficient change operational at design and execution decisions: additional defensive code, edge cases and verification must follow a binding requirement or credible failure mechanism on the intended path, considering consequences and existing controls.

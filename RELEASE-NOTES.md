@@ -1,3 +1,8 @@
+# 6.17.10 (2026-11-30)
+
+- Add configuration-first prerequisite recovery to `executing-plans`: reuse canonical project configuration and trusted loaders across worktrees, containers and guests; repair authorized missing prerequisites through their existing owners before requesting operator intervention.
+- Preserve scoped credential handling, verified identity/entitlements, spending limits and genuine protected boundaries. No new skill, approval gate, or mandatory preflight. Motivation: a local integration task stopped for a pre-existing account handoff despite an existing project configuration source. Static source and distribution metadata checks only; generalized behavior improvement is unverified.
+
 # 6.17.9 (2026-11-29)
 
 - Extend the existing `research-methodology` skill with experimental apparatus fidelity: protocol-to-apparatus conformance of actual assembled tasks, interventions, measurement, resource feasibility and execution before decisive inference.

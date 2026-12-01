@@ -1,3 +1,10 @@
+# 6.18.0 (2026-12-01)
+
+- Add the standalone `knowledge-engineering` methodology for discovery, source-grounded formation, minimum sufficient representation, selective formalization, knowledge application and evidence-driven evolution. Knowledge Formation is a first-class subdomain of Knowledge Engineering rather than preparation for inference.
+- Keep scientific research, requirements, design, measurement and implementation with existing owners; compose capabilities through conditional handoffs, not a mandatory meta-router or new dependencies. Separate formation quality, representation adequacy and application quality; preserve provenance, uncertainty and authority boundaries.
+- Include conditional formation, application, quality/evolution and research-foundation references, plus cross-domain qualification scenarios. Distinguish exactly computable operations, bounded semantic judgment and expansive reasoning; compile rules only where justified or required.
+- Owner-directed release. Qualification: source/link and distribution-version consistency checks only; installed skill activation, live behavioral evaluation and measured quality or efficiency gains remain unverified.
+
 # 6.17.10 (2026-11-30)
 
 - Add configuration-first prerequisite recovery to `executing-plans`: reuse canonical project configuration and trusted loaders across worktrees, containers and guests; repair authorized missing prerequisites through their existing owners before requesting operator intervention.

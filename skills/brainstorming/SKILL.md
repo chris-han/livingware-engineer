@@ -17,6 +17,8 @@ description: Use when a software/project discussion needs design decisions about
 
 ## Context, requirements and design economy
 
+When a product design depends on unresolved knowledge formation, semantic representation or evaluator-mechanism selection, use [knowledge-engineering](../knowledge-engineering/SKILL.md) for that knowledge decision; retain the resulting semantics in the existing design owner. This does not require a separate design review or a second implementation plan.
+
 Use the current goal and nearest current implementation/requirements source, not a repository-wide census by default. For material requirements ambiguity/conflict use [shared requirements contract](../requirements-clarification/references/requirements-workflow.md); do not repeat settled questions. Once a conversation turns into concrete code-level architecture, check actual source and contracts before proposing an alternative.
 
 For every meaningful proposed capability choose the least costly fitting option: **not build → reuse existing code → native/standard platform → existing dependency → qualified mature dependency → minimal custom implementation**. New dependencies need actual contract/owner, pinning, smoke checks and maintenance rationale. Preserve existing trust and product semantics.

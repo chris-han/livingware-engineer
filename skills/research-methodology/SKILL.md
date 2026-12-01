@@ -7,6 +7,8 @@ description: "Use for substantive research that must reduce uncertainty before a
 
 **Enter before substantive research reasoning or external discovery**, not merely before writing an experiment. Preserve the current research owner's design goal, state and authority. This is a research **decision/workflow**, not a literature/evaluator/statistics/operator implementation skill. Do not preload adjacent design, coding, execution, evaluation or closure skills because they may become relevant later.
 
+If the current unresolved decision is how to form, represent, formalize or apply a reusable knowledge asset rather than which scientific uncertainty to resolve, hand off the scoped evidence and limits to [knowledge-engineering](../knowledge-engineering/SKILL.md). Return to this workflow only for a material research question; do not duplicate the research owner or its evidence/closure contract.
+
 **Research law:** aim for the smallest defensible decision, one named active uncertainty at a time. Each substantive action identifies (1) design goal, (2) current unresolved question, (3) smallest discriminating evidence action and (4) how each possible outcome narrows the frontier or yields **STOP**. If the action cannot alter a named uncertainty, do not run it.
 
 ## Research routing — load only the current state

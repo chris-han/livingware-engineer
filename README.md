@@ -224,6 +224,10 @@ The discovery graph is **not an authority surface**. Project roadmaps, specifica
 
 Eligible experiments can use the conditional [unified research-service contract](skills/research-methodology/references/research-services.md) for training, inference, rollouts, evaluation, and sandbox execution through existing host adapters. It covers per-call permissions, shared budget reservation/settlement, code-mediated result reduction, evidence visibility, and optional RSI-Index-style normalized improvement; documenting the interface does not install services or establish runtime enforcement or measured benefit.
 
+## Knowledge Engineering
+
+The [knowledge-engineering skill](skills/knowledge-engineering/SKILL.md) owns the reusable knowledge lifecycle: discovery, formation, representation, selective formalization, application and evidence-driven evolution. Knowledge formation is a deliverable in its own right; descriptive knowledge need not become an executable rule. Research, knowledge engineering and software design compose according to the current unresolved decision, with complementary specialist capabilities and one authoritative owner per concern. Formation quality, representation adequacy and application quality are separate claims.
+
 ## Requirements Clarification
 
 Use [requirements-clarification](skills/requirements-clarification/SKILL.md) when stakeholder requests, PRDs, policies, rules or specifications have material gaps, ambiguities, conflicts or unresolved changes. The [shared contract](skills/requirements-clarification/references/requirements-workflow.md) preserves source requirements, separates findings from accepted dispositions, and defines recovery from the existing task/artifact owner for interrupted work. Brainstorming, planning and skill authoring reuse it; domain authority and simple default-pass paths stay intact.
@@ -446,7 +450,7 @@ Follow the [browser selection and lifecycle contract](skills/test-driven-develop
 
 ## Knowledge- and Data-Backed Features
 
-When feature performance materially depends on a knowledge or data asset, that asset belongs inside the same MVL rather than being treated as unrelated infrastructure.
+When feature performance materially depends on a knowledge or data asset, that asset belongs inside the same MVL rather than being treated as unrelated infrastructure. Use knowledge-engineering when the asset's formation, representation or application mechanism is unresolved; do not introduce a separate MVL or duplicate evidence owner.
 
 ```text
 Ground/acquire source

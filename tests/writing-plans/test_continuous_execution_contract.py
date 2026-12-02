@@ -89,10 +89,33 @@ def test_parallel_authorization_entrypoints_share_owner():
  assert "A ruling cannot expand parallel/candidate authorization or its cost limits." in subagents
 
 
+def test_resumable_execution_economy_contract():
+ planning = t("skills/writing-plans/SKILL.md")
+ executing = t("skills/executing-plans/SKILL.md")
+ verify = t("skills/verification-before-completion/SKILL.md")
+ economy = t("skills/executing-plans/references/execution-economics.md")
+ for invariant in ("current execution frontier", "do not duplicate its procedures"):
+  assert invariant in planning, invariant
+ for invariant in (
+  "read that frontier and relevant changes first",
+  "Single mutation owner",
+  "stop only the affected mutations",
+  "in-flight atomic operation reach safe closure",
+  "Do not reissue an operation",
+  "consume its bounded result",
+  "restart completed stages",
+ ):
+  assert invariant in executing, invariant
+ assert "without requiring a client rebuild" in verify
+ assert "no additional per-test ledger" in economy
+ assert "Do not introduce a mandatory receipt" in economy
+
+
 if __name__ == '__main__':
     test_contract()
     test_plan_integration_authority_contract()
     test_plan_completion_requires_retirement_evidence()
     test_parallel_candidate_authorization_source_contract()
     test_parallel_authorization_entrypoints_share_owner()
+    test_resumable_execution_economy_contract()
     print('Continuous execution, parallel authorization and plan integration contract: PASS')

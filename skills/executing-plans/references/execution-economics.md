@@ -4,7 +4,7 @@ Use when the user wants a token-economy comparison, or when an implementation is
 
 ## Stage checkpoint and context discipline
 
-At each meaningful completed gate, store or link one **compact** checkpoint in the owning plan/evidence path:
+For long/resumable work, maintain a **compact current execution frontier** in the owning plan (prefer its top), refreshed at meaningful recovery or handoff boundaries. Use existing authoritative evidence and omit fields that do not affect resumption. The following is illustrative, not a mandatory schema:
 
 ```yaml
 stage: W2
@@ -27,14 +27,14 @@ Carry only changed findings, source references and the next dependency-ready ste
 - Apply Verification Impact Analysis (R0–R3). Fast deterministic checks and focused TDD on each local change; targeted boundary/integration tests as the production path grows.
 - For a cross-boundary lifecycle/async change, test the highest-risk *real-component/native synthetic journey before first expensive integration* where feasible. Include identity transitions, cold/warm startup, cancellation, failure, success-empty, timeout and late success when relevant.
 - At a reasonably frozen integrated candidate, run the planned broad suite **once** (or more when its actual impact requires it). After a narrow patch, rerun affected tests and boundary consumers; cite reusable unchanged-suite evidence by exact commit and assessed impact. Never reuse stale evidence for changed lines or affected seams.
-- Do not classify necessary regression reruns as waste. Record for each notable test: `commit, suite, scope, reason (first_check|changed_code|reproduction|merge|release), duration, outcome, evidence_reuse`.
+- Do not classify necessary regression reruns as waste. When comparing costs, derive test scope, reason, duration, outcome and evidence reuse from existing test/runner records where available; no additional per-test ledger.
 - A failed or flaky test needs diagnosis; a pass on unchanged base can qualify causality, but not silently convert an unresolved failure into a passing acceptance gate.
 
 ## Economy receipt: what to capture
 
-For each task, record `task_id, plan_ref, baseline_id, model/version, effort, tool/harness version, repo SHA, scope/risk, goal/acceptance, start/end`. For each stage (when available): `input_tokens, output_tokens, cache_read_tokens, cache_write_tokens, total_reported_tokens, token_definition, wall_seconds, tool_calls, repeated_same_sha_file_reads, test_invocations, native_fixture_setups, post_integration_rework_cycles`. Distinguish provider-billed input from cache reads and host-displayed total; do not sum overlapping fields or invent dollars without actual price/rate and usage. Keep sanitized aggregate receipts; do not persist secrets, private model reasoning, or raw private session transcripts merely to measure costs.
+When a cost comparison is requested, derive `task_id, plan_ref, baseline_id, model/version, effort, tool/harness version, repo SHA, scope/risk, goal/acceptance, start/end` from existing records. Derive stage metrics only when already available or materially useful to the requested comparison: `input_tokens, output_tokens, cache_read_tokens, cache_write_tokens, total_reported_tokens, token_definition, wall_seconds, tool_calls, repeated_same_sha_file_reads, test_invocations, native_fixture_setups, post_integration_rework_cycles`. Distinguish provider-billed input from cache reads and host-displayed total; do not sum overlapping fields or invent dollars without actual price/rate and usage. Keep sanitized aggregate receipts; do not persist secrets, private model reasoning, or raw private session transcripts merely to measure costs.
 
-If telemetry cannot be collected automatically, keep a small end-of-run receipt with available totals and `null` for unknown fields. Do **not** claim exact token attribution from a stage history or a test-count table.
+If telemetry cannot be collected automatically, reuse available end-of-run totals in the existing plan or requested report; unknown fields remain `UNKNOWN`. Do not introduce a mandatory receipt, instrumentation gate or new telemetry store. Do **not** claim exact token attribution from a stage history or a test-count table.
 
 ## Compare against a baseline
 

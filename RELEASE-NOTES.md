@@ -1,3 +1,14 @@
+# 6.18.2 (2026-12-03)
+
+- Clarify resumable plan execution: a compact current frontier in the existing plan, outcome-only activation prompts, targeted historical reads, one mutation owner per shared surface, and safe handoff of in-flight atomic operations. Consume qualified deterministic operator results instead of repeatedly orchestrating their internals.
+- Preserve exact signed/built artifacts when compatible changes elsewhere do not invalidate them; reverify the affected end-to-end contract without automatic rebuilds. Derive cost comparisons from existing records, eliminating implied per-test or per-run reporting requirements.
+- Motivation: owner-directed Semantier v168 release retrospective; existing local-server-first, independent-gate recovery, real-path verification and authorization rules are retained. Reported final-stage usage was 832,692 tokens over about 104 minutes, not a measured attribution of avoidable cost. This is a narrow workflow clarification, not a claim of generalized behavioral improvement. No new skill, telemetry system, approval gate, or replay of the release.
+- Qualification: affected source-contract assertions and distribution manifest consistency checked; CI and live installed-skill behavior are separate, and actual efficiency improvement remains unmeasured.
+
+# 6.18.1 (2026-12-02)
+
+- Require ordinary Docker/hosted-observed application failures to be reproduced and repaired on the closest equivalent local development server before coordinated container integration. Allow a container-specific exception only when distinguishing evidence establishes that boundary. Retain the existing local-server-first regression contract.
+
 # 6.18.0 (2026-12-01)
 
 - Add the standalone `knowledge-engineering` methodology for discovery, source-grounded formation, minimum sufficient representation, selective formalization, knowledge application and evidence-driven evolution. Knowledge Formation is a first-class subdomain of Knowledge Engineering rather than preparation for inference.

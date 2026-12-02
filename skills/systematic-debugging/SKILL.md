@@ -27,6 +27,12 @@ The minimum contract is:
 
 If the issue is not reproducible, external, timing-dependent, or environmental, state the evidence and uncertainty instead of guessing.
 
+## Container-observed failures
+
+When a failure is first observed in Docker or hosted infrastructure, preserve the original container evidence and request identity, then reproduce the implicated behavior through the closest equivalent local server path before changing or redeploying containers. For transport or service interactions, a unit test alone is insufficient: add or run a focused local server regression at the failing boundary, verify the correction locally, and only then perform one coordinated container verification.
+
+Skip local-server reproduction only when evidence establishes that the failure is specific to the container or orchestrator boundary, such as image contents, container networking or DNS, mounts, runtime identity or permissions, service discovery, or orchestration state. Record that distinguishing evidence; do not use the exception merely because the original symptom appeared in Docker.
+
 ## Tool economy
 
 For bounded/local failures, use directly implicated tests/source/errors/diffs first. Add graph/index discovery only after direct inspection leaves a material caller/dependency/ownership question unresolved. Prefer focused commands and bounded results.

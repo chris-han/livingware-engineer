@@ -1,3 +1,10 @@
+# 6.18.6 (2026-12-03)
+
+- Strengthen research decision sensitivity across consecutive experiments: synthesize existing program evidence before proposing a successor; stop when credible outcomes cannot materially change the current decision, while preserving residual uncertainty and evidence-triggered reopening conditions.
+- Prefer the smallest sufficient evidence action and account for marginal research cost. Route a demonstrated engineering defect with a sufficient correction to its existing engineering owner. Do not repeat literature grounding solely to record an already-supported STOP.
+- Owner-directed methodology refinement after a series of bounded knowledge-engineering studies. Reuse existing frontier and closeout workflow; no new skill, gate, report, automatic experiment, or change to active frozen plans.
+- Qualification: targeted source-contract and ten distribution-manifest consistency checks; live behavioral improvement and installed-plugin acceptance remain unmeasured.
+
 # 6.18.5 (2026-12-03)
 
 - Clarify claim-bearing artifact fidelity in the existing research methodology: assess the exact produced artifact, prefer demonstrably lossless deterministic readout, and report unsupported mappings rather than regenerate or invent meaning for scorer compatibility. Separate intentional semantic transformation from readout.

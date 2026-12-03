@@ -61,7 +61,7 @@ Precedent: [ARIS experiment-audit](https://github.com/wanshuiyin/Auto-claude-cod
 
 ## External grounding at a research wall
 
-A material negative/null result, unexpected tradeoff, recurring failure, or failed assumption that changes the research frontier triggers a second targeted search **before recommending an adaptation or successor experiment**. This is not another authoring census or a reason to interrupt a frozen run. First preserve and localize the actual observation; distinguish apparatus/transport failure from a valid scientific negative. Routine operational faults stay with their ordinary debugging owner unless they materially change a research claim.
+A material negative/null result, unexpected tradeoff, recurring failure, or failed assumption that changes the research frontier triggers a second targeted search **before recommending an adaptation or successor experiment**. If directly relevant cumulative evidence already supports STOP and neither an adaptation nor successor is proposed, close without a redundant literature search; preserve the result and reopening conditions. This is not another authoring census or a reason to interrupt a frozen run. First preserve and localize the actual observation; distinguish apparatus/transport failure from a valid scientific negative. Routine operational faults stay with their ordinary debugging owner unless they materially change a research claim.
 
 Search public papers, replication and negative-result reports, engineering notes, and relevant GitHub/open-source code using the observed failure mechanism, affected stage, comparator, and conditions, not just the original topic or preferred remedy. Ask:
 
@@ -76,7 +76,7 @@ Use the search to eliminate redundant trials, refine the smallest remaining unce
 
 ## One-next-question-or-stop rule
 
-After closeout:
+After closeout, apply the [decision sensitivity across the research program](discovery-frontier-workflow.md#decision-sensitivity-across-the-research-program) test to the cumulative evidence and current design/scientific decision, not only the latest open uncertainty. If credible positive, negative and inconclusive outcomes would all preserve the same decision, stop the research branch even when some mechanisms remain unexplained. Retain those limits and reopen only on a material new requirement, failure mechanism or evidence that could change the decision. A known engineering defect with a sufficient correction is handed to its ordinary implementation owner; do not turn the handoff into another research trial. Do not start another candidate sweep merely to obtain a positive result.
 
 - choose **zero** next questions when the design decision is sufficiently resolved, the evidence basis is inadequate without a specific repair, or no remaining experiment has positive bounded information value;
 - choose **one** primary next question when evidence identifies the smallest unresolved boundary that can change the design decision;

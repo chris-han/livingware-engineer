@@ -67,3 +67,32 @@ def test_learning_comparison_validity_contract():
     assert "not evidence of deficient knowledge or model capacity" in f
     assert "not a causal hypothesis. A failed source task may support" in g
     assert "not the source task's pass/fail alone" in k
+
+def test_decision_sensitivity_and_program_saturation():
+    s = SKILL.read_text(encoding="utf-8")
+    d = REFS["discovery"].read_text(encoding="utf-8")
+    c = REFS["closeout"].read_text(encoding="utf-8")
+    for phrase in (
+        "Decision sensitivity:",
+        "any credible outcome could materially change a named current decision",
+        "residual uncertainty alone is not a research obligation",
+        "do not repeat external grounding merely to close the work",
+    ):
+        assert phrase in s, phrase
+    for phrase in (
+        "### Decision sensitivity across the research program",
+        "not just the latest experiment",
+        "all credible outcomes lead to the same current decision",
+        "marginal cost",
+        "Fundamental or exploratory research can name a scientific decision",
+        "not a new scientific experiment",
+        "No new approval gate",
+    ):
+        assert phrase in d, phrase
+    for phrase in (
+        "close without a redundant literature search",
+        "credible positive, negative and inconclusive outcomes",
+        "reopen only on a material new requirement",
+        "ordinary implementation owner",
+    ):
+        assert phrase in c, phrase

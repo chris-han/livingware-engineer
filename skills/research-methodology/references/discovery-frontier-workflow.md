@@ -114,6 +114,12 @@ Every newly proposed candidate must state:
 
 Novelty, popularity, leaderboard position, availability, or a new paper/repository is not by itself a valid research delta.
 
+### Decision sensitivity across the research program
+
+Before nominating a successor, synthesize the directly relevant closed, negative, inconclusive and active evidence across the existing research owner, not just the latest experiment. Distinguish a remaining scientific uncertainty from an unsettled decision. Ask which concrete product, architecture, scientific or engineering decision a credible positive, negative or inconclusive outcome would change, and what additional decision value remains after prior results. If all credible outcomes lead to the same current decision, STOP, preserve the residual uncertainty and state evidence-triggered reopening conditions. A locally new hypothesis can still be redundant at the program level.
+
+If the decision can change, compare the smallest sufficient evidence action with its marginal cost (time, tokens, supplier cost, review and maintenance); prefer retained evidence or a targeted deterministic check when sufficient. A concrete, attributable engineering defect with a sufficient correction belongs to the existing engineering owner, not a new scientific experiment. Fundamental or exploratory research can name a scientific decision or knowledge gap; do not require an immediate commercial outcome. Record the judgment briefly in the existing owner/frontier. No new approval gate, numeric value-of-information score, separate report or mandatory repeated census.
+
 ## External grounding before original research
 
 At a new or materially changed research question, after resolving the existing owner and evidence gap, perform a targeted search of publicly accessible primary papers and relevant GitHub/open-source implementations before designing an original experiment. Include engineering practice notes, replication studies, negative results, and known failure boundaries when informative. A new project without maintained evidence starts from its design goal and uncertainty; do not invent an internal research history.

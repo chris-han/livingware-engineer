@@ -9,6 +9,14 @@ Livingware Engineer treats a skill as a discoverable entry into a reusable, cont
 
 This architecture preserves native harness skill discovery, progressive disclosure, token-economics discipline, and explicit human authorization for generalized behavioral learning. It does not introduce a mandatory meta-router, a new orchestration runtime, or an autonomous self-improvement loop.
 
+## Epistemic complementarity and instrumental determinism (2026-12-03)
+
+Induction (generalizing from evidence), deduction (deriving consequences from premises), and abduction (forming explanatory hypotheses) are complementary reasoning methods. Do not equate formal deduction with a fixed task workflow, or treat model learning as a reason to abandon reliable harness-side deductive computation.
+
+Determinism is a means, not an end: use deterministic code to preserve genuine system invariants and stability and reduce the total lifecycle cost of well-defined repeatable operations. Reuse mature, applicable procedures and existing executable knowledge from the outset as priors to reduce unnecessary exploration, early operational volatility, and cost. Distinguish adaptable procedural defaults from mandatory policy, and both from exact computational contracts. A mature procedure need not be binding; a deterministic implementation need not be correct.
+
+Select the least sufficient mix of reusable procedures, operators and adaptive reasoning by demonstrated or well-founded value, applicability, model capability, repetition, consequence, engineering and maintenance cost, and lost flexibility. Do not require agent rediscovery of already solved problems, promote every procedure into code, or prescribe a cognitive path solely for predictability. Keep binding correctness, authority, safety and integrity controls. Revisit scaffolding when evidence changes its value; no new gate, mandatory learning run or verification ceremony follows from this principle. The existing [knowledge application guidance](../skills/knowledge-engineering/references/application.md) owns operation-level decomposition and selective formalization.
+
 ## Historical lineage
 
 The design deliberately echoes workflow management and process mining:

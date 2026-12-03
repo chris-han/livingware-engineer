@@ -1,3 +1,9 @@
+# 6.18.5 (2026-12-03)
+
+- Clarify claim-bearing artifact fidelity in the existing research methodology: assess the exact produced artifact, prefer demonstrably lossless deterministic readout, and report unsupported mappings rather than regenerate or invent meaning for scorer compatibility. Separate intentional semantic transformation from readout.
+- Route Knowledge Engineering quality and evolution to the same contract. Preserve original semantics, provenance, measurement history, and authority boundaries; no new skill, mandatory gate, always-loaded prompt, or automatic evaluation.
+- Qualification: existing source-contract checks and all ten distribution-version declarations pass. Live behavioral improvement and installed-plugin acceptance are not measured.
+
 # 6.18.4 (2026-12-03)
 
 - Extend Knowledge Engineering with epistemic complementarity and computational asset triage: distinguish mature validated reusable computation from task-generated deterministic code; preserve applicable accumulated reliability evidence.

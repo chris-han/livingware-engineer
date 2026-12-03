@@ -52,3 +52,18 @@ def test_root_references_are_real_and_no_parallel_ledger():
         assert target.is_file(), link
     assert "do not create a second ledger" in text
     assert len(text.encode("utf-8")) < 11000, "high-frequency root regressed; inspect what must be eager"
+
+
+def test_learning_comparison_validity_contract():
+    e = REFS["experiment"].read_text(encoding="utf-8")
+    c = REFS["closeout"].read_text(encoding="utf-8")
+    f = (ROOT / "skills/discovering-failures/SKILL.md").read_text(encoding="utf-8")
+    g = (ROOT / "skills/governed-experimental-evolution/SKILL.md").read_text(encoding="utf-8")
+    k = (ROOT / "skills/knowledge-engineering/references/quality-evolution.md").read_text(encoding="utf-8")
+    for phrase in ("disabling updates is not evidence of a clean baseline", "actual custody path", "a separate actor/learner produces the scores", "exposure, not benefit"):
+        assert phrase in e, phrase
+    for phrase in ("do not silently rescore", "separate pre-treatment outcomes", "unresolved causal attribution separately", "no automatic rerun"):
+        assert phrase in c, phrase
+    assert "not evidence of deficient knowledge or model capacity" in f
+    assert "not a causal hypothesis. A failed source task may support" in g
+    assert "not the source task's pass/fail alone" in k

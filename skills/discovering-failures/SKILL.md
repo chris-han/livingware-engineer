@@ -42,6 +42,8 @@ HARNESS_INDUCED_FAILURE
 
 Do not force early free-form observations into this list. The type explains the experimental mechanism; existing `FailureAttribution` still determines what may change. Do not label residual error `MODEL_CAPACITY_FAILURE` until materially plausible architecture, representation, scorer/protocol, reference, robustness, calibration, and infrastructure explanations have been evaluated.
 
+For a scored failure, distinguish actual task execution and produced result from its delivery to the evaluator. A correct artifact lost outside the evaluator's visible scope is an apparatus/interface failure, not evidence of deficient knowledge or model capacity. Trace the effective output location, bytes/state and evaluator read boundary using retained evidence; do not invent a new failure taxonomy or rescore the original attempt.
+
 ## Annotation rule
 
 Initial review should favor free-text observations over a preloaded checklist. A pre-existing taxonomy may be shown as reference when the task is regression verification, but it must not force novel observations into existing labels.

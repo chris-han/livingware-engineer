@@ -1,3 +1,10 @@
+# 6.18.3 (2026-12-03)
+
+- Clarify learning-benchmark validity in the existing research methodology: actual target harness execution, comparable initial knowledge state, evaluator-visible output custody, and time-ordered treatment exposure. Distinguish observed score changes, artifact consumption and supported causal benefit.
+- Route apparatus/output-delivery failures to the owning layer; preserve original scores and separate failure-derived hypotheses from independently qualified knowledge. A successful source task does not certify its lesson, and a failed source task does not by itself invalidate a repair candidate.
+- Motivation: owner-directed native dual-surface benchmark retrospective. The reported Desktop +8 pp was confounded by output custody; no causal learning gain is asserted. Keep the existing evidence, authority and smallest-discriminating-action rules. No new skill, mandatory gate, separate ledger, or automatic rerun.
+- Qualification: targeted source-contract and manifest consistency checks; live behavioral improvement and installed-plugin acceptance remain unmeasured.
+
 # 6.18.2 (2026-12-03)
 
 - Clarify resumable plan execution: a compact current frontier in the existing plan, outcome-only activation prompts, targeted historical reads, one mutation owner per shared surface, and safe handoff of in-flight atomic operations. Consume qualified deterministic operator results instead of repeatedly orchestrating their internals.

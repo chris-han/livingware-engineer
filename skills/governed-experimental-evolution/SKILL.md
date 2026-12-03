@@ -102,7 +102,7 @@ falsification condition
 non-regression constraints
 ```
 
-"Train more" is not a causal hypothesis.
+"Train more" is not a causal hypothesis. A failed source task may support a valid repair hypothesis or negative lesson; a successful source task does not certify its generalized lesson. Preserve attributed failure evidence, separate proposal validity from source-task verdict, and qualify the candidate on its own independent evidence. Do not automatically accept failed-task lessons or reject them solely for their source outcome. Route apparatus defects to their owner rather than training against them. Before claiming learning gain, use the existing [research attribution contract](../research-methodology/references/closeout-and-attribution-workflow.md#learning-gain-and-attribution).
 
 ## Build the experiment frontier
 

@@ -1,3 +1,10 @@
+# 6.18.4 (2026-12-03)
+
+- Extend Knowledge Engineering with epistemic complementarity and computational asset triage: distinguish mature validated reusable computation from task-generated deterministic code; preserve applicable accumulated reliability evidence.
+- Choose task-local execution, retention, reuse, selective engineering or retirement by actual lifecycle value. Keep current execution assurance separate from reuse scope, including high-consequence one-off code. Apply MVL and Minimum Sufficient Change to reliability engineering; avoid redundant verification, speculative hardening and unnecessary permanent infrastructure.
+- Separate operational execution, object-level asset learning and evidence-backed meta-learning of asset-selection policy. Preserve host learning/authority contracts and existing software engineering owners. No new skill, gate, scheduler or automatic promotion.
+- Owner-directed release. Qualification: targeted source-contract and distribution-manifest consistency checks only; live behavioral improvement, installed-plugin acceptance and comparative reliability gains are unmeasured.
+
 # 6.18.3 (2026-12-03)
 
 - Clarify learning-benchmark validity in the existing research methodology: actual target harness execution, comparable initial knowledge state, evaluator-visible output custody, and time-ordered treatment exposure. Distinguish observed score changes, artifact consumption and supported causal benefit.

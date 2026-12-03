@@ -17,6 +17,12 @@ Determinism is a means, not an end: use deterministic code to preserve genuine s
 
 Select the least sufficient mix of reusable procedures, operators and adaptive reasoning by demonstrated or well-founded value, applicability, model capability, repetition, consequence, engineering and maintenance cost, and lost flexibility. Do not require agent rediscovery of already solved problems, promote every procedure into code, or prescribe a cognitive path solely for predictability. Keep binding correctness, authority, safety and integrity controls. Revisit scaffolding when evidence changes its value; no new gate, mandatory learning run or verification ceremony follows from this principle. The existing [knowledge application guidance](../skills/knowledge-engineering/references/application.md) owns operation-level decomposition and selective formalization.
 
+### Validated computation and selective reliability engineering (2026-12-03)
+
+The tool/operator layer inherits mature computational knowledge and accumulated applicable assurance; a task-generated deterministic script is not automatically an equivalent engineered capability. Generation provenance, exact execution, reusable asset status, correctness and operational maturity are independent. Reuse suitable mature implementations and evidence, synthesize task-specific computation where needed, and selectively retain or engineer assets when justified by continuity, lifecycle value or binding requirements. Execution assurance follows consequence independently of reuse, including one-off high-impact work.
+
+The existing [computational asset triage](../skills/knowledge-engineering/references/application.md#computational-asset-triage) owns this selection; existing software-engineering owners perform proportionate reliability work. Object-level asset changes and policy-level learning about triage have different evaluation claims and cadences. Apply MVL / Minimum Sufficient Change; no new workflow layer, mandatory pipeline, approval gate, autonomous learning run or exhaustive testing requirement.
+
 ## Historical lineage
 
 The design deliberately echoes workflow management and process mining:

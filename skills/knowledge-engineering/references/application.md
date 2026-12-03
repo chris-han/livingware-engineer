@@ -13,6 +13,23 @@ Separate evidence acquisition, applicability/structural eligibility, meaning and
 
 This is conditional routing, not a fixed sequence of four calls. Hybrid results retain the exact/semantic split; exact operations remain exact even inside open-ended reasoning.
 
+## Computational asset triage
+
+Use when deciding whether to synthesize, retain, reuse or engineer computation; do not introduce a mandatory review for every script. Generation time (pre-task / in-task), reuse scope, provenance, execution determinism, correctness, operational reliability, maturity and authority are independent. Mature software carries accumulated applicable assurance from its contract, tests, operating history and defect correction, not just deterministic execution. Reuse mature suitable code and still-valid evidence instead of regenerating or revalidating solved mechanics. For example, an ad hoc SQL query over a mature database reuses the engine's assurance, not a guarantee of the query's business correctness.
+
+Choose the smallest sufficient disposition:
+
+| Disposition | When and treatment |
+| --- | --- |
+| Task-local / disposable | No justified durable reuse; complete the task with consequence-proportionate verification. Preserve required evidence/reproducibility, not unnecessary infrastructure. |
+| Retained candidate | Continuity, evidence or plausible reuse warrants preserving code and its relevant basis; do not automatically certify, register as a tool, or engineer it. |
+| Engineered reusable asset | A necessary invariant or credible lifecycle value (expected reuse, stability, avoided regeneration/revalidation or failure loss) warrants durable ownership, explicit contract and proportionate verification; route through existing software engineering, not a new pipeline. |
+| Reuse existing / retire | Reuse applicable mature capabilities first; replace or retire obsolete ones when evidence supports it. |
+
+Decide **execution assurance independently of retention/reuse**. A consequential one-off computation may require strong targeted verification; a trivial repeated mechanic may need only a focused check. Mandatory correctness, safety, integrity and authority contracts remain binding. Evidence for maturity is scope- and version-specific; age, author, persistence and repeated success alone do not qualify code. A one-off success is an observation, not a general reliability guarantee.
+
+Apply MVL / Minimum Sufficient Change to reliability engineering: use the real affected execution path and the smallest verification surface that catches credible material failure; reuse valid contracts/tests/results; add recovery, edge-case or operational evidence only where an actual requirement or credible failure consequence warrants it. Do not create speculative frameworks, mandatory reports, blanket testing campaigns or duplicate approval gates. Decide by lifecycle value (generation, verification, execution, failure/recovery, engineering, maintenance and lost flexibility), not frequency or deterministic code volume alone. A task-local fix or needed assurance is not postponed pending learning. See [quality and evolution](quality-evolution.md) for evidence-driven asset and policy changes.
+
 ## When to compile a rule artifact
 
 Compile through the existing owner only when required by the applicable normative/execution contract or justified by a current benefit such as independently versioned and composable decision semantics, repeatable application, explainability, governance, reuse or verification. The compilation decision is different from whether a predicate can be evaluated exactly.

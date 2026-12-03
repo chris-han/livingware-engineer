@@ -22,6 +22,10 @@ From a material correction or failure, identify whether the issue belongs to sou
 
 Use governed-experimental-evolution only when its actual entry condition holds: an attributed failure, bounded change hypothesis and need for a controlled intervention. Do not auto-start an evaluation or successor experiment. Improvements to the knowledge asset and improvements to its evaluator are independent; freeze relevant measurement semantics for comparison.
 
+### Computational assets and learning attribution
+
+Use [computational asset triage](application.md#computational-asset-triage) for retention and engineering decisions. Operational execution can generate and verify one-off code, reuse mature code, or retain useful artifacts; none alone establishes learning. Object-level learning may improve, validate, formalize or retire a specific reusable asset using its actual owner and applicable evidence. Meta-learning concerns a change to the policy deciding when to generate, retain, engineer, verify or retire assets; only comparable object-level outcomes and an independent evaluation basis support a generalized policy-improvement claim. Apply the host's existing learning cadences and authority boundaries; do not create a new learning loop, scheduler, mandatory per-task reflection or autonomous evolution authority. Retention, qualification, durable reuse and binding authority remain distinct. Ordinary correctness repair uses its normal immediate workflow. Evaluate lifecycle value and reliability evidence rather than maximizing test count, persistence or determinism.
+
 ## Candidate qualification scenarios (conditional)
 
 When an actual evaluation of this skill is authorized, use the smallest discriminating cross-domain cases, including collisions and negative activation. These are authored expectations, not measured results or a required checklist for every user task.
@@ -34,5 +38,9 @@ When an actual evaluation of this skill is authorized, use the smallest discrimi
 | A research hypothesis with insufficient evidence and no requested durable knowledge asset | Use research-methodology; do not start a competing knowledge workflow. |
 | Existing qualified rule invoked with adequate pinned facts | Execute the existing mechanism; no unnecessary knowledge reconstruction. |
 | Evaluator redesign for an already defined quality claim | Use the existing evaluator owner, not a duplicate evaluator design process. |
+| One-time low-consequence transformation using a generated script | Verify the actual result; no mandatory durable operator or broad reliability campaign. |
+| One-off high-consequence calculation | Apply necessary consequence-specific verification even without durable reuse. |
+| Mature library plus task-generated query | Reuse applicable library evidence; validate task-specific semantics separately. |
+| Repeated stable computation with credible reuse value | Retain or engineer the smallest useful reusable asset; distinguish its qualification from policy-level learning. |
 
 Do not claim cross-domain improvement from these authored scenarios or static source checks. The existing behavioral qualification and budgeted-learning contracts govern any measured generalization claim.

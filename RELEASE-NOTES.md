@@ -1,3 +1,10 @@
+# 6.18.7 (2026-12-03)
+
+- Align the existing Research Law, uncertainty outcomes and closeout proposal fields with decision sensitivity: credible outcomes must improve a concrete decision/action relative to acting on existing evidence, or justify STOP.
+- Clarify that exploratory research must serve an established scientific goal with a worthwhile expected knowledge contribution; a residual knowledge gap alone does not justify another experiment. No immediate commercial outcome is required.
+- Owner-directed clarification of 6.18.6; replace weaker wording in existing contracts without adding a skill, gate, report, dependency or experiment.
+- Qualification: targeted static source-contract and ten declared distribution-version checks. Full test suite, installed-plugin acceptance and live behavioral improvement remain unmeasured.
+
 # 6.18.6 (2026-12-03)
 
 - Strengthen research decision sensitivity across consecutive experiments: synthesize existing program evidence before proposing a successor; stop when credible outcomes cannot materially change the current decision, while preserving residual uncertainty and evidence-triggered reopening conditions.

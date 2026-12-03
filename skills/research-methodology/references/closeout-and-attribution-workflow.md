@@ -144,7 +144,7 @@ Discriminating action:
 Benchmark / evidence coverage: claims -> cases/population; gaps; development/protected split
 Auditable evaluation protocol: reference; baseline/controls; denominator; scoring/uncertainty; failure handling; frozen decisions; provenance
 Result-driven improvement / decision loop: attribution -> bounded change/owner -> comparable re-evaluation, or retain/reject/STOP
-Possible outcomes -> next state:
+Possible outcomes -> concrete decision/action -> next state or STOP:
 Stop condition:
 Owner:
 ```

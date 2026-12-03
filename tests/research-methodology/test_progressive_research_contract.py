@@ -74,6 +74,9 @@ def test_decision_sensitivity_and_program_saturation():
     c = REFS["closeout"].read_text(encoding="utf-8")
     for phrase in (
         "Decision sensitivity:",
+        "how credible outcomes materially change a concrete decision/action",
+        "Narrowing uncertainty alone is insufficient",
+        "positive expected decision value relative to acting on existing evidence",
         "any credible outcome could materially change a named current decision",
         "residual uncertainty alone is not a research obligation",
         "do not repeat external grounding merely to close the work",
@@ -85,6 +88,10 @@ def test_decision_sensitivity_and_program_saturation():
         "all credible outcomes lead to the same current decision",
         "marginal cost",
         "Fundamental or exploratory research can name a scientific decision",
+        "tied to an established scientific goal",
+        "A residual knowledge gap alone is insufficient",
+        "<concrete decision/action -> next state or STOP>",
+        "Possible outcomes -> concrete decision/action -> next state or STOP:",
         "not a new scientific experiment",
         "No new approval gate",
     ):
@@ -92,6 +99,7 @@ def test_decision_sensitivity_and_program_saturation():
     for phrase in (
         "close without a redundant literature search",
         "credible positive, negative and inconclusive outcomes",
+        "Possible outcomes -> concrete decision/action -> next state or STOP:",
         "reopen only on a material new requirement",
         "ordinary implementation owner",
     ):

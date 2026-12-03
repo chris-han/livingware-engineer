@@ -63,8 +63,8 @@ next_discriminating_action:
   question: <what observation distinguishes explanations?>
 
 outcomes:
-  <outcome-A>: <next uncertainty or STOP>
-  <outcome-B>: <next uncertainty or STOP>
+  <outcome-A>: <concrete decision/action -> next state or STOP>
+  <outcome-B>: <concrete decision/action -> next state or STOP>
 
 closure_condition: <evidence required to close this node>
 ```
@@ -110,7 +110,7 @@ Every newly proposed candidate must state:
 
 - **evidence gap addressed** — what material uncertainty remains after considering existing evidence;
 - **non-duplication delta** — what this candidate can establish that current evidence/candidates cannot;
-- **expected information gain** — which explanation or downstream decision can be eliminated, retained, or unlocked.
+- **expected information gain** — what concrete decision/action the evidence could improve relative to acting now, and why the gain justifies its cost.
 
 Novelty, popularity, leaderboard position, availability, or a new paper/repository is not by itself a valid research delta.
 
@@ -118,7 +118,7 @@ Novelty, popularity, leaderboard position, availability, or a new paper/reposito
 
 Before nominating a successor, synthesize the directly relevant closed, negative, inconclusive and active evidence across the existing research owner, not just the latest experiment. Distinguish a remaining scientific uncertainty from an unsettled decision. Ask which concrete product, architecture, scientific or engineering decision a credible positive, negative or inconclusive outcome would change, and what additional decision value remains after prior results. If all credible outcomes lead to the same current decision, STOP, preserve the residual uncertainty and state evidence-triggered reopening conditions. A locally new hypothesis can still be redundant at the program level.
 
-If the decision can change, compare the smallest sufficient evidence action with its marginal cost (time, tokens, supplier cost, review and maintenance); prefer retained evidence or a targeted deterministic check when sufficient. A concrete, attributable engineering defect with a sufficient correction belongs to the existing engineering owner, not a new scientific experiment. Fundamental or exploratory research can name a scientific decision or knowledge gap; do not require an immediate commercial outcome. Record the judgment briefly in the existing owner/frontier. No new approval gate, numeric value-of-information score, separate report or mandatory repeated census.
+If the decision can change, compare the smallest sufficient evidence action with its marginal cost (time, tokens, supplier cost, review and maintenance); prefer retained evidence or a targeted deterministic check when sufficient. A concrete, attributable engineering defect with a sufficient correction belongs to the existing engineering owner, not a new scientific experiment. Fundamental or exploratory research can name a scientific decision or knowledge contribution tied to an established scientific goal; explain what the evidence would establish and why that contribution warrants the cost. A residual knowledge gap alone is insufficient; no immediate commercial outcome is required. Record the judgment briefly in the existing owner/frontier. No new approval gate, numeric value-of-information score, separate report or mandatory repeated census.
 
 ## External grounding before original research
 
@@ -164,7 +164,7 @@ Before opening a new research thread or experiment:
 5. Search for existing current, archived, or parallel work that already owns or resolved it.
 6. Bind reused evidence to its production context. Classify reuse as `EXACT_REUSE | PARTIAL_REUSE | STALE` when contracts changed.
 7. For every new candidate, state the evidence gap addressed, non-duplication delta, and expected information gain.
-8. If no new information delta exists, stop instead of reopening work.
+8. If no credible outcome offers positive marginal decision or scientific value, stop instead of reopening work.
 
 A new conversation is not a new research program. Cross-thread state belongs to the shared discovery graph.
 
@@ -193,7 +193,7 @@ Reuse classification:
 Active uncertainty:
 Already closed / ruled out:
 Single next discriminating action:
-Possible outcomes -> next state:
+Possible outcomes -> concrete decision/action -> next state or STOP:
 Gate: PRE_EXPERIMENT_CONTEXT_GREEN | PRE_EXPERIMENT_CONTEXT_NOT_READY
 ```
 

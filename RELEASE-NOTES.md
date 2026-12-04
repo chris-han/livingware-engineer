@@ -1,3 +1,10 @@
+# 6.18.10 (2026-12-04)
+
+- Add Research Before Reinvention to the existing systematic-debugging skill: for nontrivial established-domain problems, consult authoritative technical documentation and relevant engineering implementations early to narrow hypotheses, select diagnostics and favor reuse.
+- External knowledge informs diagnosis; distinguishing local evidence establishes the root cause. Keep lookup proportionate, reuse prior evidence, and avoid separate surveys, reports, approval gates or delays to urgent recovery.
+- Owner-directed Loop-2 refinement following PostgreSQL contention diagnosis; no new skill, dependency, mandatory research workflow or reopening of completed product fixes.
+- Qualification: targeted static skill-contract checks and ten declared distribution-version consistency checks; full suite, installed-plugin acceptance and live behavioral improvement are not measured.
+
 # 6.18.9 (2026-12-04)
 
 - Keep research runners as fixtures and deterministic drivers of the actual system under test; identify claim-bearing native paths, disclose bypasses and distinguish component controls from end-to-end claims.

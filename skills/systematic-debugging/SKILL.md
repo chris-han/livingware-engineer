@@ -27,6 +27,12 @@ The minimum contract is:
 
 If the issue is not reproducible, external, timing-dependent, or environmental, state the evidence and uncertainty instead of guessing.
 
+## Research before reinvention
+
+For nontrivial problems in an established technical domain (for example database performance, networking, concurrency, distributed systems, or browser automation), consult authoritative technical documentation and, where useful, credible engineering case studies or maintained implementations early, before committing to a diagnosis or custom correction. Use exact technology/version and observed symptoms to identify known failure modes, established measurement methods, and reusable solutions. Check whether the same mechanism and assumptions apply locally; external evidence narrows hypotheses, but actual observed behavior and a distinguishing probe establish the root cause. Prefer the smallest compatible native or existing solution over rediscovering known mechanisms or introducing new infrastructure.
+
+Keep this lookup proportionate to the unresolved decision. Direct inspection is sufficient for obvious or already understood local defects; reuse applicable prior research, and stop once the relevant alternatives are understood. If sources are unavailable, disclose the limitation and continue with bounded local evidence where feasible. This is part of debugging, not a separate research phase, mandatory literature survey, approval gate, report, or reason to delay urgent reversible recovery. Route genuinely substantive research through `research-methodology` rather than duplicating it here.
+
 ## Container-observed failures
 
 When a failure is first observed in Docker or hosted infrastructure, preserve the original container evidence and request identity, then reproduce the implicated behavior through the closest equivalent local server path before changing or redeploying containers. For transport or service interactions, a unit test alone is insufficient: add or run a focused local server regression at the failing boundary, verify the correction locally, and only then perform one coordinated container verification.

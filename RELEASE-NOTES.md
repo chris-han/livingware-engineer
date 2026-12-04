@@ -1,3 +1,10 @@
+# 6.18.9 (2026-12-04)
+
+- Keep research runners as fixtures and deterministic drivers of the actual system under test; identify claim-bearing native paths, disclose bypasses and distinguish component controls from end-to-end claims.
+- Verify effective actor-visible input/reference separation with minimum sufficient provider-free checks, preserve independent evaluation scope, and distinguish incidental auxiliary/invalid apparatus cost from measured mechanisms.
+- Owner-directed refinement of the existing research-methodology skill following retained experiment-apparatus evidence. No new skill, product dependency, approval gate, or automatic paid experiment.
+- Qualification: targeted source-contract and ten declared distribution-version consistency checks; full suite, installed-plugin acceptance and live behavioral improvement are not measured.
+
 # 6.18.8 (2026-12-04)
 
 - Generalize Minimum Sufficient Context to AI-product engineering: distinguish available capability from injected context, attribute effective requests, favor native progressive discovery, and preserve semantics, authority, knowledge and continuity.

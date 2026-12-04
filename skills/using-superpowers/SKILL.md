@@ -29,6 +29,8 @@ Read [Progressive Skill Loading](references/progressive-skill-loading.md) only w
 
 Keep stable instructions short and structurally stable for prefix caching. Keep session-specific state in compact handoffs. Prefer focused tool output, reusable evidence, and deterministic checks over repeated prose. Parallelize independent work only when authorized and useful; do not add agent turns solely for ceremony. For long-running work use [Token-Efficient Execution](references/token-efficient-execution.md): silent routine execution, bounded tool output, lazy skill loading, source-hash reuse and concise final evidence. Preserve host/user reporting requirements and required verification.
 
+**Minimum Sufficient Context (for AI products):** capability availability does not require context injection. Attribute the effective request's overhead before optimizing; preserve required semantics, instructions, evidence, authority, durable knowledge and continuity. Prefer native progressive discovery and on-demand loading over eager schemas, catalogs, or additional model routing. Optimize total task cost, including discovery turns and cache behavior, not token count alone. Protect verified gains with focused regression checks; use matched real-model measurements only when deterministic evidence cannot resolve a material change or support the intended empirical claim.
+
 Platform-specific tool mapping and codebase-index mechanics belong in the matching reference adapter, not this core skill.
 
 ## Precedence

@@ -1,3 +1,10 @@
+# 6.18.8 (2026-12-04)
+
+- Generalize Minimum Sufficient Context to AI-product engineering: distinguish available capability from injected context, attribute effective requests, favor native progressive discovery, and preserve semantics, authority, knowledge and continuity.
+- Bind efficiency claims to matched baselines and retained capability acceptance; protect gains with deterministic regression checks and use bounded real-model comparisons only when needed. Optimize total task cost rather than input tokens alone.
+- Owner-directed methodology refinement from a verified product context-optimization outcome. Keep product-specific budgets and mechanisms at their owners; no new skill, router, approval gate, dependency or routine paid benchmark.
+- Qualification: targeted source-edit, skill-reference and ten distribution-version consistency checks. Full test suite, installed-plugin acceptance and live behavioral improvement are not measured by this release.
+
 # 6.18.7 (2026-12-03)
 
 - Align the existing Research Law, uncertainty outcomes and closeout proposal fields with decision sensitivity: credible outcomes must improve a concrete decision/action relative to acting on existing evidence, or justify STOP.

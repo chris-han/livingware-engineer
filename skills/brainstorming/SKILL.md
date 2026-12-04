@@ -23,6 +23,8 @@ Use the current goal and nearest current implementation/requirements source, not
 
 For every meaningful proposed capability choose the least costly fitting option: **not build → reuse existing code → native/standard platform → existing dependency → qualified mature dependency → minimal custom implementation**. New dependencies need actual contract/owner, pinning, smoke checks and maintenance rationale. Preserve existing trust and product semantics. Before proposing additional hardening, edge-case handling or future-proofing, identify the binding requirement or credible failure on the intended path and check whether an existing control already covers it. Prefer the least costly adequate treatment; omit speculative extensions. Prevent credible threats at real trust boundaries without requiring a prior incident; do not weaken binding security, integrity, or correctness. No separate risk matrix for ordinary changes.
 
+For AI-product designs affecting prompt assembly, tools, skills, retrieval or memory, apply [Minimum Sufficient Context](../using-superpowers/SKILL.md#context-cost-discipline): inspect actual context sources and prefer native progressive discovery while retaining required capability access. Add custom selection or routing only for a demonstrated gap.
+
 If the current design materially changes UI task/IA, apply `docs/ia-before-ui.md` and enter `frontend-design` only for the relevant IA/craft phase. Reuse established IA for an unchanged-IA visual or deterministic fix. Preserve JTBD, cognitive-work allocation, semantic owner, task states/recovery and actual design authority; do not load unrelated visual playbooks.
 
 ## Design deliverable and transition

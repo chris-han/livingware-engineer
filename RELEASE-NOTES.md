@@ -1,3 +1,10 @@
+# 6.18.11 (2026-12-05)
+
+- Apply repository-owner worktree placement rules before choosing native harness tools or Git fallback. Native automation must honor the required location; persistent project-local storage is the default.
+- Do not silently use RAM-backed filesystems, temporary/external worktree locations or copied dependency stores as speed or capacity workarounds. Report placement blockers and coordinate preservation, relocation or retirement with existing execution owners.
+- Owner-directed refinement of `using-git-worktrees` following observed memory pressure from RAM-backed development checkouts. No new skill, dependency or approval gate for normal authorized placement.
+- Qualification: targeted static skill-contract and ten declared distribution-version consistency checks; full suite, installed-plugin acceptance and live behavioral improvement are unmeasured.
+
 # 6.18.10 (2026-12-04)
 
 - Add Research Before Reinvention to the existing systematic-debugging skill: for nontrivial established-domain problems, consult authoritative technical documentation and relevant engineering implementations early to narrow hypotheses, select diagnostics and favor reuse.

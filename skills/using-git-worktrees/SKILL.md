@@ -111,23 +111,21 @@ If isolation is indicated, create or enter a safe isolated workspace automatical
 
 ## Step 1: Create Isolated Workspace
 
-**You have two mechanisms. Try them in this order.**
+**Choose the authorized location before selecting a creation mechanism.** Apply Directory Selection below to both native tools and manual Git. A repository-specific or explicit owner placement rule overrides harness defaults.
 
 ### 1a. Native Worktree Tools (preferred)
 
-Isolation has been selected by the impact-radius decision. Do you already have a way to create a worktree? It might be a tool with a name like `EnterWorktree`, `WorktreeCreate`, a `/worktree` command, or a `--worktree` flag. If you do, use it and skip to Step 2.
+Isolation has been selected by the impact-radius decision. Do you already have a way to create a worktree? It might be a tool with a name like `EnterWorktree`, `WorktreeCreate`, a `/worktree` command, or a `--worktree` flag. If you do, use it only when it can create the worktree in the authorized directory; verify the actual canonical root before Step 2.
 
-Native tools handle directory placement, branch creation, and cleanup automatically. Using `git worktree add` when you have a native tool creates phantom state your harness can't see or manage.
-
-Only proceed to Step 1b if you have no native worktree tool available.
+Native tools can manage branch creation and cleanup, but cannot override repository placement rules. If a native tool cannot honor the required directory, use the authorized manual Git fallback when supported by repository/harness policy. Otherwise report the blocker; do not create an external worktree or silently change isolation strategy.
 
 ### 1b. Git Worktree Fallback
 
-**Only use this if Step 1a does not apply** — you have no native worktree tool available. Create a worktree manually using git.
+**Use this when no suitable native tool can honor the authorized location.** Create a worktree manually using the Git executable native to the target filesystem; retain its lifecycle binding.
 
 #### Directory Selection
 
-Follow this priority order. Explicit user preference always beats observed filesystem state.
+Follow this priority order for every creation mechanism. Explicit owner and repository placement requirements always beat observed filesystem state and native tool defaults.
 
 1. **Check your instructions for a declared worktree directory preference.** If the user has already specified one, use it without asking.
 
@@ -139,6 +137,8 @@ Follow this priority order. Explicit user preference always beats observed files
    If found, use it. If both exist, `.worktrees` wins.
 
 3. **If there is no other guidance available**, default to `.worktrees/` at the project root.
+
+Use persistent repository-local storage by default. Do not place execution worktrees, temporary source clones, or copied dependency stores in RAM-backed filesystems (such as `/dev/shm` or tmpfs), OS temporary directories, another drive, or an external harness location merely to improve speed or work around capacity. Any exception to an explicit repository placement rule requires owner authorization. Small disposable test fixtures and separately authorized native build environments retain their own rules. If the required location is unavailable or lacks capacity, report the concrete blocker instead of silently substituting storage. For an existing out-of-policy checkout, coordinate with its execution owner, preserve dirty work and lifecycle bindings, and relocate or retire it only after verifying safe ownership and integration. Do not interrupt active executors or delete shared caches.
 
 #### Safety Verification (project-local directories only)
 
@@ -217,8 +217,8 @@ Ready to implement <feature-name>
 | In a submodule | Treat as normal repo (Step 0 guard) |
 | Clean, single-repo, reversible, boundary-preserving change | Work in place without asking |
 | Cross-repo, plan-driven, boundary-changing, dirty, or uncertain change | Use isolation automatically unless explicitly prohibited or user intervention is required |
-| Native worktree tool available | Use it (Step 1a) |
-| No native tool | Git worktree fallback (Step 1b) |
+| Native worktree tool honors authorized placement | Use it (Step 1a) |
+| No suitable native tool honors authorized placement | Authorized Git worktree fallback (Step 1b), otherwise report blocker |
 | `.worktrees/` exists | Use it (verify ignored) |
 | `worktrees/` exists | Use it (verify ignored) |
 | Both exist | Use `.worktrees/` |
@@ -236,7 +236,7 @@ Ready to implement <feature-name>
 | "I'm obviously not in a worktree — no need to check" | Run Step 0. Harness-created isolation and submodules both fool eyeballing; the detection commands settle it. |
 | "Every code change is safer in a worktree" | Isolation has coordination and cleanup cost. For a clean, bounded, reversible change with no boundary impact, work in place. |
 | "It only touches one file, so it is low impact" | File count is not impact radius. Contracts, schemas, dependencies, runtime configuration, generated artifacts, and cross-repository pins require isolation even with a tiny diff. |
-| "`git worktree add` is quicker than hunting for a native tool" | A native tool (e.g. `EnterWorktree`) owns placement, branching, and cleanup. Bypassing it is the #1 mistake — it creates phantom state your harness can't see or manage. |
+| "`git worktree add` is quicker than hunting for a native tool" | Prefer a suitable native tool that honors owner placement and lifecycle; otherwise use authorized Git fallback. Native automation does not override repository policy. |
 | "The worktree directory is surely ignored already" | Run `git check-ignore`. An unignored worktree directory commits the whole tree into the repo. |
 | "Any directory name works" | Explicit instructions beat an existing project-local directory, which beats the `.worktrees/` default. |
 | "The workspace is fresh — baseline evidence can wait" | Validate the relevant baseline under verification-before-completion; reuse valid evidence or run the affected scope. |

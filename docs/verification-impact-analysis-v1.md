@@ -47,6 +47,29 @@ Earlier UI work is limited to a bounded diagnostic smoke when a named unresolved
 
 On failure, diagnose, repair and rerun the failed scenarios plus paths invalidated by the repair. Do not restart the whole campaign by default, retry until green, weaken assertions or erase failed attempts. Broaden reruns only for demonstrated shared-state/fan-out risk. Integration or merge invalidates evidence only when relevant contents, wiring, configuration, dependencies, fixtures, environment or acceptance contract changed; a new commit hash alone is not a full-rerun requirement. Final claims must cover the actual integrated candidate.
 
+## Impact-driven asynchronous continuous integration
+
+**Verify locally by default; integrate asynchronously when material impact warrants it; confirm the complete outcome before delivery.** Radius selects verification scope, not automatic frequency. Classify the actual changed behavior and transitive consumers at a meaningful candidate boundary (or when impact changes), using the existing VIA analysis. A bug fix is not inherently low-radius; neither a commit, file count, plan transition, nor a green unit test is itself an integration trigger.
+
+| Impact | Default scheduling |
+| --- | --- |
+| R0: isolated local behavior | Focused local verification only; no shared integration job. |
+| R1: one production seam | Focused seam verification; normally local. Use an existing asynchronous runner only when that real seam genuinely needs it. |
+| R2: multi-component path | Queue the smallest affected real-component integration when relevant evidence is missing or invalidated and the candidate is ready. |
+| R3: cross-process/user journey/architectural boundary | Queue affected vertical integration; coalesce required E2E at the integration-ready goal/release candidate under the existing campaign rule. |
+
+Shared contracts, schema/migration, authentication/authority, provider or dependency pins, service topology, environment configuration and highly reused code can warrant R2/R3 even for a one-line fix. Unknown fan-out calls for a targeted dependency check, not automatic full-suite execution. An early integration smoke is justified only by a named material risk not cheaply resolvable locally; do not make full-stack readiness a prerequisite for ordinary coding or focused tests.
+
+When an existing CI, build/test runner, or documented operator supports asynchronous execution, submit the selected work with its exact immutable source/dependency/configuration binding and required environment/fixture identity. Let the deterministic runner execute; continue authorized dependency-independent work instead of repeatedly polling or spending reasoning effort on waiting. If asynchronous execution is unavailable or unsuitable, use the existing synchronous path; never invent a background capability, new orchestration service, parallel implementation authorization, or mandatory queue. Do not proceed as though an unresolved required result passed.
+
+- Coalesce compatible pending changes into one ready candidate and deduplicate equivalent test jobs; do not drop a required contract or negative control. Supersede obsolete queued candidates only when safe, retaining relevant failures, receipts and consequential-operation state.
+- Serialize mutation of a shared integration environment under its existing single owner. Read-only inspection and independent local work may continue. A test job is not permission to deploy to production, take over an active executor, issue credit, or dispatch consequential requests.
+- Consume completed results only for their actual candidate and affected seams. Reuse them on subsequent compatible candidates when the claim-bearing source, dependency, wiring, configuration, fixtures, environment and authority still apply. A hash change alone is not invalidation; a materially changed dependency invalidates the affected evidence. Component passes from incompatible environments do not establish integrated correctness.
+- On failure distinguish product regression, missing/incorrect environment or bootstrap configuration, shared-resource ownership conflict, and genuinely unavailable authority/access. Repair through the existing owner; missing authorized setup is engineering work. If the same blocker recurs without new evidence or a changed prerequisite, stop repeating the unchanged probe and revise the recovery path or record the exact external blocker. Rerun only failed and invalidated paths.
+- At final acceptance consume valid asynchronous results before scheduling additional tests. Required pending/failed evidence remains open; independent work may proceed, but neither queue submission nor partial integration qualifies the goal.
+
+For multi-component delivery, preserve one reproducible maintained integration target via existing bootstrap/configuration owners where the selected outcome requires it. Resolve the material dependency chain early enough to avoid discovering missing service/account/configuration prerequisites one by one at final acceptance. Reuse ordinary local development and disposable focused fixtures where sufficient. Do not construct a new deployment, full environment inventory, approval checkpoint or report merely to classify a local fix. Record the minimal candidate/radius/result binding in the existing tracker or runner metadata, not a parallel ledger.
+
 ## Development before container integration
 
 Use the repository's documented source/dev environment for implementation, debugging, functional tests and connectivity checks. Inspect and reuse the pinned dependencies and test runner; repair missing dev packages there once. A missing SDK or test package is not a reason to inspect images, build a test container or move ordinary development into Docker. Reuse retained dependency services such as PostgreSQL; preserve shared services and unrelated state.

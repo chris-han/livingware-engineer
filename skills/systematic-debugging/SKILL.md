@@ -39,6 +39,10 @@ When a failure is first observed in Docker or hosted infrastructure, preserve th
 
 Skip local-server reproduction only when evidence establishes that the failure is specific to the container or orchestrator boundary, such as image contents, container networking or DNS, mounts, runtime identity or permissions, service discovery, or orchestration state. Record that distinguishing evidence; do not use the exception merely because the original symptom appeared in Docker.
 
+## Recurring integration blockers
+
+Consume the existing runner's candidate-bound failure evidence; distinguish product defects from environment/bootstrap drift, ownership conflict and genuinely unavailable authority or access. When a blocker recurs without changed inputs or new evidence, do not repeat the unchanged probe: identify the shared prerequisite and repair it through its existing authorized owner, choose a smaller compliant path, or record the exact external dependency. Reassess VIA impact and rerun only failed or invalidated paths; a local bug fix does not automatically trigger shared integration. See [impact-driven asynchronous integration](../../docs/verification-impact-analysis-v1.md#impact-driven-asynchronous-continuous-integration).
+
 ## Tool economy
 
 For bounded/local failures, use directly implicated tests/source/errors/diffs first. Add graph/index discovery only after direct inspection leaves a material caller/dependency/ownership question unresolved. Prefer focused commands and bounded results.

@@ -1,3 +1,10 @@
+# 6.18.12 (2026-12-06)
+
+- Extend Verification Impact Analysis with impact-driven asynchronous continuous integration: R0 and normally R1 use focused checks; R2/R3 select affected real integration when evidence is missing or invalidated, with consolidated goal-level E2E.
+- Reuse existing deterministic runners, coalesce compatible candidates, serialize shared environment mutations, continue independent work, and reuse compatible evidence. Do not trigger full integration on every bug fix or commit.
+- Bind material integration dependencies and reproducible bootstrap configuration for cross-component outcomes; distinguish recurrent environment, product, ownership and authorization failures. Update existing planning, execution, debugging and completion skills by reference, without new skills, infrastructure, gates or reports.
+- Qualification: targeted static policy/reference and ten declared distribution-version consistency checks; installed-plugin behavior, actual CI scheduling and engineering-cost improvement remain unmeasured.
+
 # 6.18.11 (2026-12-05)
 
 - Apply repository-owner worktree placement rules before choosing native harness tools or Git fallback. Native automation must honor the required location; persistent project-local storage is the default.

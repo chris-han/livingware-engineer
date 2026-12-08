@@ -1,3 +1,10 @@
+# 6.18.13 (2026-12-08)
+
+- Add Development and Verification Economy to the existing Architecture Delta Principle: assess marginal development/test effort for every new or materially changed architectural decision, comparing incumbent and minimum-sufficient alternatives, one-time and recurring costs, environment parity and reusable evidence.
+- Prefer a common sufficient mechanism across environments; treat implementation mechanisms as substitutable only when applicable properties and binding safety, correctness, integrity and authority requirements are preserved. Justify additional infrastructure, dependency and test burden before adoption.
+- Route the existing brainstorming, planning and VIA guidance through the same policy owner, without new skills, approvals, dependency, test matrix or mandatory benchmark. Preserve the existing local-fix fast path.
+- Owner-directed methodology refinement from observed environment-specific confinement maintenance and test burden. Qualification: targeted static policy/reference and ten declared distribution-version consistency checks; installed-plugin behavior, behavioral evaluation and measured engineering-cost improvement remain unverified.
+
 # 6.18.12 (2026-12-06)
 
 - Extend Verification Impact Analysis with impact-driven asynchronous continuous integration: R0 and normally R1 use focused checks; R2/R3 select affected real integration when evidence is missing or invalidated, with consolidated goal-level E2E.

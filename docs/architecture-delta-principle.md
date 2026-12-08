@@ -1,8 +1,8 @@
 # Architecture Delta Principle
 
 **Status:** normative policy / invariant  
-**Version:** 1.0  
-**Date:** 2026-09-16
+**Version:** 1.1  
+**Date:** 2026-12-08
 
 ## Purpose
 
@@ -74,6 +74,14 @@ Only `PARTIAL` and `UNSATISFIED` create delta items.
 
 Different implementation technology, naming, package structure, or storage mechanism is not itself a delta when the existing implementation satisfies the required semantics and constraints.
 
+## Development and Verification Economy
+
+Every new or materially changed architectural decision must assess its marginal development and testing time and effort before adoption, including initial implementation and transition, reproducible setup, dependencies and infrastructure, local/serving environment parity, integration and regression coverage, CI/build time, diagnosis, deployment and recurring maintenance. Compare the incumbent and the minimum-sufficient alternative; distinguish one-time from recurring costs and name reusable evidence. A concise qualitative estimate with concrete drivers is sufficient where measurements are unavailable. Quantify only when inexpensive and decision-relevant; do not launch a benchmark merely to justify a design note.
+
+Architectural properties are invariants; implementation mechanisms are substitutable when the applicable properties and binding constraints are preserved. Prefer a single sufficient implementation across environments and shared verification evidence. A named mechanism, custom policy, new service or environment-specific implementation must justify its added lifecycle burden against a current requirement or credible failure and the alternatives. If different host mechanisms are necessary, assess the additional compatibility, maintenance and test surface before adopting them. Do not create infrastructure solely for mechanism uniformity when existing supported alternatives satisfy the required properties.
+
+Cost cannot compensate for a violation of binding correctness, safety, security, integrity, authority or other architectural invariants. Preserve the incumbent protected path until a replacement has applicable evidence; fail explicitly rather than silently downgrade. This consideration belongs in the existing Architecture Delta Review/design/ADR, not a new approval gate, risk ledger, test matrix or measurement campaign. Routine non-architectural fixes remain outside this requirement.
+
 ## Minimal delta record
 
 Keep the record proportional to the work. It may live in the design/spec rather than a separate artifact.
@@ -87,6 +95,7 @@ Required properties:
   R1 <property> -> SATISFIED | PARTIAL | UNSATISFIED | UNKNOWN | CONFLICTING
 Verified delta: <only PARTIAL/UNSATISFIED gaps>
 Scope fence / does not change: <existing owners and boundaries preserved>
+Development/test impact: <incumbent vs smallest sufficient alternative; one-time/recurring effort, environment parity, evidence reuse, reason for added burden>
 Closing evidence: <observable proof for each delta item>
 Disposition: <one value below>
 ```
@@ -117,7 +126,8 @@ Before `PROCEED_WITH_DELTA`, all of the following must hold:
 6. every proposed change resolves at least one verified delta item;
 7. every delta item has an observable closing condition;
 8. existing invariants are preserved or explicitly superseded by the governing requirement;
-9. the proposed scope does not exceed the smallest evidence-supported change envelope.
+9. the proposed scope does not exceed the smallest evidence-supported change envelope;
+10. development and verification impact is assessed proportionately, and any added lifecycle burden is justified without weakening binding properties.
 
 If a nearby cleanup, abstraction, dependency replacement, or refactor does not satisfy a delta item or block its closure, classify it as follow-up debt rather than expanding the current architecture change.
 
@@ -125,6 +135,7 @@ If a nearby cleanup, abstraction, dependency replacement, or refactor does not s
 
 - **Architecture by assumption** — design begins before current-state reconstruction.
 - **Duplicate capability** — a new subsystem duplicates an existing semantically adequate owner.
+- **Lifecycle-cost blind spot** — a locally beneficial mechanism is made mandatory without considering downstream development, environment divergence, recurring regression or maintenance costs.
 - **Technology-driven delta** — a preferred database/framework/package is treated as a requirement without an unmet property that demands it.
 - **Stale-state delta** — the gap existed historically but current implementation already closed it.
 - **Unknown presented as missing** — absence of evidence is turned into implementation work.

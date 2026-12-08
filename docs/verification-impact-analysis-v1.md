@@ -4,6 +4,8 @@ Status: Active engineering verification policy
 
 Verification Impact Analysis (VIA) selects the smallest verification surface capable of falsifying the claim implied by a change. It exists to reduce CI time, agent latency, and token cost without weakening evidence.
 
+At architecture selection, apply [Development and Verification Economy](architecture-delta-principle.md#development-and-verification-economy): prefer common sufficient mechanisms and compatible local/serving evidence rather than independent environment-specific test lanes. Actual host, configuration, dependency and trust-boundary differences still require the affected checks; shared code or identical names do not prove equivalence. Plan only the incremental checks needed to close those differences, not duplicate full campaigns.
+
 ## Principle
 
 Test scope follows observed production impact radius, not diff size and not habit. Scope does not determine execution frequency: an R3 change needs goal-level E2E evidence, not an E2E run after every task.

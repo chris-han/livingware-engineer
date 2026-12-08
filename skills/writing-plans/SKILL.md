@@ -29,7 +29,7 @@ For real product features, define the smallest user task, target user and first 
 
 ### Architecture and UI
 
-For a material architecture/cross-owner/storage change, apply `docs/architecture-delta-principle.md` and bind the verified delta to tasks. UNKNOWN is an investigation, not proof of missing architecture; `NO_CHANGE_REQUIRED` never creates implementation scope. For material UI task-flow/IA work, follow `docs/ia-before-ui.md` and `frontend-design`; record `GO_FOR_UI | REVISE_IA | NOT_APPLICABLE` in the plan, reusing existing IA for unchanged paths. Do not preload the UI craft tool merely because the plan mentions a UI stage.
+For a material architecture/cross-owner/storage change, apply `docs/architecture-delta-principle.md` and bind the verified delta to tasks. UNKNOWN is an investigation, not proof of missing architecture; `NO_CHANGE_REQUIRED` never creates implementation scope. Carry the accepted [development/test impact](../../docs/architecture-delta-principle.md#development-and-verification-economy) into actual implementation and affected verification tasks; reuse supported environments and evidence, avoid unnecessary divergent configurations or test lanes. Reopen design only when a material new dependency or lifecycle cost changes the accepted choice. For material UI task-flow/IA work, follow `docs/ia-before-ui.md` and `frontend-design`; record `GO_FOR_UI | REVISE_IA | NOT_APPLICABLE` in the plan, reusing existing IA for unchanged paths. Do not preload the UI craft tool merely because the plan mentions a UI stage.
 
 ### Verification Impact Analysis
 

@@ -1,3 +1,10 @@
+# 6.18.17 (2026-12-09)
+
+- Extend Verification Impact Analysis with marginal assurance across delivery stages: reuse applicable passing results; rerun only for a failed/uncovered required property, materially invalidated evidence or genuine target-environment difference.
+- For compatible containerized releases, complete applicable qualification locally, promote the exact artifacts, and run one bounded real serving integration smoke with necessary target-specific checks. Keep regression, smoke, UAT and release gates aligned; repair portable defects locally and requalify only affected paths.
+- Link the existing planning, execution and contributor guidance to the policy owner. No new skill, framework, approval, test matrix or mandatory evidence campaign. Binding correctness, security, authority and native-target acceptance remain intact.
+- Owner-directed patch release. Static policy/link and declared distribution-version consistency checked; installed behavior and actual savings remain unmeasured.
+
 # 6.18.16 (2026-12-09)
 
 - Add Verification-First Refactoring to the existing Architecture Delta Principle: plan implementation, verification and operational deltas together; retain, adapt, retire or add affected checks, fixtures, smoke/UAT, CI/release gates and deployment/recovery procedures against authorized target properties.

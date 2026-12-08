@@ -1,3 +1,9 @@
+# 6.18.16 (2026-12-09)
+
+- Add Verification-First Refactoring to the existing Architecture Delta Principle: plan implementation, verification and operational deltas together; retain, adapt, retire or add affected checks, fixtures, smoke/UAT, CI/release gates and deployment/recovery procedures against authorized target properties.
+- Update affected executable expectations and acceptance contracts before corresponding production implementation; keep unchanged behavioral oracles for pure refactors and disposable exploratory probes for unresolved diagnosis. Retire obsolete mechanism-specific gates rather than adapting new implementation to satisfy them. Preserve binding safety, integrity, authority, spending and correctness requirements.
+- Route existing design, planning, execution, TDD and VIA guidance through the same policy owner; no new skill, dependency, approval, mandatory matrix or broad verification campaign. Owner-directed patch release. Qualification: static source, link and declared distribution-version consistency; installed behavior and measured engineering savings remain unverified.
+
 # 6.18.15 (2026-12-08)
 
 - Refine existing TDD and Verification Economy guidance: triage exploratory probes versus clear behavior tests; retain successful fixes with discriminating regression coverage, update superseded expectations before execution, and remove tests dedicated to retired code. Preserve valid oracles and required acceptance.

@@ -6,6 +6,8 @@ Verification Impact Analysis (VIA) selects the smallest verification surface cap
 
 At architecture selection, apply [Development and Verification Economy](architecture-delta-principle.md#development-and-verification-economy): prefer common sufficient mechanisms and compatible local/serving evidence rather than independent environment-specific test lanes. Actual host, configuration, dependency and trust-boundary differences still require the affected checks; shared code or identical names do not prove equivalence. Plan only the incremental checks needed to close those differences, not duplicate full campaigns.
 
+Apply [Verification-First Refactoring](architecture-delta-principle.md#verification-first-refactoring) before implementing an authorized material change: assess the affected acceptance contract as well as the production impact radius. Retain invariant checks, adapt superseded expectations, retire obsolete mechanism-specific tests/fixtures/smoke/UAT/CI/release gates, and add only missing required coverage. Update affected verification contracts first, including operator prerequisites enforcing old assumptions. Preserve valid oracles, actual trust boundaries and required integrated acceptance; neither old gate failure nor a desire for green authorizes a contract change. Reuse existing plan and test owners; no new matrix or test lane.
+
 ## Principle
 
 Test scope follows observed production impact radius, not diff size and not habit. Scope does not determine execution frequency: an R3 change needs goal-level E2E evidence, not an E2E run after every task.

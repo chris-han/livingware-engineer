@@ -21,6 +21,10 @@ Select the cheapest discriminating check for the current uncertainty and impact.
 - Behavior-preserving refactor: reuse adequate passing characterization/regression coverage before and after; do not change expected behavior or manufacture a failing test.
 - Existing adequate coverage or low-risk change: reuse the relevant test or direct inspection rather than adding duplicate tests. Required security, integrity, real-component and user acceptance checks remain binding.
 
+## Verification-first refactoring
+
+For an authorized material refactor or mechanism/requirement change, follow [Verification-First Refactoring](../../docs/architecture-delta-principle.md#verification-first-refactoring) and the plan's verification delta. Before corresponding production edits, update affected executable tests and acceptance contracts (including fixtures, smoke/UAT and release/operator gates) that encode superseded assumptions. Define intended behavior independently; preserve invariant tests and valid negative controls. Establish a discriminating RED for clear changed behavior when proportionate; a pure behavior-preserving refactor uses unchanged passing coverage, not artificial failures. Do not defer obsolete gate removal until final acceptance or patch implementation to satisfy an unauthorized historical assumption. Unresolved diagnosis still uses disposable trials and regression coverage only for the successful fix. If an executable check depends on not-yet-created implementation, specify its target expectation first and complete the smallest executable check alongside the corresponding change. Never weaken a binding requirement merely to make the test pass.
+
 ## Core Contract
 
 Tests should assert real behavior. Mock only true external/nondeterministic boundaries when necessary. Do not use an internal mock as evidence that an architectural path exists.

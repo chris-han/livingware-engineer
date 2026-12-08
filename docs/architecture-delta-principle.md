@@ -1,8 +1,8 @@
 # Architecture Delta Principle
 
 **Status:** normative policy / invariant  
-**Version:** 1.1  
-**Date:** 2026-12-08
+**Version:** 1.2  
+**Date:** 2026-12-09
 
 ## Purpose
 
@@ -82,6 +82,16 @@ Architectural properties are invariants; implementation mechanisms are substitut
 
 Cost cannot compensate for a violation of binding correctness, safety, security, integrity, authority or other architectural invariants. Preserve the incumbent protected path until a replacement has applicable evidence; fail explicitly rather than silently downgrade. This consideration belongs in the existing Architecture Delta Review/design/ADR, not a new approval gate, risk ledger, test matrix or measurement campaign. Routine non-architectural fixes remain outside this requirement.
 
+## Verification-First Refactoring
+
+Required properties, not historical implementation or verification mechanisms, are the invariants. When an authorized architectural or behavioral change replaces a mechanism, changes a requirement, or removes a capability, plan the implementation, verification and operational deltas together. Before changing implementation, inspect the affected tests, fixtures, integration/smoke scripts, UAT acceptance, CI/release predicates, deployment and recovery procedures. Include indirect operator prerequisites that depend on a retired mechanism, not just unit tests.
+
+Use the smallest in-place disposition in the existing design/plan: **RETAIN** invariant checks; **ADAPT** affected checks to the independently established target contract; **RETIRE** checks, fixtures and gates that exclusively enforce superseded behavior or unnecessary mechanisms; **ADD** a focused check only for a new or uncovered required property. Update affected verification contracts and executable expectations before corresponding implementation changes. For clear changed behavior, establish a discriminating failing test or acceptance check first when proportionate; for behavior-preserving refactors keep behavioral expectations and passing characterization coverage unchanged. Do not force RED for a pure structural change. Exploratory diagnosis may use disposable probes before committing to a solution; retain permanent regression coverage for the demonstrated successful fix, not failed attempts.
+
+Stage-specific acceptance follows the authorized product stage and actual risks. For example, an explicitly disposable test environment may use a fresh scoped smoke invocation without inheriting commercial historical settlement or receipt prerequisites that are not required there. This does not authorize discarding real obligations, bypassing spend limits, tenant isolation, safety, authority or data integrity, or weakening a valid oracle merely to get green. A changed contract must be explicit and established independently of the implementation result.
+
+Treat revised checks, automation and operational prerequisites as implementation deliverables, not later cleanup. Reuse valid evidence and verify only affected properties on the real resulting path. Completion includes retirement of obsolete mechanism-specific code/tests/gates and alignment of maintained smoke/UAT/deployment procedures; do not add a new matrix, approval gate, test campaign or standalone plan. Routine fixes use existing TDD triage.
+
 ## Minimal delta record
 
 Keep the record proportional to the work. It may live in the design/spec rather than a separate artifact.
@@ -96,6 +106,7 @@ Required properties:
 Verified delta: <only PARTIAL/UNSATISFIED gaps>
 Scope fence / does not change: <existing owners and boundaries preserved>
 Development/test impact: <incumbent vs smallest sufficient alternative; one-time/recurring effort, environment parity, evidence reuse, reason for added burden>
+Verification/operational delta: <affected checks, fixtures, smoke/UAT/release gates and procedures; retain/adapt/retire/add; update before corresponding implementation>
 Closing evidence: <observable proof for each delta item>
 Disposition: <one value below>
 ```
@@ -127,7 +138,8 @@ Before `PROCEED_WITH_DELTA`, all of the following must hold:
 7. every delta item has an observable closing condition;
 8. existing invariants are preserved or explicitly superseded by the governing requirement;
 9. the proposed scope does not exceed the smallest evidence-supported change envelope;
-10. development and verification impact is assessed proportionately, and any added lifecycle burden is justified without weakening binding properties.
+10. development and verification impact is assessed proportionately, and any added lifecycle burden is justified without weakening binding properties;
+11. applicable verification and operational deltas are identified before implementation, with the order and necessary retirement bound to the target contract.
 
 If a nearby cleanup, abstraction, dependency replacement, or refactor does not satisfy a delta item or block its closure, classify it as follow-up debt rather than expanding the current architecture change.
 
@@ -150,7 +162,8 @@ Architecture Delta answers **what must change**. It precedes Engineering/Verific
 Working context / current evidence
   -> Architecture Delta Probe
   -> minimal candidate change
-  -> impact analysis
+  -> impact analysis and verification/operational delta
+  -> update affected verification contracts
   -> implementation
   -> verification
   -> delta closure

@@ -11,19 +11,25 @@ Entry: intended changed behavior or the preservation contract is defined well en
 Exit: focused behavior evidence is green and the implementation is ready for any broader completion/integration claim.
 Do not retain debugging instructions after diagnosis is established, and do not preload final verification while implementation is active.
 
+## Test Triage
+
+Select the cheapest discriminating check for the current uncertainty and impact. Before writing or running tests, identify the current behavior contract, relevant production path and failure the check can detect.
+
+- Unresolved diagnosis or implementation approach: use bounded disposable probes/trials; do not write permanent tests for abandoned hypotheses or obsolete paths. Once a correction works, retain only necessary regression coverage for the demonstrated correct behavior.
+- Clear new/changed behavior or reproducible defect: prefer one focused failing behavioral test/reproducer first when cheaper. If exploration already produced a working fix, keep it; add or reuse a focused regression and establish that it rejects the original defect or missing behavior with a proportionate negative control. Never invent a RED result or rebuild costly historical environments just for ceremony; disclose any material verification gap.
+- Superseded behavior: establish the authorized new contract independently of the implementation, update stale expectations before running them, and preserve still-valid constraints. Retire code, dedicated tests, fixtures and CI references for confirmed retired behavior; do not test or preserve legacy compatibility without a current requirement. Never change a valid oracle merely to obtain green.
+- Behavior-preserving refactor: reuse adequate passing characterization/regression coverage before and after; do not change expected behavior or manufacture a failing test.
+- Existing adequate coverage or low-risk change: reuse the relevant test or direct inspection rather than adding duplicate tests. Required security, integrity, real-component and user acceptance checks remain binding.
+
 ## Core Contract
-
-Choose the cycle that matches the change:
-
-- New/changed behavior: establish a meaningful failing behavioral test, implement the minimum change, then make it green.
-- Bug fix: use a defect reproducer or negative control that fails for the diagnosed defect, then fix and make it green.
-- Behavior-preserving refactor: establish adequate passing characterization/regression coverage first, refactor, then preserve the same observable behavior.
 
 Tests should assert real behavior. Mock only true external/nondeterministic boundaries when necessary. Do not use an internal mock as evidence that an architectural path exists.
 
 For architectural changes, at least one completion path must exercise changed in-repo production components through real wiring. For frontend/UI changes, completion requires the affected real-browser behavior/render evidence appropriate to the change.
 
 ## Tool Economy
+
+Use the existing documented runner and quiet/failure-only modes. Pass/skip summary and exit status suffice on success; inspect only actionable failure diagnostics on demand. Retain executable tests and necessary fixtures, not routine successful execution artifacts. Follow [Token-Efficient Execution](../using-superpowers/references/token-efficient-execution.md#2-keep-tool-output-bounded-and-falsifiable) and stop when sufficient verification is green.
 
 For a bounded change with known files and diagnosis, read those files and run the focused test directly. Do not enumerate repositories, build a code graph, inspect whole-workspace impact, or load browser/integration procedures unless the observed impact radius requires them.
 

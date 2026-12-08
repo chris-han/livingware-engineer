@@ -12,8 +12,9 @@
 ## 2. Keep tool output bounded and falsifiable
 
 - Prefer targeted paths, symbols, line ranges, diffs and short status commands over whole-repository listings, full-file rereads and repeated searches for settled owner maps. Reuse source/commit hashes and re-read when code changed or evidence is stale.
-- For passing tests, report `command, source SHA, suite, pass/skip counts, duration, consequential warnings`. Keep full machine logs in the existing evidence location when needed.
-- For a failing test, expose the first **actionable** failing assertion/stack excerpt, the affected scope and log reference; expand the output only if the diagnosis needs it. Never silently discard distinct failures, suppress errors, misreport coverage or truncate the sole proof of a critical boundary.
+- Run the repository's existing runner with quiet/failure-only options (or a bounded wrapper that preserves exit status and exposes failures). On success return only exit status and a one-line scoped PASS/count summary; for a successful build, exit status suffices. Mention consequential warnings and material skips only. Do not print per-test successes, routine warnings, verbose assertions, full build logs or duplicate command/SHA/duration metadata unless needed for the claim.
+- On failure, expose actionable failing names/assertions and relevant error excerpts, grouping repetitions; retain temporary diagnostics only as needed for repair/recovery and expand on demand. Never hide distinct material failures, suppress errors, misreport coverage or truncate required proof.
+- **Ordinary test evidence:** committed executable tests and necessary fixtures are the durable reproducible asset. Successful execution must actually be observed, but is transient; do not generate or retain separate passing logs, result JSON/Markdown, screenshots, evidence packages or duplicate summaries. Reuse existing CI/runner metadata or a minimal live checkpoint if needed; do not require a per-run receipt. Preserve independently required contractual, regulatory, production acceptance, security, financial, audit/replay and research records, or diagnostics necessary for unresolved recovery. Test source alone does not prove a specific run passed. Do not delete required existing records.
 - For diffs, inspect impacted hunks and interfaces first; fetch surrounding context only on ambiguity. Avoid pasting full files or repeated complete tool outputs into coordinator/subagent prompts.
 
 ## 3. Load skills and hand off context progressively
@@ -47,9 +48,9 @@ Use [Execution Economics](../../executing-plans/references/execution-economics.m
 
 ## Behavioral checks
 
-1. Ten routine successful tool calls: **zero obligatory user-visible narrated updates**; actual results stay in evidence.
+1. Ten routine successful tool calls: **zero obligatory user-visible narrated updates**; passing tests produce only a scoped summary, not separate retained evidence.
 2. Multi-minute subagent wait: internal reconciliation without repeated status posts; a real blocker still reaches the user.
-3. Failing broad test: concise actionable error **plus retained complete log**, followed by scoped diagnosis/retest.
+3. Failing broad test: concise actionable error, deeper temporary diagnostics only as needed, then scoped diagnosis/retest; preserve independently required records.
 4. New lifecycle bug in an otherwise green task: record/recover and tell the user when it materially changes outcome, not after every fix attempt.
 5. Final completion: concise, evidence-grounded, with no hidden failure and no unsupported speedup claim.
 6. Cascade recovery: a missing-context or environment failure routes to the owning correction; a capability-limited failure may escalate directly. No blind retry, extra reviewer, unsupported model switch, or weakened acceptance.

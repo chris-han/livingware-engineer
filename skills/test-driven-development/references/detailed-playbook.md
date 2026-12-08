@@ -10,7 +10,7 @@ This reference preserves the expanded workflow guidance. Load it only when the c
 
 ## Overview
 
-For new behavior and bug fixes, establish the failing behavioral test first, then implement the minimum change to pass. For behavior-preserving refactors, establish adequate passing coverage first and keep it green.
+Apply [test triage](../SKILL.md#test-triage) first. Use focused test-first work when behavior/diagnosis is clear and it reduces total cost; when exploration has established a successful correction, preserve it and add or reuse a discriminating regression. For behavior-preserving refactors, establish adequate passing coverage first and keep it green.
 
 **Core principle:** Use an oracle that distinguishes the intended change: a meaningful failure for new behavior or a defect, and adequate before/after coverage for behavior preservation.
 
@@ -24,38 +24,17 @@ For new behavior and bug fixes, establish the failing behavioral test first, the
 
 **Choose the test cycle by the intended change:**
 
-- **New or changed behavior:** failing behavioral test → implementation → green.
-- **Bug fix:** defect reproducer or defect-restoring negative control → fix → green. Unrelated passing tests do not prove the defect is fixed.
+- **New or changed behavior / bug fix:** prefer failing behavioral test or reproducer → minimum implementation → green when clear; otherwise bounded exploration → successful correction → focused regression with proportionate negative control. Unrelated passing tests do not prove the defect is fixed. Do not retain tests for failed hypotheses.
+- **Superseded or retired behavior:** update independently authorized stale expectations before running them; remove tests and fixtures dedicated to confirmed retired code. Do not weaken valid assertions to obtain green.
 - **Behavior-preserving refactor:** establish adequate passing characterization/regression coverage → refactor → the same coverage remains green. Reuse existing tests; add characterization only for uncovered behavior. Do not manufacture a failing test or delete valid refactoring merely to create a RED phase.
 
 A refactor preserves observable contracts, including errors, side effects, ordering, and persistence semantics—not just return values. If the change intentionally alters any required behavior, use the new/changed-behavior cycle for that part. Select integration/browser coverage by impact radius in every case.
 
 If a refactor has already been made without a verified baseline, preserve the work and verify the same relevant coverage against the pre-change version and current version in isolation. Until that comparison is available, report preservation as unverified; do not invent a RED result.
 
-**Exceptions (ask your human partner):**
-- Throwaway prototypes
-- Generated code
-- Configuration files
+## Discriminating regression, not test-order ritual
 
-Thinking "skip TDD just this once"? Stop. That's rationalization.
-
-## The Iron Law
-
-```
-NO NEW OR CHANGED BEHAVIOR WITHOUT A FAILING BEHAVIORAL TEST FIRST
-```
-
-The following RED-first rules apply to new/changed behavior and bug fixes, not behavior-preserving refactors. The refactor path above uses a passing baseline and regression comparison.
-
-Write new behavior before its test? Restart that change from a meaningful failing test. Preserve user-owned and unrelated work.
-
-**No exceptions:**
-- Don't keep it as "reference"
-- Don't "adapt" it while writing tests
-- Don't look at it
-- Do not claim RED evidence without observing the intended failure
-
-Implement fresh from tests. Period.
+For the selected test-first cycle, observe the intended RED then GREEN. A successful exploratory implementation need not be discarded or recreated. Its eventual regression must distinguish the intended behavior from the defect or missing behavior; reuse existing evidence or a small defect-restoring control where practical. Never claim an unobserved RED or weaken a binding acceptance requirement. The following RED-GREEN steps describe the test-first route; they are not a mandatory replay for a demonstrated fix.
 
 ## Red-Green-Refactor
 
@@ -220,7 +199,7 @@ For any change that introduces, modifies, or depends on multiple in-repo product
 
 After a fix, rerun the affected regression tests and invalidated integration checks. Reuse other results only under `superpowers:verification-before-completion`. Existing tests that cover the required behavior need not be duplicated at every layer. Add coverage for actual gaps and preserve a defect-reproducing negative control for new regression tests.
 
-Test output is the default verification result. Give a concise outcome, commands/results, and remaining gaps; do not generate separate verification files or intermediate reports unless explicitly required by the user or repository. Product-required runtime records are a separate correctness requirement, not development paperwork.
+Use quiet/failure-only runner output. Report a concise scoped PASS or actionable failure and material gaps; retain test code and required fixtures, not routine successful execution logs or reports. See [Token-Efficient Execution](../../using-superpowers/references/token-efficient-execution.md#2-keep-tool-output-bounded-and-falsifiable). Required product/runtime records and execution-specific evidence remain binding.
 
 **Mandatory rule:**
 
@@ -309,17 +288,17 @@ When writing or changing any test, read [writing-good-tests.md](writing-good-tes
 
 ## Common Rationalizations
 
-The RED-first rationalizations below concern new/changed behavior and bug fixes. Passing characterization coverage is the required starting point for a behavior-preserving refactor, not a rationalization.
+These rationalizations apply to the chosen test-first route and to unverified implementation, not to the authorized exploratory-fix route in test triage. Passing characterization is appropriate for a behavior-preserving refactor.
 
 | Excuse | Reality |
 |--------|---------|
 | "Too simple to test" | Simple code breaks. Test takes 30 seconds. |
-| "I'll test after" | Tests written after pass immediately — which proves nothing. |
-| "Tests after achieve same goals" | Tests-after answer "what does this do?"; tests-first answer "what should this do?" |
+| "I'll test after" | A green-only assertion is insufficient if its ability to detect the defect is unknown; establish a discriminating regression. |
+| "Tests after achieve same goals" | Derive expectations independently from the intended contract and use a proportionate negative control, not the current implementation output. |
 | "Already manually tested" | Manual testing is ad-hoc and not repeatable. |
 | "Deleting X hours is wasteful" | Sunk cost fallacy. Keeping code you can't trust is the waste. |
-| "Keep new behavior as reference, write tests first" | Do not call that test-first development; establish the missing-behavior failure before reimplementing. |
-| "Need to explore first" | Fine. Throw away exploration, start with TDD. |
+| "Keep new behavior as reference, write tests first" | Do not call it test-first; preserve working code and verify its discriminating regression. |
+| "Need to explore first" | Use disposable probes; discard failed approaches, retain the successful fix and necessary regression. |
 | "Test hard = design unclear" | Listen to test. Hard to test = hard to use. |
 | "TDD will slow me down" | TDD catches bugs before commit and prevents regressions. |
 | "Manual test faster" | Manual doesn't prove edge cases. |
@@ -333,7 +312,7 @@ The RED-first rationalizations below concern new/changed behavior and bug fixes.
 
 ## Red Flags - STOP and Start Over
 
-Apply RED-first flags to new/changed behavior and bug fixes. For behavior-preserving refactors, stop for missing baseline coverage or changed behavior—not merely because a test passes.
+Apply RED-first flags only to the selected test-first route. For successful exploratory fixes, flag absent discriminating coverage instead. For refactors, flag missing baseline coverage or changed behavior—not merely a passing test.
 
 - Code before test
 - Test after implementation
@@ -394,7 +373,7 @@ PASS
 Before marking work complete:
 
 - [ ] Every new function/method with meaningful behavior has a test
-- [ ] New/changed behavior and bug fixes: observed the behavioral test or defect control fail for the intended reason before implementing the fix
+- [ ] New/changed behavior and bug fixes: observed an applicable discriminating failure/control and passing behavior, or explicitly disclosed a material gap; no manufactured RED or mandatory recreation of working fixes
 - [ ] Behavior-preserving refactors: adequate characterization/regression coverage passes before and after; no unacknowledged observable behavior change
 - [ ] Wrote only the code needed for the selected behavior or preservation contract
 - [ ] Affected local regression tests pass; required sprint-exit integration checks pass before integrated completion
@@ -436,7 +415,7 @@ Can't check the UI boxes for frontend work? The frontend implementation is not c
 
 ## Debugging Integration
 
-Bug found? Write failing test reproducing it. Follow TDD cycle. Test proves fix and prevents regression.
+Bug found? Select a reproducer or disposable diagnostic probe, verify the correction, and retain only necessary discriminating regression coverage.
 
 If the bug occurs at a component boundary, add or strengthen the real-component integration test that reproduces the broken wiring as well.
 
@@ -455,4 +434,4 @@ Do not run both unless the evidence requires both
 Otherwise -> not complete
 ```
 
-No exceptions without your human partner's permission.
+Use the authorized test-triage routes above; exceptions to binding acceptance still require governing authority.

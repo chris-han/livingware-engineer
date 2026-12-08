@@ -1,3 +1,9 @@
+# 6.18.15 (2026-12-08)
+
+- Refine existing TDD and Verification Economy guidance: triage exploratory probes versus clear behavior tests; retain successful fixes with discriminating regression coverage, update superseded expectations before execution, and remove tests dedicated to retired code. Preserve valid oracles and required acceptance.
+- Quiet passing-test/build output by default; retain executable tests and necessary fixtures rather than routine successful-run logs, reports, receipts or screenshots. Keep required execution-specific evidence and unresolved failure diagnostics; reuse existing runner metadata where useful.
+- Owner-directed patch release, no new skill, dependency, approval gate or paid eval. Qualification: scoped source review and declared distribution version consistency; live installed-plugin behavior and measured token savings remain unverified.
+
 # 6.18.14 (2026-12-08)
 
 - Introduce an owner-directed adaptive engineering cascade candidate in the existing Token-Efficient Execution reference and Subagent-Driven Development model-selection guidance. Select sufficient capability, verify actual outcomes, attribute failures before informed recovery or justified escalation, and stop at existing acceptance/authority/budget limits.

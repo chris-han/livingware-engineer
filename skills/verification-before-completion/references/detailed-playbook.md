@@ -6,7 +6,7 @@ Load only the section needed to resolve a specific question left open by the com
 
 Bind a reused result to the relevant implementation, tests, dependencies, configuration, fixtures, environment and acceptance contract at production time, not merely its reporting time. Use runner/CI/Git metadata already available. If the contract changed, distinguish `EXACT_REUSE`, `PARTIAL_REUSE` and `STALE` where useful; new or strengthened requirements need direct support. Uncertain identity is not a passing result. Live external claims need current observations.
 
-Inspect the assertion's meaning: inputs, expected outcome, oracle, real components, forbidden substitutes and any required repeats/thresholds. A test name, metadata validator or green command list alone does not establish coverage. One run can cover many requirements; retain one result and reference the relevant assertions only for unresolved questions. Do not manufacture a parallel evidence package.
+Inspect the assertion's meaning: inputs, expected outcome, oracle, real components, forbidden substitutes and any required repeats/thresholds. A test name, metadata validator or green command list alone does not establish coverage. One run can cover many requirements; reuse its observed outcome and reference relevant assertions only for unresolved questions. Routine successful runs need no separately retained result artifact. Do not manufacture a parallel evidence package.
 
 ## Final acceptance and integration
 
@@ -53,4 +53,4 @@ For simple or tightly scoped work, the same observation may establish all releva
 
 When the requested deliverable is a human-readable evidence/research artifact, independently inspect its provenance, denominators, limitations, stopping reason and demonstrated versus unproved claims. This does not require an extra report about that inspection. Governance hashes attest to a performed review; recomputing a hash is not reviewing the changed content. Refresh only affected reviewed bindings.
 
-Preserve required product audit, financial/security/replay records and useful failure evidence at their existing owner. Keeping a raw log locally does not require loading it into model context. Default to bounded summaries and inspect deeper only for the current unresolved failure. Stop when the declared claim is sufficiently supported.
+Preserve required product audit, financial/security/replay records and diagnostics needed for unresolved recovery at their existing owner. Apply [Token-Efficient Execution](../../using-superpowers/references/token-efficient-execution.md#2-keep-tool-output-bounded-and-falsifiable): retain executable tests and fixtures, not routine successful-run evidence. Use bounded summaries and inspect deeper only for the current unresolved failure. Stop when the declared claim is sufficiently supported.

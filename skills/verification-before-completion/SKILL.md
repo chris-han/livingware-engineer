@@ -13,6 +13,8 @@ description: Use at imminent delivery, final-goal, integration, merge or release
 
 For materially affected AI-context behavior, apply [Minimum Sufficient Context](../using-superpowers/SKILL.md#context-cost-discipline): verify the effective payload and retained access, task semantics, evidence and continuity together. Protect a qualified efficiency baseline with focused automated regressions; distinguish estimated overhead from provider-reported usage and total task cost. Repeat bounded matched model tests only for a material unresolved impact or required empirical claim, not every release.
 
+For ordinary tests, use [Token-Efficient Execution](../using-superpowers/references/token-efficient-execution.md#2-keep-tool-output-bounded-and-falsifiable): observe actual passing execution, retain test code and necessary fixtures, and report only the scoped result and material gaps. No separate successful-run artifact or evidence report is required; reuse native runner metadata when applicable. Required execution-specific records remain binding.
+
 ## Deliverable acceptance — all production work
 
 **Local correctness ≠ integrated correctness ≠ user acceptance.** Use the intended user, job, deliverable and usage context from the authoritative requirements. At final acceptance, consider three distinct evidence layers:

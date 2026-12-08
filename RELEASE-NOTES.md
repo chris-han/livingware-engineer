@@ -1,3 +1,9 @@
+# 6.18.14 (2026-12-08)
+
+- Introduce an owner-directed adaptive engineering cascade candidate in the existing Token-Efficient Execution reference and Subagent-Driven Development model-selection guidance. Select sufficient capability, verify actual outcomes, attribute failures before informed recovery or justified escalation, and stop at existing acceptance/authority/budget limits.
+- Preserve adequate direct execution, required correctness and review independence; no new skill, router, dependency, mandatory verifier or parallel candidate authorization. Optimize whole-loop cost per verified outcome, not model price alone.
+- Qualification: source-only distribution consistency and scoped diff review; live Codex behavior and measured cost/quality benefit remain unverified. Published for normal plugin upgrade at owner direction. Rollback baseline: `backup/v6.18.13-pre-cascade` (bb9a2e1f5864062308dc0ce953ffb30c947f5904); revert cascade guidance in a new monotonically increasing release if needed.
+
 # 6.18.13 (2026-12-08)
 
 - Add Development and Verification Economy to the existing Architecture Delta Principle: assess marginal development/test effort for every new or materially changed architectural decision, comparing incumbent and minimum-sufficient alternatives, one-time and recurring costs, environment parity and reusable evidence.

@@ -88,7 +88,7 @@ Keep recovery state compact: plan identity, completed-unit commit references, cu
 
 Choose from models actually available in the harness, using task difficulty, required judgment, latency, and total cost. Retain the session model when it is adequate. Use a cheaper model for genuinely mechanical work or a stronger/fresh context when a demonstrated limitation warrants it; neither price nor task title determines the choice alone.
 
-Do not mandate the most capable model for every final review, invent model tiers, or require a model-selection tool the platform lacks. Model-specific mappings belong in platform adapters. Escalate a stuck task only with a concrete change in context, hypothesis, decomposition, or capability.
+Do not mandate the most capable model for every final review, invent model tiers, or require a model-selection tool the platform lacks. Model-specific mappings belong in platform adapters. Escalate a stuck task only with a concrete change in context, hypothesis, decomposition, or capability. For materially useful model/effort choices or failed-attempt recovery, use [Adaptive engineering cascade](../using-superpowers/references/token-efficient-execution.md#adaptive-engineering-cascade-candidate-not-yet-behaviorally-qualified); no extra dispatch, verifier or fixed escalation ladder is required.
 
 ## The Task Loop
 

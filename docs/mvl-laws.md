@@ -2,6 +2,8 @@
 
 These laws sit under the Minimum Viable Loop (MVL) principle and define cross-cutting product and architecture invariants. Skills may add domain-specific guidance, but must not weaken them.
 
+**Foundational design rationale:** [Semantier Design Philosophy — Invariance-Centric Complex Systems Engineering](https://github.com/chris-han/semantier-runtime/blob/main/docs/canonical/design-philosophy.md), particularly responsibility and goal determinacy, freedom of paths and processes, minimal procedural constraint, and prospective freedom / retrospective lineage. Livingware applies these ideas as project-independent engineering principles: preserve binding requirements and observable acceptance properties, allow substitutable implementation paths, and make a procedure mandatory only where its necessity follows from an applicable legal, authority, safety, security, integrity, correctness, or business-control requirement. Learned or preferred workflows are not binding merely because they have worked before. Existing explicit user and repository requirements remain binding. This is a design-rationale citation, not an installation dependency, a new gate, or an import of Semantier runtime policy; Livingware retains ownership of its engineering contracts.
+
 ## MVL Law 1 — Fast-to-Aha: ambient governance, interruptive only by exception
 
 Preserve governance as an explicit safety and authority boundary, but do not make it the default blocking interaction for exploration, context formation, comparison, preview, reversible local work, or other low-risk paths. Form the useful working context and expose the useful result first. Keep the gate present, recorded, inspectable, and default-pass.

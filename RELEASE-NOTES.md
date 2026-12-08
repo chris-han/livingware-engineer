@@ -1,3 +1,9 @@
+# 6.18.18 (2026-12-09)
+
+- Extend the existing Research Methodology evidence-first census with dependency-first capability review: inspect pinned/local implementations, relevant upstream changes and merged/open PRs before widening alternative software research.
+- Distinguish SDK availability, integration, real-path operation and relevant continuous lifecycle coverage; classify residual capability gaps, preserve domain invariants and prefer sufficient native/upstream reuse over duplicate mechanisms. STOP broad surveys when credible outcomes no longer change the decision; route known integration defects to engineering.
+- Owner-directed patch release. No new skill, dependency, gate, mandatory matrix or benchmark. Static source/link and declared distribution-version consistency only; installed behavior and measured savings remain unverified.
+
 # 6.18.17 (2026-12-09)
 
 - Extend Verification Impact Analysis with marginal assurance across delivery stages: reuse applicable passing results; rerun only for a failed/uncovered required property, materially invalidated evidence or genuine target-environment difference.

@@ -19,7 +19,7 @@ Reading design constraints first does not mean choosing a template before unders
 Record:
 
 - **JTBD:** target user, triggering situation, desired outcome, current workaround/friction, and observable success; distinguish observed user evidence from inferred or assumed needs;
-- primary domain objects and user-facing concepts;
+- primary domain objects and user-facing concepts: for each material destination or grouping, identify the intended user's recognizable object or question, useful outcome (including read-only inspection), and expected action when applicable; distinguish ordinary use from specialist production/maintenance when their jobs differ;
 - canonical semantic owner for every major state/action;
 - **Cognitive-work allocation:** what the user currently must remember, find, compare, calculate, configure, decide, or recover; what the system will do; what judgment remains with the user and why;
 - proposed task flow, region hierarchy, primary/secondary actions, and placement rationale;
@@ -67,7 +67,7 @@ Disposition is `REVISE_IA` and detailed visual design / production UI coding sto
 
 - the JTBD, desired outcome, or primary domain object cannot be stated clearly;
 - avoidable remembering, comparison, calculation, configuration, or recovery is assigned to the user without a reason the system cannot own it;
-- implementation vocabulary is exposed where a domain concept should be used;
+- implementation vocabulary, storage/representation types or internal process stages drive navigation without a concrete user job; retaining a canonical owner does not require retaining its label, visibility or placement. Preserve meaningful evidence, explanation, correction and specialist access through task-relevant paths;
 - two surfaces compete as semantic owner for the same object/state/action/lifecycle;
 - a new shell, rail, drawer, uploader, viewer, selector, or control system duplicates an existing canonical owner without an explicit replacement decision;
 - semantic controls are placed for renderer/layout convenience rather than point-of-use meaning;

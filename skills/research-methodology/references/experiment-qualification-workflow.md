@@ -21,6 +21,17 @@ For empirical research and system-improvement proposals, all three parts are req
 - Distinguish semantic `UNKNOWN`/abstention, missing or disputed reference, invalid apparatus/run, and actor failure. Preserve their counts and treatment; do not silently drop them or turn them all into zero. Count genuine task failures under the declared valid scoring rule.
 - Preserve the identities, raw outputs, reduction procedure, exclusions, deviations, and provenance required by **Evidence discipline** so another reviewer can reconstruct the conclusion and its limits. State material reproduction limits explicitly.
 
+### Conditional evaluation of detectors and monitoring
+
+When a claim concerns prediction of failure, monitoring, escalation or verification-resource allocation, qualify only the comparisons necessary for the decision:
+
+- Define the independent outcome, prediction time, intended intervention and relevant failure strata, including material near-misses that appear successful but violate a decisive requirement. Sample near-misses according to consequence and plausible detection difficulty; do not treat model confidence or perceived task difficulty as a substitute for risk, or presume a universal failure-severity ordering.
+- Use decision-relevant simple baselines (e.g., no monitor, prevalence/always-alert, available observable task or progress features, incumbent checks). Compare at an operational threshold or matched alert/review budget selected on development evidence, not the protected test set. Where material, report precision, recall, false alarms, missed critical errors, intervention opportunity and cost alongside discrimination/calibration; a favorable aggregate AUROC or F1 does not itself establish incremental operational value.
+- Match the statistical unit to the claim: for episode-level outcomes use episode-level estimates or account for clustering of steps, retries and repeated task identities. Separate development/validation/test by task or other relevant independence unit; control plausible confounds such as task difficulty, trajectory length, timing, action identity and prior exposure. Inspect failure strata and uncertainty without turning every candidate confound into a mandatory study.
+- Distinguish predictive association from a tested causal intervention and final outcome improvement. Evaluate interventions on independently assessed actual outcomes, not merely detector scores, alerts or changed behavior; see [intervention placement](intervention-placement-and-search.md#observability-is-not-controllability). Keep negative and inconclusive effects and explicit scope limits.
+
+This conditional guidance does not add a universal monitor, review step, metric suite or experimental gate.
+
 ### 3. Result-driven improvement / decision loop
 
 - Before execution, map possible results to retained/eliminated hypotheses and zero or one next decision. At closeout, connect the actual evidence to attribution, the smallest justified change target and its owner, and a comparable re-evaluation or an evidence-supported retain/reject/STOP disposition.

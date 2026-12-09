@@ -27,6 +27,8 @@ The minimum contract is:
 
 If the issue is not reproducible, external, timing-dependent, or environmental, state the evidence and uncertainty instead of guessing.
 
+**Uncertain effects:** A timeout, lost response or interrupted observation is not proof that an operation failed. For a consequential or costly operation, inspect its authoritative effect state, request identity and existing checkpoint before retrying. Reuse verified completed effects; retry only when absence of the effect or the existing idempotency/recovery contract makes the retry safe, within original authorization and budget. If outcome remains ambiguous, retain its state and route recovery to the effect owner; do not duplicate the operation or restart verified stages.
+
 ## Research before reinvention
 
 For nontrivial problems in an established technical domain (for example database performance, networking, concurrency, distributed systems, or browser automation), consult authoritative technical documentation and, where useful, credible engineering case studies or maintained implementations early, before committing to a diagnosis or custom correction. Use exact technology/version and observed symptoms to identify known failure modes, established measurement methods, and reusable solutions. Check whether the same mechanism and assumptions apply locally; external evidence narrows hypotheses, but actual observed behavior and a distinguishing probe establish the root cause. Prefer the smallest compatible native or existing solution over rediscovering known mechanisms or introducing new infrastructure.

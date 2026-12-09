@@ -15,6 +15,8 @@ Classify the observed failure before considering workflow learning:
 
 Route non-steering failures to their normal owner. Do not turn capability, implementation, or environment defects into new shared instructions merely because an agent encountered them.
 
+When an owner-initiated reflection or material failure review examines execution efficiency, selectively inspect the existing actual tool trajectory and error/recovery results, not just the final artifact or summary receipt. Look for repeated unchanged calls, failed invocations, wrong execution context, redundant rebuilding/verification, and recoveries or escalations that changed the outcome. Distinguish one failure episode from independent recurrence. Prefer an existing deterministic operator/regression for preventable mechanical failure, a project-specific reference for local procedure, and shared steering only for evidence-supported general behavior. A one-off environment incident need not become durable guidance. If the trace is unavailable, label attribution as reported or uncertain; do not reconstruct it as observed. This is conditional evidence inspection, not an automatic retrospective, new trace store, behavioral eval or report.
+
 For `STEERING`, attribute the correction before proposing learning:
 
 ```text

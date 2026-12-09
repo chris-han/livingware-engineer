@@ -1,3 +1,10 @@
+# 6.18.27 (2026-12-10)
+
+- Extend existing Token-Efficient Execution with conditional cheap invocation readiness for material tool/context/input uncertainty; no routine preflight ritual.
+- Extend Verification Impact Analysis with the final-transformation invariant and exact qualified artifact reuse across delivery stages; extend Systematic Debugging with uncertain-effect reconciliation before retry.
+- Refine owner-initiated behavioral learning reflection to inspect existing actual tool failures/recovery trajectories, attribute to the smallest durable owner and distinguish reported evidence from direct observation.
+- Owner-directed patch release from reported production failures and retained release evidence. No new skill, dependency, mandatory gate, behavioral eval or telemetry store. Qualification: static owner/reference and ten declared distribution-version checks; installed behavior and engineering savings remain unmeasured.
+
 # 6.18.18 (2026-12-09)
 
 - Extend the existing Research Methodology evidence-first census with dependency-first capability review: inspect pinned/local implementations, relevant upstream changes and merged/open PRs before widening alternative software research.

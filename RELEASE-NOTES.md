@@ -1,3 +1,9 @@
+# 6.18.28 (2026-12-10)
+
+- Extend Verification Impact Analysis with Verification Ordering Economy: check materially affected properties at the earliest reliable evidence boundary before costly downstream work, while preserving final assembled-artifact and actual native/target acceptance. Reuse valid evidence rather than adding a pre-build E2E campaign.
+- Refine the existing token-bounded UI execution guidance: use stable semantic locators, cheaply resolve selector assumptions, and check actual interaction, accessibility state and computed presentation together for state-dependent defects.
+- Owner-directed Loop-2 refinement after a reported installed-only discovery of a renderer-reproducible footer defect and repeated probe setup errors. No new skill, dependency, mandatory matrix, telemetry store or behavioral eval. Static policy and ten declared distribution-version consistency only; installed-plugin behavior and measured savings remain unverified.
+
 # 6.18.27 (2026-12-10)
 
 - Extend existing Token-Efficient Execution with conditional cheap invocation readiness for material tool/context/input uncertainty; no routine preflight ritual.

@@ -1,8 +1,8 @@
 # Architecture Delta Principle
 
 **Status:** normative policy / invariant  
-**Version:** 1.2  
-**Date:** 2026-12-09
+**Version:** 1.3  
+**Date:** 2026-12-13
 
 ## Purpose
 
@@ -81,6 +81,12 @@ Every new or materially changed architectural decision must assess its marginal 
 Architectural properties are invariants; implementation mechanisms are substitutable when the applicable properties and binding constraints are preserved. Prefer a single sufficient implementation across environments and shared verification evidence. A named mechanism, custom policy, new service or environment-specific implementation must justify its added lifecycle burden against a current requirement or credible failure and the alternatives. If different host mechanisms are necessary, assess the additional compatibility, maintenance and test surface before adopting them. Do not create infrastructure solely for mechanism uniformity when existing supported alternatives satisfy the required properties.
 
 Cost cannot compensate for a violation of binding correctness, safety, security, integrity, authority or other architectural invariants. Preserve the incumbent protected path until a replacement has applicable evidence; fail explicitly rather than silently downgrade. This consideration belongs in the existing Architecture Delta Review/design/ADR, not a new approval gate, risk ledger, test matrix or measurement campaign. Routine non-architectural fixes remain outside this requirement.
+
+## Clean Refactoring and Minimum Sufficient Code
+
+**Default: no legacy compatibility unless explicitly required by the project owner or a binding supported external contract.** When replacing an implementation, converge on the accepted target. Update current consumers and retire superseded code, adapters, configuration, schemas, and mechanism-specific tests after verified cutover. Preserve meaningful data, lineage, recovery obligations and required observable properties; do not keep obsolete implementations just to preserve them. Temporary migration tooling may exist only for the actual cutover or recovery requirement, not as a permanent compatibility path. Do not remove a still-supported external interface or destroy retained data without the applicable authority.
+
+**Prefer simple effective code.** Use the smallest clear native implementation that satisfies the actual requirement. Avoid speculative abstractions, unnecessary try/catch or try/except blocks, catch-all handlers, redundant defensive checks, and silent fallbacks. Handle credible failure modes once at the appropriate boundary; let unexpected failures surface with useful diagnostics. Preserve required cleanup, transactional rollback, authentication, authorization, data integrity, financial safeguards and other binding invariants. Add defensive machinery only when a concrete contract, reachable failure mode or credible threat requires it; reuse existing controls rather than duplicate them. No separate process or evidence artifact is required for routine simple code.
 
 ## Verification-First Refactoring
 

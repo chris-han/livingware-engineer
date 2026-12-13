@@ -31,7 +31,7 @@ Coverage achieved / gaps and protocol deviations
 Hypotheses eliminated
 Hypotheses retained
 Bounded conclusion + scope
-Attribution / change target and owner, or retain / reject / STOP
+Attribution / engineering disposition (ADOPT | QUALIFY | KEEP_CURRENT | STOP), change target and owner, actual transfer status
 Comparable re-evaluation evidence / pending status / non-comparability
 Primary follow-up: NONE | exactly one bounded question
 Successor state: NOMINATED_NOT_AUTHORIZED | NO_AUTOMATIC_SUCCESSOR | BLOCKED
@@ -40,6 +40,23 @@ Successor state: NOMINATED_NOT_AUTHORIZED | NO_AUTOMATIC_SUCCESSOR | BLOCKED
 Use `UNRESOLVED` when intervals, reference quality, support, or confounds prevent a defensible branch.
 
 A terminal experiment does not authorize implementation, admission, activation, deployment, or another experiment. Those remain owned by the destination workflow.
+
+## Research-to-engineering evidence transfer
+
+Research closure and engineering benefit are different claims. Every material decision-relevant result must have an explicit disposition at the existing research owner, linked to the affected engineering decision and its actual owner:
+
+| Disposition | Engineering consequence |
+| --- | --- |
+| ADOPT | Evidence is sufficient for the declared use; route the concrete configuration, implementation, skill or specification change to its authorized owner. |
+| QUALIFY | Evidence supports prioritizing a candidate but does not establish native or intended-use fitness; use the next necessary product operation or smallest discriminating native qualification. |
+| KEEP_CURRENT | Evidence does not justify replacing the incumbent; retain the rationale and conditions that could change it. |
+| STOP | No decision-relevant benefit or valid evidence supports further work under the current scope; preserve negative knowledge and reopening conditions. |
+
+Record the exact affected decision, evidence reference and applicable limits, disposition, destination owner and next concrete action (or none), and actual delivery/qualification status in the existing roadmap, memo or plan. Link to the destination's actual implementation/configuration and acceptance when available. Research may close with a pending handoff; it must not claim adoption or benefit from a recommendation, a commit alone or a planned experiment. The destination workflow retains execution authority; no automatic model spend, deployment or approval.
+
+Before choosing or revising a model, provider, prompt, Skill, retrieval strategy, representation or other research-informed mechanism, the engineering owner consumes directly relevant prior results. Compare the incumbent and candidate for the actual workload and contract, including source/evidence coverage, quality, end-to-end cost, latency, output budget and compatibility where material. Prefer the evidence-supported candidate for the next necessary native operation if suitable; explain any material departure from stronger applicable evidence. Do not transfer rankings across materially different tasks, treat a small exposed trial as universal proof, or rerun a closed experiment solely to restate its result. A prior direct-provider experiment can prioritize native qualification without proving native product performance. Reuse the existing evidence classification (`EXACT_REUSE | PARTIAL_REUSE | STALE`).
+
+Assess the realized benefit at the ordinary destination acceptance boundary: actual effective configuration, target execution, result quality and relevant cost, without a separate reporting or test campaign. If a finding does not affect a current decision, record that limitation rather than create work for its own sake. Keep research, engineering and product outcomes distinct; no additional ledger, approval gate or workflow engine.
 
 ## Apparatus failure versus scientific failure
 
@@ -163,7 +180,7 @@ What is now ruled out:
 What remains possible:
 Design implication:
 Result attribution:
-Change target / owner, or retain / reject / STOP:
+Engineering disposition / change target / owner / actual transfer status:
 Comparable re-evaluation result / pending status / non-comparability:
 Primary follow-up:
 Authority boundary:

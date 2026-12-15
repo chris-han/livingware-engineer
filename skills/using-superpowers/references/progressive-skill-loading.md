@@ -46,4 +46,4 @@ Load only the workflow skill governing the agent's current decision state. Futur
 4. Once a skill exits, stop consulting or restating its detailed body. If the runtime can replace context, unload it; otherwise treat it as inactive.
 5. Pass compact state across transitions, not the preceding skill text or a narrative transcript.
 6. Re-enter an earlier skill only when new evidence satisfies its entry condition.
-7. Cross-cutting invariants belong in the router or the skill that owns them, not duplicated across workflow bodies.
+7. Cross-cutting invariants remain with their authoritative policy/architecture owner. Project instructions and workflows link to that owner; do not duplicate the policy or introduce another always-loaded router.

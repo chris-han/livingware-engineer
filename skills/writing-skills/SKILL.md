@@ -50,6 +50,12 @@ A frequently selected root skill should normally contain only:
 
 Move conditional examples, long checklists, platform mechanics, browser procedures, model compensation, and workflow depth into references. Keep executable mechanics in scripts/tools/tests.
 
+## Project AGENTS.md boundary
+
+Keep project `AGENTS.md` to stable project invariants, owner precedence and short task-triggered pointers. Procedures belong to their existing workflow skills; examples and platform detail to conditional references; executable mechanics to tools/scripts. Preserve project-specific exceptions, limits and standing authorization at their project owners.
+
+Before slimming, inspect the relevant destination and verify that it preserves each removed instruction's meaning, exceptions and authority. If coverage is missing, retain the instruction or update its smallest existing owner within the authorized scope first. A link alone is not coverage. Do not create another always-loaded router/catalog or a catch-all skill for removed text; load linked detail only for the current task.
+
 ## Discovery / routing design
 
 Descriptions answer **when should this skill be loaded now?**, not how the workflow works.

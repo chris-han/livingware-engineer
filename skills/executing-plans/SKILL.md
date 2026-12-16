@@ -67,6 +67,14 @@ For nonroutine execution economics compare complete loop cost, not just tokens: 
 
 **Counterexample:** A model provider cannot be admitted, but a protected agent's delegated tool interface and idempotency can still be implemented and tested without model calls. The provider gate is `GATE_BLOCKED`; stopping the whole goal before that independent work is done is premature. This does **not** permit fabricated paid inference, model-selection traces, source evidence, credentials, funds, or bypassed security. Do not explore unlimited speculative alternatives: select bounded, outcome-relevant work, and respect real user-owned limits and explicitly terminal negative/research predicates.
 
+## External dependency handoff and event-driven resumption
+
+When a gate depends on another accountable owner, continue useful independent authorized work. Once the goal is genuinely blocked, record the missing dependency, owner, required evidence/authority, notification destination and continuation checkpoint in the existing authoritative plan. Ask the dependency owner to acknowledge responsibility and proactively notify the waiting executor on completion, failure or material change; use existing cross-task messaging or the host's supported event mechanism.
+
+Suspend the blocked execution without periodic readiness checks, idle inference or repeated unchanged reports. Preserve the goal, worktree, valid evidence and authorization. Do not create a parallel tracker or scheduler. If the host cannot wake a suspended task on notification, use explicit owner/user-triggered manual resume; do not claim automatic wake support. If delivery cannot be established, disclose the limitation and arrange an explicit handoff. This does not prohibit bounded waits for an already running child/tool operation or required safety monitoring.
+
+On notification, validate the owner, dependency identity, current contract/evidence and applicable authority against the plan. Resume only dependency-ready authorized work; duplicate or stale events must not repeat accepted work or consequential operations. A notification is not a grant of authority. If still blocked, retain the checkpoint and wait for the remaining owner handoff. Escalate a failed or abandoned dependency when it materially changes the delivery path.
+
 ## Completion transition (not an eager skill)
 
 At the actual goal/merge/release boundary, use `verification-before-completion` only to resolve evidence sufficiency. Once implementation is ready and the authorized integration action is known, enter `finishing-a-development-branch` for integration and owned retirement, applying [plan integration and retirement](../finishing-a-development-branch/references/plan-integration-and-retirement.md). Preserve the plan's actual `execution_commit`/integrated SHA and any required parent/submodule gitlink. Do not rerun a satisfied E2E on a skill transition or create a second completion matrix.

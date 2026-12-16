@@ -37,6 +37,8 @@ For affected task context, hierarchy, disclosure, coordination or recovery, use 
 
 ## Offload cognitive work to the system
 
+Apply [MVL Law 1 — uninterrupted JTBD and retrospective audit](mvl-laws.md#mvl-law-1--fast-to-aha-ambient-governance-interruptive-only-by-exception) when allocating governance work: use ordinary native interactions and existing on-demand history/evidence surfaces rather than audit-only user steps.
+
 Use **Fix → Infer → Recommend → Ask** within existing authority: automatically resolve deterministic, safe problems; infer reversible defaults from available context and expose their basis; recommend a next action with relevant evidence; ask only for missing information or judgment that materially changes the outcome. Do not turn uncertain inference into a fact or silently perform an authority-changing action.
 
 Prefer recognition over recall, computed summaries/comparisons over manual reconciliation, retained context over repeated entry, validated inputs over avoidable errors, and explicit recovery over asking users to reconstruct lost state. Keep selection, filters, progress and the next useful action legible. Use progressive disclosure for infrequent detail without hiding uncertainty, consequences or necessary evidence.

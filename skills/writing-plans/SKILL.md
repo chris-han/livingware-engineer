@@ -25,7 +25,7 @@ Preserve one mutable plan in the repository's declared authoritative checkout/lo
 
 ### MVL and user value
 
-For real product features, define the smallest user task, target user and first useful result, value hypothesis, eligible evidence, feedback/recovery, and a bounded outcome claim. Low-risk exploration stays Fast-to-Aha/default-pass. Maintenance/security/internal deterministic fixes may record `MVL: NOT_APPLICABLE` without inventing business evidence. Only value/market-pull claims need [product value validation](references/product-value-validation.md), if that reference is actually present and applicable.
+For real product features, define the smallest user task, target user and first useful result, value hypothesis, eligible evidence, feedback/recovery, and a bounded outcome claim. Apply [MVL Law 1](../../docs/mvl-laws.md#mvl-law-1--fast-to-aha-ambient-governance-interruptive-only-by-exception) to the implementation frontier and user journey. Low-risk exploration stays Fast-to-Aha/default-pass. Maintenance/security/internal deterministic fixes may record `MVL: NOT_APPLICABLE` without inventing business evidence. Only value/market-pull claims need [product value validation](references/product-value-validation.md), if that reference is actually present and applicable.
 
 ### Architecture and UI
 

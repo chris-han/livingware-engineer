@@ -25,6 +25,8 @@ Read the repository's plan lifecycle rules. Before implementation edits, run its
 - **Single mutation owner:** at entry or handoff, resolve overlapping ownership of shared branches, environments, deployments, state and external requests. Use one accountable executor per shared mutation surface; independent authorized work may continue. If overlap is discovered, stop only the affected mutations, let an in-flight atomic operation reach safe closure, preserve its receipt and transfer ownership explicitly before resuming. Do not reissue an operation merely because another executor handed it off. Reuse the same plan; do not create a coordination workflow.
 - **Exceptions:** for complex worktree handoff, submodule two-level pointer integration, frozen execution SHA or unusual ownership drift, read [execution details](references/detailed-execution-workflow.md#worktree-execution-tracking) only for the affected boundary.
 
+**Local repository I/O:** Apply the [native repository and byte-transfer policy](../using-superpowers/references/token-efficient-execution.md#native-repository-and-byte-transfer-policy) whenever an authenticated local checkout is available. Remote publication authority does not require remote file-by-file editing. Preserve concurrent worktree ownership and validate the actual candidate bytes before publication.
+
 ## Execute the smallest validated path
 
 Use the plan's current product surface, implementation host, required acceptance environment, actual owners and verified predecessor evidence. Do not reinterpret a web-browser pass as Windows-native proof, or let an available tool silently add a new platform/phase.

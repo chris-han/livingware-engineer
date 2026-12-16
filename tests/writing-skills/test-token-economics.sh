@@ -13,6 +13,7 @@ TOKEN_REF="$ROOT/docs/skill-token-economics.md"
 ARCH_REF="$ROOT/docs/skill-runtime-architecture.md"
 LEARNING_REF="$ROOT/skills/skill-review/references/budgeted-behavioral-learning.md"
 LAYERED_EVAL="$ROOT/skills/skill-review/references/layered-evaluation.md"
+EXECUTION_POLICY="$ROOT/skills/using-superpowers/references/token-efficient-execution.md"
 
 fail() { echo "FAIL: $*" >&2; exit 1; }
 pass() { echo "PASS: $*"; }
@@ -61,6 +62,8 @@ require "$TOKEN_REF" "OBSERVED | REPLAYED | SIMULATED | INFERRED | ASSUMED" "tok
 
 require "$LEARNING_REF" "ten thousand rollouts" "learning contract rejects synthetic-volume independence"
 require "$LEARNING_REF" "REAL_REEXECUTION" "learning contract distinguishes real re-execution"
+require "$EXECUTION_POLICY" 'Do not use `git grep` as the default substitute for local text search.' "repository discovery prefers the right native search tool"
+require "$EXECUTION_POLICY" "Treat a user's correction to a search or tool choice as an active task-scoped constraint." "user tool corrections remain active for the task"
 
 # Progressive phase entry is a routing invariant, not a word-count contest.
 require "$DESIGN" "Do not preload planning, implementation, or verification skills" "design remains the active phase until settled"

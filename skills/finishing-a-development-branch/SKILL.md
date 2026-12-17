@@ -1,6 +1,6 @@
 ---
 name: finishing-a-development-branch
-description: Use when implementation has passed required verification and is ready for an integration decision
+description: Use when verified implementation is ready for an integration decision, or when a bounded activity ends and its temporary workspace needs disposition.
 ---
 
 # Finishing a Development Branch
@@ -10,6 +10,8 @@ description: Use when implementation has passed required verification and is rea
 **Core principle:** Verify → Resolve authorized integration → Integrate → Verify target → Retire workspace.
 
 **Announce at start:** "I'm using the finishing-a-development-branch skill to complete this work."
+
+For an auxiliary workspace whose bounded activity has reached completion, STOP or handoff, apply [auxiliary workspace retirement](references/plan-integration-and-retirement.md#auxiliary-workspace-retirement) directly. Do not enter a branch-integration menu or repeat tests solely to retire a verification workspace.
 
 ## Step 1: Verify Tests
 
@@ -46,7 +48,7 @@ For non-plan work this determines which menu to show. Plan execution follows the
 |-------|------|---------|
 | `GIT_DIR == GIT_COMMON` (normal repo) | Standard 3 options | No worktree to clean up |
 | `GIT_DIR != GIT_COMMON`, named branch | Standard 3 options | Creation-ownership or explicit authorization (see Step 6) |
-| `GIT_DIR != GIT_COMMON`, detached HEAD | Reduced 2 options (no merge) | Externally managed — leave in place |
+| `GIT_DIR != GIT_COMMON`, detached HEAD | Reduced 2 options for branch integration (no merge) | Creation-ownership or explicit authorization; use the auxiliary path when applicable |
 
 ## Worktree closure preflight
 
@@ -96,7 +98,7 @@ Implementation complete. What would you like to do?
 Which option?
 ```
 
-**Detached HEAD — present exactly these 2 options:**
+**Detached HEAD — for branch integration, present exactly these 2 options:**
 
 ```
 Implementation complete. You're on a detached HEAD (externally managed workspace).
@@ -247,7 +249,7 @@ git branch -D <feature-branch>
 
 ## Step 6: Cleanup Workspace
 
-**Runs for Option 1 and confirmed discards.** Options 2 and 3 always
+For auxiliary workspaces, the separate retirement path above owns the exit trigger, including owned detached checkouts. **In the branch-integration menu, cleanup runs for Option 1 and confirmed discards.** Options 2 and 3 always
 preserve the worktree. Both callers have already changed directory to the
 main repo root — worktree removal must run from outside the worktree —
 and use the `GIT_DIR`/`GIT_COMMON`/`WORKTREE_PATH` values captured in

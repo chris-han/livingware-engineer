@@ -59,7 +59,7 @@ Creating the worktree does not complete its lifecycle. A linked worktree remains
 
 Use `finishing-a-development-branch` to perform merge, parent/submodule pointer updates when needed, merged-state verification, branch deletion, and worktree retirement. Never treat a final commit or a green test run as implicit worktree closure.
 
-Apply [Plan integration and retirement](../finishing-a-development-branch/references/plan-integration-and-retirement.md). `MERGED` alone is not plan completion: cleanup must reach `RETIRED` for workflow-owned execution worktrees unless a user/repository exception is bound. Do not set preservation or cleanup-denial metadata merely to manufacture an earlier stopping point.
+Apply [Plan integration and retirement](../finishing-a-development-branch/references/plan-integration-and-retirement.md). `MERGED` alone is not plan completion: cleanup must reach `RETIRED` for workflow-owned execution worktrees unless a user/repository exception is bound. Do not set preservation or cleanup-denial metadata merely to manufacture an earlier stopping point. For a temporary validation or staging workspace, use the [auxiliary retirement path](../finishing-a-development-branch/references/plan-integration-and-retirement.md#auxiliary-workspace-retirement) at that activity's exit, not at the parent plan's exit.
 
 
 ## Shared WSL source and Windows build environments
@@ -87,7 +87,7 @@ git rev-parse --show-superproject-working-tree 2>/dev/null
 
 Report with branch state:
 - On a branch: "Already in isolated workspace at `<path>` on branch `<name>`."
-- Detached HEAD: "Already in isolated workspace at `<path>` (detached HEAD, externally managed). Branch creation needed at finish time."
+- Detached HEAD: "Already in isolated workspace at `<path>` (detached HEAD)." Verify ownership separately; create a branch only if the authorized integration action requires one.
 
 **If `GIT_DIR == GIT_COMMON` (or in a submodule):** You are in a normal repo checkout. Check cleanliness before choosing a strategy:
 

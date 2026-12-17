@@ -30,6 +30,16 @@ handoff achieved; never substitute it for the user's broader goal. Missing acces
 mandatory review or unsafe cleanup follows the User Intervention Necessity Test.
 Do not discard user-owned changes, unique evidence or externally managed worktrees.
 
+## Early integration and minimum branch lifetime
+
+Integrate independently acceptable increments into the authorized canonical target at the earliest safe opportunity, including during an active plan. Plan lifetime, branch lifetime and worktree lifetime are distinct. Do not defer integration solely until the outer goal or final release qualification is complete. Preserve target invariants, required review and repository integration authority; use existing supported inactive capability boundaries where appropriate. Never merge an incomplete atomic change, failed candidate or unqualified behavior that violates the target contract. Source integration does not grant push, publication, deployment, admission or activation authority.
+
+At meaningful implementation checkpoints, identify any independently integrable increment and reconcile material target/dependency changes using native version control and affected verification. A clean merge is not proof of semantic compatibility. Reconcile shared governing-plan checkpoints with their actual owners, preserve concurrent work, and do not force-reset, force-push or silently overwrite another owner's changes. If isolation must continue, identify the concrete property, dependency or required review preventing integration in the existing plan; integrate when it is resolved. No fixed branch-age gate, extra approval or duplicate test campaign.
+
+Before an expensive integration build or qualification, compose the required compatible increments and relevant current target changes into one coherent pinned candidate. Reuse unaffected artifacts and evidence; rebuild or requalify only affected components. Preserve a valid frozen acceptance candidate against unrelated target movement and reconcile it with the actual delivery target before completion. Early integration and stable acceptance baselines are complementary, not a mandate to chase every new commit.
+
+When an owned execution worktree's isolation purpose ends, retire it and its workflow-owned branch where safe and authorized, even if the parent plan remains active. Preserve unique changes, required evidence, live consumers and child-repository pins; continue remaining authorized work in the appropriate existing checkout or a newly justified isolated workspace. Apply the retirement checks below. An integrated increment is not plan completion.
+
 ## Auxiliary workspace retirement
 
 A temporary verification, integration, build or reproduction worktree has its

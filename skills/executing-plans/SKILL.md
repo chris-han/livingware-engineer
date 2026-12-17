@@ -27,6 +27,8 @@ Read the repository's plan lifecycle rules. Before implementation edits, run its
 
 **Local repository I/O:** Apply the [native repository and byte-transfer policy](../using-superpowers/references/token-efficient-execution.md#native-repository-and-byte-transfer-policy) whenever an authenticated local checkout is available. Remote publication authority does not require remote file-by-file editing. Preserve concurrent worktree ownership and validate the actual candidate bytes before publication.
 
+**Early integration:** At meaningful implementation checkpoints, apply [early integration and minimum branch lifetime](../finishing-a-development-branch/references/plan-integration-and-retirement.md#early-integration-and-minimum-branch-lifetime). Integrate independently acceptable increments as soon as safely authorized; do not wait for whole-plan completion. Reconcile material target changes before expensive integration builds and retire owned isolation when its purpose ends. Preserve stable acceptance candidates, required review and independent work; no additional gate or automatic publication.
+
 ## Execute the smallest validated path
 
 Use the plan's current product surface, implementation host, required acceptance environment, actual owners and verified predecessor evidence. Do not reinterpret a web-browser pass as Windows-native proof, or let an available tool silently add a new platform/phase.

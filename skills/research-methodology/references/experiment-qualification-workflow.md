@@ -63,6 +63,8 @@ Prefer the smallest experiment that can produce the first defensible decision-ch
 
 ## Apparatus qualification and tiered evaluation
 
+Inspect actual inputs and outputs for task/measurement agreement, interventions, controls and resource feasibility. For learning, establish actual target execution, output delivery, baseline state and temporal treatment exposure. Keep a runner a fixture, not an alternate runtime; label any bypass and narrow the claim. Use minimum sufficient native implementation and offline checks first; separately authorized live calibration is for uncertainty offline evidence cannot resolve. An oracle or attainable upper bound can prevent fruitless optimization. No mandatory pilot or automatic rerun.
+
 ### Protocol-to-apparatus conformance
 
 The existing scientific protocol owns the intended task, conditions, measurement, evidence basis and decision rule. Freeze that basis before decisive evaluation; construct the apparatus from it instead of allowing generated code, task templates, defaults or setup scripts to independently redefine the science. Use one authoritative value for shared parameters and task objectives where practical. A protocol hash, successful compile, passing syntax/schema checks, or reproducible replay alone does not establish scientific conformance.

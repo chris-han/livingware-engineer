@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Validate the Devin CLI integration. `devin plugins install obra/superpowers`
+# Validate the Devin CLI integration. `devin plugins install chris-han/livingware-engineer`
 # reads `.devin-plugin/plugin.json` and auto-discovers the co-located `skills/`
 # directory; Devin CLI surfaces every installed skill's name + description in
 # the system prompt at session start and invokes them via its native `skill`
@@ -32,10 +32,8 @@ manifest_path = Path(sys.argv[1])
 manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
 repo_root = manifest_path.parents[1]
 
-if manifest.get("name") != "superpowers":
-    raise AssertionError(f"plugin name: expected 'superpowers', got {manifest.get('name')!r}")
-
 package = json.loads((repo_root / "package.json").read_text(encoding="utf-8"))
+assert manifest["name"] == package["name"], "Devin and package identities differ"
 if manifest.get("version") != package.get("version"):
     raise AssertionError(
         f"manifest version {manifest.get('version')!r} != package.json version {package.get('version')!r}"

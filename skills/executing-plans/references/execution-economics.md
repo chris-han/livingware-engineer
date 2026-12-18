@@ -36,6 +36,8 @@ When a cost comparison is requested, derive `task_id, plan_ref, baseline_id, mod
 
 If telemetry cannot be collected automatically, reuse available end-of-run totals in the existing plan or requested report; unknown fields remain `UNKNOWN`. Do not introduce a mandatory receipt, instrumentation gate or new telemetry store. Do **not** claim exact token attribution from a stage history or a test-count table.
 
+For distributed delivery, prioritize elapsed critical-path time to verified acceptance. Attribute observed dependency waits, coordination/context transfer, shared build/deployment cycles and rework separately from active work when existing logs support it; overlapping execution durations are not additive wall time. Compare ordinary delegation with sequential execution at equivalent acceptance, including the lead's integration cost. No new telemetry or reporting gate.
+
 ## Compare against a baseline
 
 Historical reference: [Semantier Windows Provider-query-only baseline](../../../docs/engineering-economics/2026-11-07-windows-provider-query-only-baseline.md).

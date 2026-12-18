@@ -1,13 +1,13 @@
 ---
 name: subagent-driven-development
-description: Use when executing implementation plans with independent tasks in the current session
+description: Use when a single accountable goal owner can benefit from bounded subagent work packages in the current session
 ---
 
 # Subagent-Driven Development
 
 Execute the plan's bounded implementation and review units. `superpowers:writing-plans` owns review cadence: related tasks may share an integrated sprint review, with earlier review for independent risk or repository requirements. A task or small step does not automatically require a new reviewer. `superpowers:requesting-code-review` owns review depth and whether independent context is needed; the plan owns timing. Honor explicit repository/user review requirements.
 
-**Why subagents:** You delegate tasks to specialized agents with isolated context. By precisely crafting their instructions and context, you ensure they stay focused and succeed at their task. They should never inherit your session's context or history — you construct exactly what they need. This also preserves your own context for coordination work.
+**Why subagents:** Scale the lead's cognition and execution through cohesive work packages, without multiplying global goal ownership. Use a minimal sufficient context and explicit mutation scope. Prefer reusing a suitable child for related work when its context remains valid; use fresh context when it improves judgment, isolation or recovery. Do not indiscriminately fork the full session or repeat history.
 
 **Core principle:** Clear ownership + plan-defined review units + scoped fix review + verified integration. In this skill, “task review” means the plan's review unit, which may contain several related tasks.
 
@@ -28,29 +28,9 @@ User interruption follows the shared User Intervention Necessity Test in `docs/m
 
 ## When to Use
 
-```dot
-digraph when_to_use {
-    "Have implementation plan?" [shape=diamond];
-    "Tasks mostly independent?" [shape=diamond];
-    "Stay in this session?" [shape=diamond];
-    "subagent-driven-development" [shape=box];
-    "executing-plans" [shape=box];
-    "Manual execution or brainstorm first" [shape=box];
+Use this skill inside the current goal when the lead can benefit from one or more delegated work packages. Apply [executing-plans' delegation boundary](../executing-plans/SKILL.md#parallel-implementation-and-candidate-authorization). Small tasks may be done directly. Independent packages may run concurrently when authorized and useful; tightly coupled work may run sequentially or under one implementer. A tightly coupled goal is not a reason to create multiple peer plans.
 
-    "Have implementation plan?" -> "Tasks mostly independent?" [label="yes"];
-    "Have implementation plan?" -> "Manual execution or brainstorm first" [label="no"];
-    "Tasks mostly independent?" -> "Stay in this session?" [label="yes"];
-    "Tasks mostly independent?" -> "Manual execution or brainstorm first" [label="no - tightly coupled"];
-    "Stay in this session?" -> "subagent-driven-development" [label="yes"];
-    "Stay in this session?" -> "executing-plans" [label="no - parallel session"];
-}
-```
-
-**vs. Executing Plans (parallel session):**
-- Same session (no context switch)
-- Fresh subagent per task (no context pollution)
-- Review each plan-defined unit (spec compliance + code quality); final review covers assembled behavior and remaining cross-unit risks
-- Faster iteration (no human-in-loop between tasks)
+The lead retains the authoritative plan, current frontier, acceptance, shared mutation ownership and integration candidate. Local work packages do not acquire independent governing plans or release responsibilities. Select direct work, reuse of an existing child, or a fresh child by expected critical-path gain and context/risk, not by task count.
 
 ## The Process
 
@@ -74,8 +54,7 @@ If no suitable recovery location exists for long-running work, `scripts/sdd-work
 
 **Handoff format:** prefer exact plan/spec sections, commit ranges, and available test output. The brief/report/diff-file helpers below are optional for large handoffs or a harness that needs files; they are not prerequisites for ordinary work. File placeholders in templates may instead identify those existing sources. Retain only state whose loss would cause real rework.
 
-Read the plan once, note its context and Global Constraints, and create a
-todo per task. If the plan names a Spec, read that too: the spec is the
+Read the plan once, note its context and Global Constraints, and group related tasks into cohesive work packages. Maintain their current status in the existing plan or native tracker only as needed for recovery. If the plan names a Spec, read that too: the spec is the
 authority the plan argues from, and conflicts inside the plan resolve
 against it. A plan with no reachable spec gets a ledger note saying so —
 rulings made without one are provisional.
@@ -92,12 +71,7 @@ Do not mandate the most capable model for every final review, invent model tiers
 
 ## The Task Loop
 
-**Batch small same-shape work.** When the plan lists several tasks that are
-each a small, independent edit of the same kind — the same one-line fix,
-constant change, or field addition repeated across files — do not dispatch
-one subagent per task. Compose ONE dispatch brief listing every file and
-its change, send the whole batch to a single subagent, and review its diff
-as one unit. Use separate dispatches where ownership, risk, or context requires them; honor the plan's integrated review unit.
+**Delegate cohesive work packages.** Batch related tasks that share code, interfaces, context or a review boundary; do not dispatch one subagent per micro-step. Reuse a child for compatible follow-up work where supported and material context is still useful. Separate dispatches only where independence, ownership, context quality or genuine assurance benefits justify them; honor the plan's review units.
 
 Everything you paste into a dispatch prompt — and everything a subagent prints back — may remain in your context for subsequent turns. Use short SHA-bound source/plan references, scoped files and a compact response contract (outcome, commit/diff, tests, material findings, blockers); do not embed full skill bodies, files, repetitive test logs or subagent transcripts. Expand an artifact only when diagnosis or proof requires it.
 
@@ -130,7 +104,7 @@ and fix-round diffs need it.
   a pointer to that ledger entry in the dispatch.
 - Record the implementer's agent identity from the dispatch result —
   fix-loop rounds 1-3 resume this agent.
-- Before parallel implementation or competing candidate generation, apply [Parallel implementation and candidate authorization](../executing-plans/SKILL.md#parallel-implementation-and-candidate-authorization). After approval, require independent ownership and no shared mutable test/runtime state; serialize overlapping work and use dispatching-parallel-agents only within the approved counts, scope, and budget.
+- Apply [Parallel implementation and candidate authorization](../executing-plans/SKILL.md#parallel-implementation-and-candidate-authorization). Ordinary bounded delegation uses standing authority; competing candidates require distinct approval. Require nonconflicting mutation scopes for concurrent work, serialize only conflicting mutations and dispatch within applicable scope, permissions and resource limits.
 
 Template: [implementer-prompt.md](implementer-prompt.md)
 
@@ -152,9 +126,7 @@ Implementer subagents report one of four statuses. Handle each appropriately:
 
 **Never** ignore an escalation or force the same model to retry without changes. If the implementer said it's stuck, something needs to change.
 
-If the implementer asks questions — before starting or mid-task — answer
-clearly and completely, provide additional context if needed, and don't
-rush it into implementation.
+Resolve material questions promptly from the existing plan/spec. Encourage children to make safe reversible in-scope decisions and continue independent work rather than pausing on routine uncertainty. Escalate only missing context, binding decisions or boundaries the child cannot resolve locally.
 
 ### 3. Review the task
 
@@ -240,8 +212,7 @@ minors — they never extend the loop.
 **After each round,** append to the ledger:
 `Task <N>: fix round <R>/5 (<X> addressed, <Y> open — <finding one-liners>; commits <a7>..<b7>)`
 
-Never fix findings yourself in the controller session — your context stays
-clean for coordination, and controller fixes skip review.
+The lead may make a small coherent repair directly when cheaper than redispatch, provided the same affected verification and required review apply. Resume the existing implementer when its context is useful; never bypass a binding independent review by changing who fixes the issue.
 
 **The breaker.** Five rounds is a maximum, not a prerequisite for judgment. If the loop stops producing new information or resolving defects, stop repeating it and reassess earlier.
 
@@ -281,7 +252,7 @@ After assembled behavior and required review/verification gates pass, use `super
 | Excuse | Reality |
 |--------|---------|
 | "Close enough on spec compliance" | Required gaps remain incomplete until fixed or disproved by evidence; retry exhaustion is not acceptance. |
-| "I'll fix it myself, dispatching is overhead" | Controller fixes pollute your context and skip review. Resume the implementer. |
+| "I'll fix it myself to skip review" | Direct repair is allowed when efficient, but carries the same verification and required review. |
 | "One more round will converge" | Past the cap, rounds don't converge — the failure is structural. Adjudicate and route. |
 | "The reviewer will just find something new anyway" | Scoped re-reviews verify fixes; they cannot wander. New findings on untouched code go to the ledger, not the loop. |
 | "This finding is obviously wrong, I'll drop it" | Adjudicate at any round with concrete evidence and a recorded disposition; never silently discard. |

@@ -31,7 +31,7 @@
 
 - Honor [Progressive Skill Loading](progressive-skill-loading.md): load only skills whose entry conditions hold. Do not preload debugging, TDD, browser verification, branch finishing, or unrelated skills during initial plan activation merely because the plan mentions them.
 - Carry a compact SHA-bound checkpoint (plan/goal, changed owners, completed evidence, open risks, next action). Link to prior source/evidence rather than reprinting skill bodies, full test logs or chronological narration.
-- Delegate at the plan's review-unit boundary and supply exact plan/spec anchors, owned paths, snapshot SHA, task contract and expected verification. Request brief result + commit range + tests + blockers; read full subagent output only when a failure or consequential decision requires it. Avoid duplicate reviewers and separate fixers for every minor finding.
+- Delegate cohesive work packages using exact plan/spec anchors, owned paths, snapshot SHA, task contract and expected verification. Reuse a child's context for related work when useful; use a fresh context only for a distinct scope or meaningful judgment benefit. Request brief result + commit range + tests + blockers; read full subagent output only when a failure or consequential decision requires it. Avoid duplicate reviewers and separate fixers for every minor finding.
 
 ## 4. Verification and model effort remain risk-based
 

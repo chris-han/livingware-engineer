@@ -16,7 +16,7 @@ Subagent (general-purpose):
 
     ## Context
 
-    [Scene-setting: where this fits, dependencies, architectural context]
+    [Where this fits, dependencies, relevant interfaces, baseline, constraints and owned mutation paths/resources; shared integration remains with the lead]
 
     ## Before You Begin
 
@@ -26,7 +26,7 @@ Subagent (general-purpose):
     - Dependencies or assumptions
     - Anything unclear in the task description
 
-    **Ask them now.** Raise any concerns before starting work.
+    Resolve ordinary in-scope ambiguity using the plan/spec, source and safe reversible choices. Ask the lead only about material unresolved requirements or unavailable authority/context; continue independent work.
 
     ## Your Job
 
@@ -34,14 +34,13 @@ Subagent (general-purpose):
     1. Implement exactly what the task specifies
     2. Write tests (following TDD if task says to)
     3. Verify implementation works
-    4. Commit your work
+    4. Deliver the scoped diff/commit using the agreed integration path; do not independently publish, deploy or retire shared resources
     5. Self-review (see below)
     6. Report back
 
     Work from: [directory]
 
-    **While you work:** If you encounter something unexpected or unclear, **ask questions**.
-    It's always OK to pause and clarify. Don't guess or make assumptions.
+    **While you work:** Own the delegated package. Diagnose ordinary failures and make safe in-scope decisions without waiting for the lead. Record consequential assumptions; do not guess missing authoritative facts, cross mutation boundaries or expand authority.
 
     While iterating, run focused tests for what you're changing. Follow the
     plan's sprint-exit integration gates and verification-before-completion
@@ -78,12 +77,11 @@ Subagent (general-purpose):
     It is always OK to stop and say "this is too hard for me." Bad work is worse than
     no work. You will not be penalized for escalating.
 
-    **STOP and escalate when:**
-    - The task requires architectural decisions with multiple valid approaches
-    - You need to understand code beyond what was provided and can't find clarity
-    - You feel uncertain about whether your approach is correct
-    - The task involves restructuring existing code in ways the plan didn't anticipate
-    - You've been reading file after file trying to understand the system without progress
+    **Escalate the affected dependency when:**
+    - A material unresolved architectural or requirement decision exceeds the delegated scope
+    - Necessary source/context, execution capability or authorization remains unavailable after bounded recovery
+    - A materially different approach is needed after progress stops; explain the distinguishing evidence
+    Continue independent authorized work; ordinary uncertainty, reversible diagnosis or multiple valid local approaches are not by themselves blockers.
 
     **How to escalate:** Report back with status BLOCKED or NEEDS_CONTEXT. Describe
     specifically what you're stuck on, what you've tried, and what kind of help you need.

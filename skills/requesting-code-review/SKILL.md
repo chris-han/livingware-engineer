@@ -19,7 +19,7 @@ Required:
 - run the affected verification
 - inspect the diff once for unintended scope, accidental files, and obvious regressions
 
-Do not dispatch a separate reviewer merely because the task is complete or ready to merge.
+Do not dispatch a separate reviewer merely because a subagent returned, a task is complete or a branch is ready to merge. The accountable lead selects review units and owns integration, not a second review of every child action. Preserve actual independent assurance requirements; a new agent alone is not independent evidence.
 
 ### Architectural Change
 

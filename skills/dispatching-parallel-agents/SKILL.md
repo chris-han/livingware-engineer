@@ -11,9 +11,9 @@ You delegate tasks to specialized agents with isolated context. By precisely cra
 
 When you have multiple unrelated failures (different test files, different subsystems, different bugs), independent investigation may benefit from concurrency, but coordination, duplicated context, testing, and integration can outweigh the time saved.
 
-**Core principle:** Independent ownership makes parallelism possible, not authorized or automatically cost-effective. Dispatch concurrently only within the applicable authorization and cost limits.
+**Core principle:** One accountable lead, multiple bounded work packages. Independent ownership makes parallelism feasible, not automatically authorized or cost-effective. Compare expected critical-path savings with duplicated context, queue/resource contention, coordination, integration and rework. Prefer direct or sequential work when faster; no fixed agent count or mandatory cost calculation.
 
-Before parallel implementation or competing candidate generation, apply [Parallel implementation and candidate authorization](../executing-plans/SKILL.md#parallel-implementation-and-candidate-authorization). This includes independent implementation tasks, not only alternative versions of one task. Read-only investigation follows existing user/repository authorization; it must not silently expand into parallel fixes. The examples below describe dispatch mechanics after the applicable authorization check, not permission to skip it.
+Apply [Parallel implementation and candidate authorization](../executing-plans/SKILL.md#parallel-implementation-and-candidate-authorization). Ordinary independent work-package delegation uses standing authority and applicable host/resource limits; competing implementations need distinct approval. Read-only investigation follows existing user/repository authorization; it must not silently expand into parallel fixes outside delegated scope. One lead owns shared integration and final acceptance.
 
 ## When to Use
 
@@ -39,7 +39,7 @@ digraph when_to_use {
 ```
 
 **Use when:**
-- 3+ test files failing with different root causes
+- Two or more materially independent work packages with a credible net benefit from concurrency
 - Multiple subsystems broken independently
 - Each problem can be understood without context from others
 - No shared state between investigations
@@ -48,7 +48,7 @@ digraph when_to_use {
 - Failures are related (fix one might fix others)
 - Need to understand full system state
 - Agents would interfere with each other
-- Required approval or bounded cost basis is missing
+- Applicable delegation, required approval or resource capacity is unavailable, or coordination costs exceed the expected gain
 
 ## The Pattern
 
@@ -66,12 +66,12 @@ Each domain is independent - fixing tool approval doesn't affect abort tests.
 Each agent gets:
 - **Specific scope:** One test file or subsystem
 - **Clear goal:** Make these tests pass
-- **Constraints:** Don't change other code
+- **Constraints:** owned mutation paths/resources, shared interfaces and applicable authority; no competing goal, deployment or publication
 - **Expected output:** Summary of what you found and fixed
 
 ### 3. Dispatch in Parallel
 
-Only after the applicable authorization check is satisfied, issue the approved subagent dispatches in the same response. For an approved three-agent run:
+Within applicable standing delegation or explicit approval where required, dispatch independent packages using native concurrency. For an authorized three-agent run:
 
 ```text
 Subagent (general-purpose): "Fix agent-tool-abort.test.ts failures"
@@ -80,7 +80,7 @@ Subagent (general-purpose): "Fix tool-approval-race-conditions.test.ts failures"
 # All three run concurrently.
 ```
 
-Multiple dispatch calls in one response = parallel execution. One per response = sequential.
+Use the host's actual concurrency and collection semantics; do not assume a message format guarantees parallel execution. Continue dependency-ready local work while children run. Consolidate shared integration under the lead.
 
 ### 4. Review and Integrate
 

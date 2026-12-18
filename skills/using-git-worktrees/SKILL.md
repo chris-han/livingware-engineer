@@ -11,6 +11,8 @@ Choose workspace isolation in proportion to the change's impact radius. Keep sma
 
 **Core principle:** Detect existing isolation and repository state first. Then choose in-place or isolated work from observable impact signals. Never add branch ceremony that does not reduce meaningful risk.
 
+Read-only delegates and reviewers ordinarily use source/diff access without a worktree. For bounded implementation packages, share an authorized checkout only where mutation scopes and index/build operations cannot conflict; isolate when actual concurrent mutation, candidate independence or rollback risk requires it. A child is not automatically a branch, worktree or plan. The lead coordinates integration and retirement under the existing lifecycle.
+
 **Announce at start:** "I'm using the using-git-worktrees skill to choose the workspace strategy from the change's impact radius."
 
 ## Worktree lifecycle contract

@@ -81,6 +81,10 @@ A predeclared negative or inconclusive terminal disposition is not a blocker. Wh
 
 Use the repository's designated canonical development branch (normally `main`) as the explicit base for new development worktrees, synchronized with its remote before creation. Reconcile material divergence in existing development checkouts before further implementation or integration; preserve independent work and stable qualified candidates. Shared ancestry alone is not alignment. Release branches consume verified canonical development source and retain only authorized product differences. Apply, validate and commit changes locally before remote publication when the project requires local-first operation; explicit owner-authorized exceptions remain valid. Do not impose blanket rebases, global freezes or duplicate approval gates.
 
+## Verification at the point of consequence
+
+Place each verification at the earliest reliable boundary that directly controls its actual risk, rather than repeating it at every incidental workflow event. Prefer build-context checks in the actual image build preflight, migration checks at migration preflight, and packaging integrity checks at packaging. Preserve independent source-integration, security, legal and release requirements; retire redundant CI only after equivalent coverage is established for maintained entrypoints. Reuse the existing check and fail before the consequential action. Do not add new infrastructure, weaken necessary protection, or run expensive builds merely to prove a relocated deterministic check.
+
 ## Plan integration and retirement
 
 [Plan integration and retirement](../skills/finishing-a-development-branch/references/plan-integration-and-retirement.md)

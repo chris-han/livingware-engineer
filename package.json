@@ -13,6 +13,15 @@
     "software-engineering",
     "codex",
     "claude-code",
-    "hermes"
-  ]
+    "hermes",
+    "pi-package"
+  ],
+  "pi": {
+    "skills": [
+      "./skills"
+    ],
+    "extensions": [
+      "./.pi/extensions/superpowers.ts"
+    ]
+  }
 }

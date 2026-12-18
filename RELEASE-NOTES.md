@@ -1,3 +1,9 @@
+# 6.19.1 (2026-12-18)
+
+- Bind approved user-visible requirements to observable acceptance coverage in the existing plan; reconcile material changes immediately during execution.
+- Verify continuous user outcomes across affected components and material state transitions, reusing existing journeys and evidence. No new skill, test campaign, dependency or gate; TDD unchanged.
+- Owner-directed patch from a reported integration acceptance omission. Static changes only; installed behavior and measured savings remain unverified.
+
 # 6.19.0 (2026-12-18)
 
 - One accountable executor per authorized goal. Removed autonomous subagent dispatch, parallel-agent orchestration, and reviewer spawning; preserved independent execution/assurance and concurrent deterministic jobs.

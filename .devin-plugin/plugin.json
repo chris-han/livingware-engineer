@@ -1,6 +1,6 @@
 {
   "name": "livingware-engineer",
-  "version": "6.18.51",
+  "version": "6.19.0",
   "description": "Livingware Engineer: governed planning, TDD, integration verification, debugging, and collaboration workflows.",
   "author": {
     "name": "chris-han"
@@ -10,7 +10,6 @@
   "license": "MIT",
   "keywords": [
     "brainstorming",
-    "subagent-driven-development",
     "skills",
     "planning",
     "tdd",

@@ -7,12 +7,12 @@ description: Use when evaluating an agentic software system, skill runtime, work
 
 Use this as the entry skill for substantial Livingware evaluation work. It routes the current evaluation state; it is not a mandatory runtime meta-router.
 
-Read `../../docs/livingware-evaluation-architecture.md` for the Eval IR, evaluator non-authority rule, provenance contract, and failure-attribution boundary.
+Load only the applicable specialist below. Consult the [evaluation architecture](../../docs/livingware-evaluation-architecture.md) when you need shared IR, provenance, or attribution semantics.
 
 ## Route by current state
 
 1. Identify the `EvaluationTarget`, the behavior or claim being evaluated, and any existing cases/traces/evaluators.
-2. If there are no representative cases or traces, use `generating-eval-cases` to create coverage-directed cases, then execute the real system.
+2. If there are no representative cases or traces, use `generating-eval-cases` to design coverage-directed cases. Real execution is separate and requires applicable authorization.
 3. If traces exist but the failure taxonomy is immature or disputed, use `discovering-failures`.
 4. If a known failure claim has no evaluator, use `designing-evaluators`.
 5. If an interpreted evaluator exists but its reliability is not established, use `qualifying-evaluators`.

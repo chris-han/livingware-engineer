@@ -18,8 +18,7 @@ Read `../../docs/livingware-evaluation-architecture.md` for `EvalCase`, provenan
 5. Validate the tuples for realism and relevance.
 6. Render each tuple into a concrete task/input separately from tuple construction.
 7. When testing harness invariance, derive paired or multi-surface cases from the same semantic case identity while holding the admissible evidence basis fixed.
-8. Execute the real system and capture the resulting trace.
-9. Verify that the intended condition was actually exercised before admitting the case.
+8. Deliver designed case inputs and intended conditions without executing the target. When execution is separately authorized, the evaluation owner records actual traces and confirms whether each designed condition was exercised.
 
 Example dimensions:
 
@@ -53,4 +52,4 @@ x expected routing
 
 ## Output
 
-Produce a coverage map plus admitted `EvalCase` records, including provenance, source parent, intended coverage cell, and the evidence that the real execution exercised the intended condition.
+Produce a coverage map plus designed case records: inputs, provenance, source parent, intended coverage cell and expected observation. Without an actual qualifying trace, label the condition unverified.

@@ -298,8 +298,6 @@ Live in `tests/`. Currently:
 - `tests/codex-plugin-sync/` — bash sync verification.
 - `tests/kimi/` — bash/Python checks for Kimi plugin manifest wiring.
 - `tests/claude-code/test-helpers.sh`, `analyze-token-usage.py` — utilities used by remaining bash tests.
-- `tests/claude-code/test-subagent-driven-development.sh` — agent-can-describe-SDD test.
-- `tests/claude-code/test-subagent-driven-development-integration.sh` — extended SDD integration with token analysis.
 - `tests/claude-code/test-worktree-native-preference.sh` — RED-GREEN-REFACTOR validation for worktree skill.
 - `tests/explicit-skill-requests/` — multi-turn and skill-name-prompted tests not covered by Drill.
 

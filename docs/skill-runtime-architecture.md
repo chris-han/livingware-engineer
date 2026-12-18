@@ -3,6 +3,9 @@
 **Status:** accepted implementation basis  
 **Date:** 2026-09-16
 
+
+Execution authority follows [single accountable execution](mvl-laws.md#single-accountable-execution). Host tool availability does not confer authority to dispatch another agent.
+
 ## Purpose
 
 Livingware Engineer treats a skill as a discoverable entry into a reusable, context-conditioned workflow rather than as a monolithic prompt bundle. Stable executable behavior belongs in tools/operators; stable cross-cutting constraints belong in policy; reusable state transitions belong in workflows; context-dependent choice belongs in routing. Evaluation and learning are attributed to the layer that owns the failure and proceed at different cadences.

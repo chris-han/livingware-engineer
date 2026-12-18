@@ -9,8 +9,6 @@ description: Use when verified implementation is ready for an integration decisi
 
 **Core principle:** Verify → Resolve authorized integration → Integrate → Verify target → Retire workspace.
 
-**Announce at start:** "I'm using the finishing-a-development-branch skill to complete this work."
-
 For delegated packages, the accountable lead owns coherent source integration, required final acceptance and safe retirement. A child returns its verified diff/commit and material concerns; no separate release or completion ceremony unless required by an independent authority. Retire child workspaces when their owned purpose ends and recovery/live dependencies are protected.
 
 For an auxiliary workspace whose bounded activity has reached completion, STOP or handoff, apply [auxiliary workspace retirement](references/plan-integration-and-retirement.md#auxiliary-workspace-retirement) directly. Do not enter a branch-integration menu or repeat tests solely to retire a verification workspace.

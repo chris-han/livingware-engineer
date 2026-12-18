@@ -1,3 +1,5 @@
+> Historical example, not current execution policy. Live evaluation is opt-in and must not spawn autonomous workers.
+
 # Testing CLAUDE.md Skills Documentation
 
 Testing different documentation variants to find what actually makes agents discover and use skills under pressure.
@@ -181,7 +183,7 @@ For each variant:
 
 ## Next Steps
 
-1. Create subagent test harness
+1. Prepare a separately authorized evaluation scenario
 2. Run NULL baseline on all 4 scenarios
 3. Test each variant on same scenarios
 4. Compare compliance rates

@@ -226,7 +226,7 @@ observe
 -> only then propose a LearningCandidate
 ```
 
-Use `HARNESS_INDUCED_FAILURE` when the failure is caused by composition/interface interaction and cannot be reduced to an already-supported ROUTING, WORKFLOW, TOOL/CAPABILITY, POLICY, IMPLEMENTATION, or ENVIRONMENT owner.
+Use the [canonical failure attribution](livingware-evaluation-architecture.md#harness-induced-failure) for composition/interface failures; do not introduce another learning owner.
 
 ## Core laws
 

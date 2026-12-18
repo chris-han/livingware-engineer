@@ -190,6 +190,6 @@ Check spec/MVL continuity, applicable value/architecture/IA dispositions, real d
 
 Preserve current user requirements, confirmed changes, constraints, consequential rationale and acceptance via precise existing sources. Keep assumptions distinct from accepted decisions; fill missing information rather than copying conversations or creating another ledger.
 
-Apply [Parallel implementation and candidate authorization](../../executing-plans/SKILL.md#parallel-implementation-and-candidate-authorization). Keep one accountable integration owner for a coherent implementation path; delegate work packages within existing authorization. For competing implementations retain the actual approval reference, counts, comparison criteria and cost/stopping limits in the existing plan. A plan cannot authorize its own expansion of authority.
+Apply [single accountable execution](../../../docs/mvl-laws.md#single-accountable-execution). Keep one integration owner and plan dependency-ready work, not agent dispatch.
 
 After saving, continue with the already-authorized execution approach. Autonomous gates advance automatically; ask only when the User Intervention Necessity Test is met.

@@ -182,9 +182,9 @@ A new conversation is not a new research program. Cross-thread state belongs to 
 
 ## Mandatory pre-experiment context gate
 
-Before drafting, creating, promoting, or authorizing any new research or experiment plan, reload the maintained research state even if it was already read earlier in the same thread.
+Before drafting, creating, promoting, or authorizing any new research or experiment plan, verify the current maintained research state. Reuse already-inspected inputs whose version, scope and evidence pins still match. Reload inputs only when changed, unbound, missing or conflicting.
 
-The gate MUST reload and re-read:
+The gate MUST establish current applicability for:
 
 1. the current owning roadmap/spec or other explicit research owner;
 2. the latest directly relevant research memo or guide that may have changed the framing;
@@ -218,5 +218,8 @@ If any required context is missing, stale, ambiguous, contradictory, or cannot b
 - do not let the downstream plan itself substitute for the missing research context;
 - repair the maintained roadmap/memo/discovery state first.
 
-A new conversation, a recently written plan, or an already-loaded skill does not waive this reload. The purpose of the gate is to prevent a locally coherent plan from drifting away from the maintained research program after new evidence changes the frontier.
+A new conversation, a recently written plan, or an already-loaded skill does not waive the context gate. The purpose of the gate is to prevent a locally coherent plan from drifting away from the maintained research program after new evidence changes the frontier.
 
+### Demand-triggered research
+
+A promising technology is not a prioritized product research project. Wait for a concrete workload, quality or assurance requirement, incumbent insufficiency, or measured lifecycle-cost gap. Keep OBSERVE entries unprioritized within the existing owner, without allocating an executor, dependencies, benchmark or budget. Revisit through existing product feedback, architecture review or research intake. Where native reuse or ordinary engineering is sufficient, stop; only residual decision-relevant uncertainty enters prioritized backlog. Preserve active authorizations and qualified evidence. Fundamental research explicitly authorized by its owner remains eligible when it has positive decision sensitivity.

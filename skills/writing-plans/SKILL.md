@@ -15,7 +15,7 @@ Preserve one mutable plan in the repository's declared authoritative checkout/lo
 
 ## Execution topology
 
-For one integrated goal identify one accountable lead and material dependencies, shared mutation surfaces and the integration boundary. Prefer direct execution for small work and cohesive delegated work packages when parallelism or local expertise saves total time. Use independent peer plans only for genuinely independent objectives, authorities or assurance. Separate work-package ownership from actual feasible concurrency; no fixed agent count, exhaustive dependency matrix, separate subagent governing plan or new coordinator is required. Refer to [parallel implementation and candidate authorization](../executing-plans/SKILL.md#parallel-implementation-and-candidate-authorization) for ordinary delegation versus competing candidates and actual limits.
+For an integrated goal name one accountable executor, the work breakdown, material dependencies, shared mutation surfaces, and the integration boundary. Plan concurrent deterministic tools only where dependency and resource constraints permit. Preserve independently authorized peer objectives and review ownership; do not plan agent delegation.
 
 ## Plan minimal frontier
 
@@ -45,7 +45,7 @@ For material AI-context changes, bind the actual effective-request baseline, mat
 
 ### Preconditions, risky transitions and cost
 
-A genuinely new dependency must be named/pinned and its minimum real behavior proven before consumer code relies on it; do not build a fake in-repo replacement. For cross-owner/high-risk, asynchronous, native-lifecycle, tenant/identity, or irreversible changes, do one bounded [pre-execution failure review](references/pre-execution-failure-review.md); skip for routine local edits. Autonomous tests, reversible decisions and ordinary repair are not user-approval gates. Ordinary bounded delegation follows existing authority; competing implementations need the explicit [authorization boundary](../executing-plans/SKILL.md#parallel-implementation-and-candidate-authorization).
+A genuinely new dependency must be named/pinned and its minimum real behavior proven before consumer code relies on it; do not build a fake in-repo replacement. For cross-owner/high-risk, asynchronous, native-lifecycle, tenant/identity, or irreversible changes, do one bounded [pre-execution failure review](references/pre-execution-failure-review.md); skip for routine local edits. Autonomous tests, reversible decisions and ordinary repair are not user-approval gates.
 
 ## Plan output and handoff
 

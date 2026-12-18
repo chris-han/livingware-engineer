@@ -26,7 +26,7 @@ Once installed, the specs live at:
 .agents/skills/animate-text/assets/specs/<id>.json     # portable motion contract
 ```
 
-Sub-agents reading those files get exact GSAP timings, easing strings, DOM split rules, and stagger algorithms — no creative invention needed.
+Reading those files provides exact GSAP timings, easing strings, DOM split rules, and stagger algorithms — no creative invention needed.
 
 ## When you don't need the upstream skill
 
@@ -61,6 +61,6 @@ Every text element in every beat can name an effect by ID, e.g.:
 - Body copy 3 lines: `mask-reveal-up`
 ```
 
-Sub-agents implementing the beat will load `/animate-text` if it's not already loaded, then read the spec for each named effect from the upstream skill's files.
+When implementing the beat, load `/animate-text` if it's not already loaded, then read the spec for each named effect from the upstream skill's files.
 
-If the upstream skill isn't available (offline build, network restrictions, agent runtime that doesn't support skill loading), sub-agents fall back to implementing the effect from the description alone — using GSAP knowledge plus the effect ID as a description of intent (e.g., "typewriter" = per-character stepped reveal with no interpolation).
+If the upstream skill isn't available (offline build, network restrictions, agent runtime that doesn't support skill loading), fall back to implementing the effect from the description alone — using GSAP knowledge plus the effect ID as a description of intent (e.g., "typewriter" = per-character stepped reveal with no interpolation).

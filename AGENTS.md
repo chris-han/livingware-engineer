@@ -4,6 +4,8 @@ Livingware Engineer optimizes for trustworthy software with the least total work
 
 ## Repository-wide constraints
 
+- **Execution authority:** Apply [single accountable execution](docs/mvl-laws.md#single-accountable-execution). No autonomous subagent dispatch or agent orchestration. Preserve user-authorized independent executors and genuinely independent assurance.
+
 - **Minimum sufficient change.** Close the current user-visible or contract-visible need. Prefer existing code/contracts, native capabilities and suitable mature dependencies before custom code. New abstractions, fallbacks, tests, process and documentation need a binding requirement or credible failure mechanism, material consequence and current consumer. Assess total delivery and maintenance cost; credible security threats need not have been exploited.
 - **Preserve authority and boundaries.** Honor explicit user/repository requirements and preserve user-owned changes, correctness, architecture, safety/security, data integrity and required product/runtime audit. Apply standing delegation before stopping. Continue with a safe reversible in-scope action unless a nondelegable input is missing; identify that input, why a reversible default is insufficient and the material consequence.
 - **Responsibility-centric execution.** [One accountable lead per integrated goal](docs/mvl-laws.md#responsibility-centric-distributed-execution); delegate cohesive work packages within actual authority/resource limits and coordinate shared mutations. Optimize time to verified outcome, not agent count or procedure count. No per-child plan or duplicate approval.

@@ -80,8 +80,6 @@ def infer_format(output: str | None, explicit: str | None) -> str:
 
 
 def ensure_repo(ref: str, allow_dirty: bool) -> None:
-    if not (ROOT / ".git").is_dir():
-        die(f"repo root is not a git checkout: {ROOT}")
     try:
         run("git", "rev-parse", "--verify", f"{ref}^{{commit}}", cwd=ROOT, capture=True)
     except (FileNotFoundError, subprocess.CalledProcessError):

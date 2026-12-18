@@ -11,9 +11,7 @@ Choose workspace isolation in proportion to the change's impact radius. Keep sma
 
 **Core principle:** Detect existing isolation and repository state first. Then choose in-place or isolated work from observable impact signals. Never add branch ceremony that does not reduce meaningful risk.
 
-Read-only delegates and reviewers ordinarily use source/diff access without a worktree. For bounded implementation packages, share an authorized checkout only where mutation scopes and index/build operations cannot conflict; isolate when actual concurrent mutation, candidate independence or rollback risk requires it. A child is not automatically a branch, worktree or plan. The lead coordinates integration and retirement under the existing lifecycle.
-
-**Announce at start:** "I'm using the using-git-worktrees skill to choose the workspace strategy from the change's impact radius."
+Read-only inspection ordinarily needs no worktree. Isolate only where real concurrent mutation, integration risk or rollback requires it; preserve existing independently authorized work.
 
 ## Worktree lifecycle contract
 
@@ -175,7 +173,7 @@ checkout when isolation was required.
 
 ## Step 2: Project Setup
 
-For a new or reused worktree, apply [Active Worktree Graph](../using-superpowers/SKILL.md#active-worktree-graph) when codebase-memory MCP is available for structural discovery. Creating or entering a worktree does not make it covered by main's index.
+Use direct Git/search first. If a material structural dependency question survives direct inspection, consult [optional graph indexing](../using-superpowers/references/codex-tools.md#optional-graph-indexing); confirm coverage for the exact worktree, not only main.
 
 Inspect the repository's declared package manager, lockfile, and existing
 environment. Install only prerequisites that are actually missing, using the
@@ -192,26 +190,9 @@ cargo build --locked            # Cargo.lock
 go mod download                 # go.mod
 ```
 
-## Step 3: Verify Clean Baseline
+## Step 3: Establish the affected baseline before mutation
 
-Use `superpowers:verification-before-completion` to select and validate the
-baseline scope. Reuse an inspected passing result when the relevant state is
-unchanged; otherwise run the smallest baseline capable of exposing pre-existing
-failures relevant to the planned change. Run a full suite only when repository
-policy or demonstrated impact requires it.
-
-**If relevant required checks fail:** Report them concisely and investigate. Route unexplained related failures to debugging; ask the user only when the User Intervention Necessity Test is met. Existing failures proven unrelated to the task should be reported with
-their baseline provenance; they do not automatically block isolated work.
-
-**If tests pass:** Report ready.
-
-### Report
-
-```
-Worktree ready at <full-path>
-Tests passing (<N> tests, 0 failures)
-Ready to implement <feature-name>
-```
+Pin the actual base and reuse relevant valid evidence before edits. Run the smallest affected baseline only if needed to distinguish pre-existing failures from the planned change. Route unexplained relevant baseline failures to debugging; unrelated baseline failures do not block isolated work. Baseline evidence does not replace the final verification of the changed candidate.
 
 ## Quick Reference
 
@@ -243,4 +224,4 @@ Ready to implement <feature-name>
 | "`git worktree add` is quicker than hunting for a native tool" | Prefer a suitable native tool that honors owner placement and lifecycle; otherwise use authorized Git fallback. Native automation does not override repository policy. |
 | "The worktree directory is surely ignored already" | Run `git check-ignore`. An unignored worktree directory commits the whole tree into the repo. |
 | "Any directory name works" | Explicit instructions beat an existing project-local directory, which beats the `.worktrees/` default. |
-| "The workspace is fresh — baseline evidence can wait" | Validate the relevant baseline under verification-before-completion; reuse valid evidence or run the affected scope. |
+| "The workspace is fresh — baseline evidence can wait" | Before edits, reuse valid baseline evidence or run only the affected scope. |

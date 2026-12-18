@@ -1,3 +1,9 @@
+# 6.19.0 (2026-12-18)
+
+- One accountable executor per authorized goal. Removed autonomous subagent dispatch, parallel-agent orchestration, and reviewer spawning; preserved independent execution/assurance and concurrent deterministic jobs.
+- Separated static skill verification, case design and opt-in live evaluation. Consolidated harness-failure attribution and risk-based review.
+- Reuse current research evidence, verify affected worktree baselines before mutation, and prefer direct source inspection and canonical project design.
+
 # 6.18.28 (2026-12-10)
 
 - Extend Verification Impact Analysis with Verification Ordering Economy: check materially affected properties at the earliest reliable evidence boundary before costly downstream work, while preserving final assembled-artifact and actual native/target acceptance. Reuse valid evidence rather than adding a pre-build E2E campaign.

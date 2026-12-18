@@ -1,6 +1,6 @@
 ---
 name: verification-before-completion
-description: Use at imminent delivery, final-goal, integration, merge or release claims for software and non-code artifacts (presentations, documents, reports, spreadsheets, designs) when acceptance evidence needs checking. Do not preload during implementation or invoke for routine progress.
+description: Use at an imminent final goal, integration, merge or release claim, or at delivery of an artifact when acceptance evidence needs checking. Do not preload during implementation or invoke for routine progress.
 ---
 
 # Verification Before Completion

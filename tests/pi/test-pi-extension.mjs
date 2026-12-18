@@ -45,7 +45,7 @@ function textOf(message) {
 test('package.json declares a pi package with skills and extension resources', async () => {
   const pkg = await readPackageJson();
 
-  assert.equal(pkg.name, 'superpowers');
+  assert.equal(pkg.name, 'livingware-engineer');
   assert.ok(pkg.keywords.includes('pi-package'));
   assert.deepEqual(pkg.pi.skills, ['./skills']);
   assert.deepEqual(pkg.pi.extensions, ['./.pi/extensions/superpowers.ts']);
@@ -127,8 +127,8 @@ test('pi tools reference documents pi-specific mappings', async () => {
   // were deleted — the exact regression this test exists to catch.
   const rows = text.split('\n').filter((line) => line.startsWith('|'));
   assert.ok(
-    rows.some((row) => /subagent/i.test(row)),
-    'mapping table documents subagent dispatch',
+    !rows.some((row) => /subagent/i.test(row)),
+    'mapping table does not document subagent dispatch',
   );
   assert.ok(
     rows.some((row) => /todo|task/i.test(row)),

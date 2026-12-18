@@ -1,6 +1,5 @@
 # Hermes Agent Tool Mapping
 
-Skills speak in actions ("dispatch a subagent", "create a todo", "read a file"). On Hermes Agent these resolve to the tools below.
 
 ## Tools
 
@@ -14,7 +13,6 @@ Skills speak in actions ("dispatch a subagent", "create a todo", "read a file").
 | Find files by name | `terminal` with `find` |
 | Fetch a URL / read a webpage | `web_extract(urls=[...])` |
 | Search the web | `web_search(query=...)` |
-| Dispatch a subagent | `delegate_task(goal=..., context=..., toolsets=[...], role="leaf")` |
 | Task tracking | `todo` tool |
 | Invoke a skill | `skill_view("skill-name")` |
 
@@ -40,16 +38,6 @@ read_file(path="~/.hermes/plugins/superpowers/skills/<skill-name>/SKILL.md")
 ```
 
 This fallback is the same mechanism used by other harnesses without native skill loading.
-
-## Subagent dispatch
-
-Use `delegate_task` to spawn isolated subagents for parallel or sequential workstreams:
-
-```
-delegate_task(goal="...", context="...", toolsets=[...], role="leaf")
-```
-
-If `delegate_task` is unavailable, do the work inline rather than inventing tool calls.
 
 ## Task tracking
 

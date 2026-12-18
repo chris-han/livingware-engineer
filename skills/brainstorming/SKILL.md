@@ -17,7 +17,7 @@ description: Use when a software/project discussion needs design decisions about
 
 ## Context, requirements and design economy
 
-When a product design depends on unresolved knowledge formation, semantic representation or evaluator-mechanism selection, use [knowledge-engineering](../knowledge-engineering/SKILL.md) for that knowledge decision; retain the resulting semantics in the existing design owner. No separate design review or second implementation plan is required.
+When a product design depends on unresolved knowledge formation, semantic representation or evaluator-mechanism selection, use [knowledge-engineering](../knowledge-engineering/SKILL.md) for that knowledge decision; retain the resulting semantics in the existing design owner. No separate review or plan for this routing decision. For material architecture risk, review the coherent design against actual requirements and retain any genuine independent assurance obligation.
 
 Use the current goal and nearest current implementation/requirements source, not a repository-wide census by default. For material requirements ambiguity/conflict use [shared requirements contract](../requirements-clarification/references/requirements-workflow.md); do not repeat settled questions. Once a conversation turns into concrete code-level architecture, check actual source and contracts before proposing an alternative.
 

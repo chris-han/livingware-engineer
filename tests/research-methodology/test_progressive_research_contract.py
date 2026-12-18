@@ -20,7 +20,7 @@ def test_current_state_router_and_authoring_gate():
         "EXACT_REUSE | PARTIAL_REUSE | STALE",
         "PRE_EXPERIMENT_CONTEXT_GREEN",
         "PRE_EXPERIMENT_CONTEXT_NOT_READY",
-        "even when read earlier",
+        "reuse exact-version evidence",
         "not when executing a frozen active plan",
         "zero or one",
         "No authority promotion",

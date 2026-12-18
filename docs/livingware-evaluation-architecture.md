@@ -394,7 +394,9 @@ disposition: QUALIFIED | QUALIFIED_WITH_WAIVER | NOT_QUALIFIED | BLOCKED_PENDING
 waiver_ref: string | null
 ```
 
-Harness qualification measures a composition but does not become a new learning owner. A failure should still be attributed to the smallest durable ROUTING, WORKFLOW, TOOL/CAPABILITY, POLICY, IMPLEMENTATION, or ENVIRONMENT owner when evidence supports that reduction. Use `HARNESS_INDUCED_FAILURE` only for composition/interface failures that cannot yet be reduced safely.
+#### Harness-induced failure
+
+Harness qualification measures composition, not a new learning owner. Attribute to the smallest durable ROUTING, WORKFLOW, TOOL/CAPABILITY, POLICY, IMPLEMENTATION, or ENVIRONMENT owner whenever evidence supports it. Use `HARNESS_INDUCED_FAILURE` only for a composition/interface failure not yet safely reducible; reattribute when distinguishing evidence becomes available.
 
 > Component qualification does not imply composition qualification.
 

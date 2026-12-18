@@ -101,6 +101,8 @@ def main() -> int:
         allowed_source_paths = set(probe_paths) | {"scripts/update-installed-codex-plugin.sh", "tests/codex", "tests/eval-skills"}
         require(not any((p.startswith(("tests/", "docs/", "scripts/")) and p not in allowed_source_paths) for p in paths), "archive excludes other source-only paths")
 
+        require(not any(p.startswith(("skills/subagent-driven-development/", "skills/dispatching-parallel-agents/")) for p in paths), "archive omits retired orchestration skills")
+
         with zipfile.ZipFile(out_zip) as zf:
             require(all(zf.read(path) == (ROOT / path).read_bytes() for path in probe_paths), "archive preserves probe code and dependencies exactly")
             manifest = json.loads(zf.read(".codex-plugin/plugin.json"))
@@ -117,7 +119,7 @@ def main() -> int:
             require(manifest["name"] == "livingware-engineer", "archive preserves plugin identity")
             require(manifest["version"] == json.loads((ROOT / "package.json").read_text())["version"], "archive preserves current version")
             require({i.date_time for i in zf.infolist()} == {(1980, 1, 1, 0, 0, 0)}, "ZIP timestamps are deterministic")
-            mode = (zf.getinfo("skills/subagent-driven-development/scripts/task-brief").external_attr >> 16) & 0o777
+            mode = (zf.getinfo("skills/systematic-debugging/find-polluter.sh").external_attr >> 16) & 0o777
             require(mode & stat.S_IXUSR != 0, "ZIP preserves executable script mode")
 
         out_tar = tmp / "livingware.tar.gz"
@@ -127,7 +129,7 @@ def main() -> int:
         require(tar_paths(out_tar) == paths, "ZIP and tar.gz contain identical paths")
         with tarfile.open(out_tar, "r:gz") as tf:
             require({m.mtime for m in tf.getmembers()} == {0}, "tar.gz timestamps are deterministic")
-            task = tf.getmember("skills/subagent-driven-development/scripts/task-brief")
+            task = tf.getmember("skills/systematic-debugging/find-polluter.sh")
             require(task.mode & stat.S_IXUSR != 0, "tar.gz preserves executable script mode")
 
         # A newly added skill can ship its own metadata before prior external

@@ -1,12 +1,11 @@
 # Token-Efficient Execution Policy
 
-**Purpose:** reduce avoidable generation and repeated context without reducing implementation correctness, user transparency about material risk, security, verification, or repository/host requirements. Applies to long-running plan execution and subagent orchestration; low-risk short tasks should not acquire a new process gate.
+**Purpose:** reduce avoidable generation and repeated context without reducing implementation correctness, user transparency about material risk, security, verification, or repository/host requirements. Applies to long-running plan execution; low-risk short tasks should not acquire a new process gate.
 
 ## 1. User-visible communication: silent by default
 
-- **Do not narrate routine tool calls.** No obligatory pre-tool or post-tool sentence, status per test, tiny commit, subagent dispatch, poll, task change, successful checkpoint, or ordinary recovery.
+- **Do not narrate routine tool calls.** No obligatory pre-tool or post-tool sentence, status per test, tiny commit, poll, task change, successful checkpoint, or ordinary recovery.
 - User-visible intermediate updates are **exceptional**: a material blocker requiring user action; consequential change in scope/authority; meaningful new failure or risk that changes the expected outcome; or a substantial independently useful milestone when a long-running host/user workflow needs one. When required, give **one compact sentence or paragraph**, not a chronological task log. Continue autonomously unless the User Intervention Necessity Test applies.
-- Subagent waiting: continue local work and internally reconcile children on bounded waits. **Do not emit one user-visible update per wait/poll.** Report only a genuine stalled dependency or material finding, respecting any higher-priority host progress requirement.
 - Preserve a concise final handoff with actual outcome, scope, verified evidence, unresolved limitations, commit/path references and any user action. Do not mistake silence for permission to omit material failures. Higher-priority host requirements and explicit user progress preferences override this default.
 
 ## 2. Keep tool output bounded and falsifiable
@@ -16,7 +15,7 @@
 - Run the repository's existing runner with quiet/failure-only options (or a bounded wrapper that preserves exit status and exposes failures). On success return only exit status and a one-line scoped PASS/count summary; for a successful build, exit status suffices. Mention consequential warnings and material skips only. Do not print per-test successes, routine warnings, verbose assertions, full build logs or duplicate command/SHA/duration metadata unless needed for the claim.
 - On failure, expose actionable failing names/assertions and relevant error excerpts, grouping repetitions; retain temporary diagnostics only as needed for repair/recovery and expand on demand. Never hide distinct material failures, suppress errors, misreport coverage or truncate required proof.
 - **Ordinary test evidence:** committed executable tests and necessary fixtures are the durable reproducible asset. Successful execution must actually be observed, but is transient; do not generate or retain separate passing logs, result JSON/Markdown, screenshots, evidence packages or duplicate summaries. Reuse existing CI/runner metadata or a minimal live checkpoint if needed; do not require a per-run receipt. Preserve independently required contractual, regulatory, production acceptance, security, financial, audit/replay and research records, or diagnostics necessary for unresolved recovery. Test source alone does not prove a specific run passed. Do not delete required existing records.
-- For diffs, inspect impacted hunks and interfaces first; fetch surrounding context only on ambiguity. Avoid pasting full files or repeated complete tool outputs into coordinator/subagent prompts.
+- For diffs, inspect impacted hunks and interfaces first; fetch surrounding context only on ambiguity. Avoid pasting full files or repeated complete tool outputs into handoffs to existing authorized owners.
 
 ### Native repository and byte-transfer policy
 
@@ -31,7 +30,6 @@
 
 - Honor [Progressive Skill Loading](progressive-skill-loading.md): load only skills whose entry conditions hold. Do not preload debugging, TDD, browser verification, branch finishing, or unrelated skills during initial plan activation merely because the plan mentions them.
 - Carry a compact SHA-bound checkpoint (plan/goal, changed owners, completed evidence, open risks, next action). Link to prior source/evidence rather than reprinting skill bodies, full test logs or chronological narration.
-- Delegate cohesive work packages using exact plan/spec anchors, owned paths, snapshot SHA, task contract and expected verification. Reuse a child's context for related work when useful; use a fresh context only for a distinct scope or meaningful judgment benefit. Request brief result + commit range + tests + blockers; read full subagent output only when a failure or consequential decision requires it. Avoid duplicate reviewers and separate fixers for every minor finding.
 
 ## 4. Verification and model effort remain risk-based
 
@@ -46,7 +44,6 @@ Apply only when selecting or recovering a bounded engineering task with a materi
 - **Select:** use the current capable model or a native deterministic operator where sufficient. A lower-cost/effort model is a candidate for well-specified, mechanically checkable work only when the existing acceptance evidence can detect material misses and expected whole-loop cost justifies the attempt. Route complex, high-judgment, poorly checkable or consequential work directly to adequate capability. Do not override user pins or invent unsupported model/effort controls.
 - **Observe:** use the existing plan's acceptance and required review evidence; prefer deterministic tests, actual artifacts and scoped inspection over a new model judge. The coordinator/evidence owner, not the worker's self-reported success or confidence, decides whether acceptance is met. Passing partial checks cannot waive remaining acceptance. No sufficiently discriminating verifier means no speculative weak-first cascade.
 - **Recover:** classify the actual failure before changing models. Missing context, incorrect requirements, environment/tool failures and implementation defects are distinct from inadequate reasoning capability. When actionable evidence changes the next attempt, prefer resuming the appropriate agent with the prior diff/artifact, exact failed assertion or observed mismatch, relevant constraints, and a concrete next hypothesis; never blindly replay an unchanged failed attempt. Correct a plan/environment problem at its owner. Raise effort or switch to an available more capable/fresh-context agent when evidence indicates that capability or context is the limiting factor, or when an informed retry is unlikely to justify its total cost. Do not force a same-model retry when direct escalation is warranted.
-- **Stop:** stop escalating when the applicable acceptance is satisfied, a binding limit is reached, no authorized productive path remains, or the next attempt has no materially changed hypothesis or evidence. Preserve unresolved failures and the outer goal; use the existing goal-preserving recovery and review-loop rules. A candidate that regresses must not replace better retained evidence merely because it is newer. Do not launch parallel competing candidates, new paid evaluations, or extra verifier calls without applicable authorization.
 
 For a two-stage serial candidate, the illustrative expected cost is `C_first + C_verify + p_escalate * C_escalate`; compare against the cost of direct adequate execution at equivalent acceptance, including review, cache/context reconstruction, rework and wall time. Do not assume unknown escalation probabilities, transfer prices or savings across providers/tasks, or trade away required quality for cost. Use [Execution Economics](../../executing-plans/references/execution-economics.md) for matched measurement of total cost per verified outcome, including unsuccessful attempts and completion rate; unknown telemetry stays UNKNOWN. No new ledger or instrumentation prerequisite.
 
@@ -59,7 +56,6 @@ Use [Execution Economics](../../executing-plans/references/execution-economics.m
 ## Behavioral checks
 
 1. Ten routine successful tool calls: **zero obligatory user-visible narrated updates**; passing tests produce only a scoped summary, not separate retained evidence.
-2. Multi-minute subagent wait: internal reconciliation without repeated status posts; a real blocker still reaches the user.
 3. Failing broad test: concise actionable error, deeper temporary diagnostics only as needed, then scoped diagnosis/retest; preserve independently required records.
 4. New lifecycle bug in an otherwise green task: record/recover and tell the user when it materially changes outcome, not after every fix attempt.
 5. Final completion: concise, evidence-grounded, with no hidden failure and no unsupported speedup claim.

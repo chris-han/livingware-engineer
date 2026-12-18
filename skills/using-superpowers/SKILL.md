@@ -5,6 +5,8 @@ description: Reference for Livingware-wide engineering principles and compatibil
 
 # Livingware Core Principles
 
+One accountable agent plans, implements, integrates, and reports each authorized goal. Do not spawn or delegate to autonomous subagents (including research, implementation, or reviewers), orchestrate parallel agents, or commission competing implementations. This does not prohibit concurrent deterministic tools and asynchronous jobs, adaptive model selection within the same execution, or existing executors independently authorized by the user. Do not take over their scope. When policy requires independent assurance, obtain evidence from its actual authorized owner; a self-review or another agent spawned by the implementer is not independent. See [the governing execution policy](../../docs/mvl-laws.md#single-accountable-execution).
+
 Prefer the platform's native skill discovery and matching. Skills should be selected directly from precise frontmatter descriptions; this skill is not a mandatory first hop.
 
 ## Minimum Sufficient Engineering

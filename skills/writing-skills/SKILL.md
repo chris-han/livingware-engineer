@@ -5,7 +5,7 @@ description: Use when creating new skills, editing existing skills, or verifying
 
 # Writing Skills
 
-Writing skills is TDD applied to agent workflow guidance. This is Livingware Engineer's repository-owned skill-creator workflow; revise skills here rather than adding a competing creator/router skill.
+Use deterministic-first verification for workflow guidance. This is Livingware Engineer's repository-owned skill-creator workflow; revise skills here rather than adding a competing creator/router skill.
 
 The canonical layer architecture lives in `../../docs/skill-runtime-architecture.md`. Read it before materially changing a core/high-frequency skill.
 
@@ -116,27 +116,11 @@ A workflow decides **when** to call the operator; it does not duplicate how it w
 
 Do not manufacture scripts purely to make the architecture look symmetric.
 
-## Skill TDD
+## Verification and optional behavioral evaluation
 
-Match evaluation to the behavior being changed.
+For operator changes use focused deterministic regression tests. For routing, policy or workflow changes check references, affected static contracts, packaging, and known collisions. A live behavioral evaluation is separate opt-in maintenance, not a requirement to author or deploy a skill. Only when explicitly authorized, run the smallest matched baseline/candidate scenario on the actual approved harness and report its limits. Never infer observed steering improvement from static checks or replay.
 
-```text
-changed routing      -> positive + negative + collision scenarios
-changed workflow     -> transition/recovery/convergence behavioral scenario
-changed operator     -> deterministic contract/regression test
-changed policy       -> cross-workflow invariant/bypass evaluation
-behavior-preserving  -> preservation evidence, no artificial RED ceremony
-```
-
-For a new behavioral steering rule:
-
-1. create the smallest scenario that exposes the missing/incorrect behavior;
-2. observe the baseline when practical;
-3. make the smallest owning-layer change;
-4. rerun the matched scenario;
-5. do not claim generalized learning from the matched case alone.
-
-Use `../skill-review/references/budgeted-behavioral-learning.md` when the change is claimed as shared behavioral learning rather than ordinary refactor/dedup/fix.
+See [budgeted behavioral learning](../skill-review/references/budgeted-behavioral-learning.md) for the authorization boundary.
 
 ## Counterfactual evaluation
 
@@ -209,13 +193,12 @@ Before deployment, verify:
 - references are loaded conditionally;
 - model/platform compensation is isolated when possible;
 - evidence/learning claims preserve provenance and authority boundaries;
-- relevant routing, behavioral, operator, packaging, and token-economics tests pass.
+- relevant static, operator and packaging checks pass; report separately authorized behavioral evidence only when obtained.
 
 For systematic review use `../skill-review/SKILL.md` and its audit rubric.
 
 ## Supporting references
 
 - `anthropic-best-practices.md` — external skill-authoring guidance.
-- `testing-skills-with-subagents.md` — pressure/evaluation techniques when subagents are the appropriate test harness.
 - `examples/CLAUDE_MD_TESTING.md` — historical examples; treat as reference, not current architecture authority.
 - `graphviz-conventions.dot` / `render-graphs.js` — optional diagram tooling.

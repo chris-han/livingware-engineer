@@ -19,7 +19,7 @@ Required:
 - run the affected verification
 - inspect the diff once for unintended scope, accidental files, and obvious regressions
 
-Do not dispatch a separate reviewer merely because a subagent returned, a task is complete or a branch is ready to merge. The accountable lead selects review units and owns integration, not a second review of every child action. Preserve actual independent assurance requirements; a new agent alone is not independent evidence.
+Review the coherent change at its integration boundary; do not spawn reviewers or add reviews per task. Required independent assurance stays with its actual authorized owner.
 
 ### Architectural Change
 
@@ -30,7 +30,7 @@ Required:
 - check interfaces, ownership, coupling, data flow, dependency decisions, and the assembled production path against the plan/spec
 - confirm the integration verification covers the architecture actually introduced
 
-A structured self-review is sufficient when the change is understandable in current context. Dispatch a fresh reviewer when context separation materially improves judgment or the plan explicitly selected a reviewer.
+A structured self-review is sufficient when the change is understandable in current context. For material anchoring risk, use a separate pass over the governing requirements, diff and observed tests. Preserve any required independent review by its authorized owner.
 
 ### High-Risk Change
 
@@ -40,13 +40,13 @@ Required before completion:
 - identify the dangerous failure mode explicitly
 - run the focused negative control, regression, or real integration path that would expose it
 - inspect rollback, recovery, or containment implications where relevant
-- perform a deliberate fresh-context review when judgment risk is material; a reviewer subagent is useful here because it provides independent context, not organizational authority
+- for material judgment risk, take a separate evidence-first self-review pass; never label it independent
 
 A small diff can be high-risk. A large isolated change can be ordinary. These review categories are independent of the R0–R3 test-impact radius.
 
-## If Dispatching a Reviewer
+## Coherent review evidence
 
-Use a reviewer only when it adds a distinct check rather than duplicating verification already performed.
+Bind the coherent review unit to its real base/head, governing requirements and risk.
 
 **1. Get the review-unit SHAs:**
 
@@ -55,17 +55,17 @@ BASE_SHA=<recorded-entry-commit-for-the-review-unit>
 HEAD_SHA=$(git rev-parse HEAD)
 ```
 
-**2. Dispatch one reviewer:**
+**2. Inspect the scoped evidence:**
 
-Use the template at [code-reviewer.md](code-reviewer.md) with:
+
 - `{DESCRIPTION}` — what changed and why
 - `{PLAN_OR_REQUIREMENTS}` — directly accessible current effective plan/spec sections, including confirmed requirement changes, key constraints, necessary decision rationale, and acceptance criteria
 - `{BASE_SHA}` — start of the coherent review unit
 - `{HEAD_SHA}` — end of the coherent review unit
 
-Do not send the reviewer the session history. Give it the diff plus the requirements and concrete risks that justify the review.
+Use the diff, requirements and concrete risks, not the implementation narrative. If independence is required, supply those references to the existing authorized reviewer.
 
-Include this review instruction: check the actual diff and verification evidence against those sources, not just the implementer's completion summary. Preserve original requirements for traceability, but evaluate acceptance against the confirmed effective version. Flag material conflicts, missing requirements, or unconfirmed changes; do not silently treat assumptions as approved requirements.
+Check the actual diff and verification evidence against those sources, not just the implementer's completion summary. Preserve original requirements for traceability, but evaluate acceptance against the confirmed effective version. Flag material conflicts, missing requirements, or unconfirmed changes; do not silently treat assumptions as approved requirements.
 
 **3. Act on findings:**
 - required correctness or security defects block completion

@@ -77,6 +77,10 @@ Progress reporting is observational, not a synchronization barrier. For long-run
 
 A predeclared negative or inconclusive terminal disposition is not a blocker. When its terminal predicate is satisfied by evidence, close the plan with that disposition rather than asking whether to continue.
 
+## Canonical development baseline and local-first publication
+
+Use the repository's designated canonical development branch (normally `main`) as the explicit base for new development worktrees, synchronized with its remote before creation. Reconcile material divergence in existing development checkouts before further implementation or integration; preserve independent work and stable qualified candidates. Shared ancestry alone is not alignment. Release branches consume verified canonical development source and retain only authorized product differences. Apply, validate and commit changes locally before remote publication when the project requires local-first operation; explicit owner-authorized exceptions remain valid. Do not impose blanket rebases, global freezes or duplicate approval gates.
+
 ## Plan integration and retirement
 
 [Plan integration and retirement](../skills/finishing-a-development-branch/references/plan-integration-and-retirement.md)

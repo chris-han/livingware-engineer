@@ -41,7 +41,7 @@ Before substantive work in a linked worktree:
 
 - verify the actual `git rev-parse --show-toplevel`, branch, and common-dir state;
 - verify the worktree path and branch match the authoritative plan when the plan already declares them;
-- resolve and record the intended integration/base branch before execution, unless the repository workflow explicitly defers that choice;
+- resolve and record the intended integration/base branch before execution, unless the repository workflow explicitly defers that choice; for new development worktrees use the synchronized canonical development branch (normally `main`), not the incidental current HEAD; inspect divergence of reused worktrees and reconcile material changes safely before continuing;
 - record whether this workflow created the exact worktree and therefore owns cleanup;
 - if a pre-existing worktree is reused, do not claim creation or cleanup ownership unless explicitly granted;
 - commit the lifecycle binding early enough that later recovery does not depend on chat history.
@@ -159,7 +159,9 @@ git check-ignore -q "$LOCATION" 2>/dev/null
 # Determine path based on chosen location
 path="$LOCATION/$BRANCH_NAME"
 
-git worktree add "$path" -b "$BRANCH_NAME"
+# BASE_COMMIT is the verified synchronized canonical development commit,
+# or an explicitly authorized alternative base.
+git worktree add "$path" -b "$BRANCH_NAME" "$BASE_COMMIT"
 cd "$path"
 ```
 

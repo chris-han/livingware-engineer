@@ -37,6 +37,10 @@ Use these handoffs conditionally, returning to the original goal only when the d
 
 Do not turn the above into four mandatory reads. Open only the relevant reference(s). [Research foundations](references/research-foundations.md) is an optional source reference, not an execution prerequisite.
 
+## Optional Semantier Core CLI
+
+When a project declares or the current environment already provides `semantier-core`, inspect its actual installed help and supported capabilities only when relevant. Semantier Core is a knowledge-driven, closed-loop decision and business operation system; Knowledge Engineering is its first capability, not its product boundary. Prefer qualified native knowledge discovery, dependency/impact computation and validation over repeated model reconstruction. Preserve project-native authority, provenance and existing permissions. Do not assume future decision, operations or learning commands exist. If unavailable or insufficient, use existing native tools and Livingware methods; no mandatory installation, service, indexing or new store.
+
 ## Cognitive infrastructure
 
 Inherit the known, compute the computable, explore the unknown, accumulate new knowledge. Use existing authoritative domain concepts, definitions and relationships as reusable cognitive infrastructure; a glossary can be a lightweight semantic representation, not necessarily a formal ontology. Resolve material ambiguities against the domain owner and formalize only when the competency question needs explicit relations, constraints or computation. Reuse still-valid negative findings and rejected alternatives with their evidence, scope and invalidation conditions; do not generalize a local failure or treat an untested alternative as disproved. Reopen only when changed evidence or assumptions can affect the current decision. These are complementary capabilities, not mandatory stages or a new knowledge store.

@@ -1,3 +1,10 @@
+# 7.0.0 (2026-12-19)
+
+- Adopt Semantier Core CLI (`semantier-core`) as an optional knowledge-driven decision and business operation capability provider; preserve independent Livingware operation and native dependency computation.
+- Align planning and execution with ongoing business responsibilities beyond finite projects, and distinguish three learning levels within two learning loops without binding them to clocks.
+- Inherit valid database abstraction qualification and verify only affected or previously unqualified properties.
+- Owner-directed major version bump for the expanded integration identity. No mandatory dependency, new scheduler, governance change or unimplemented CLI commands. Static content and manifest checks only; installed behavior and measured benefit remain unverified.
+
 # 6.20.2 (2026-12-19)
 
 - Establish Development Database Disposability: use reproducible current bootstrap or disposable test state; do not recover historical test accounts or mock Billing solely to maintain continuity after migration.

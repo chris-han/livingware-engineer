@@ -40,6 +40,8 @@ Do not run behavioral evals or shared workflow learning automatically. When repe
 
 `REPLAYED`, `SIMULATED`, `INFERRED`, or `ASSUMED` evidence may narrow a real eval but cannot become materially independent observed evidence. `REAL_REEXECUTION` counts as `OBSERVED` only when the declared real comparable fixture/environment actually runs.
 
+For evidence-backed learning diagnosis, distinguish durable action-policy improvement under retained assumptions (single-loop), revision of decision assumptions or objectives (double-loop), and improvement of learning methods (deutero-learning). The first two are object learning; the third is learning-system adaptation requiring an independent frozen evaluation basis. Ordinary correction is not necessarily learning; cadence does not determine level. Reuse qualified Semantier Core learning capabilities if actually available, without automatic adoption, new approval stages or mandatory dependencies.
+
 ## Principles
 
 - Skill is a discovery/workflow-entry package, not the owner of every invariant and mechanic.

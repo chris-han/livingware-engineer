@@ -19,6 +19,8 @@ For an integrated goal name one accountable executor, the work breakdown, materi
 
 For materially coupled work, use the [computational dependency operator](references/computational-dependencies.md) to derive and validate property-based packages in the existing plan. Keep semantic discovery and authority with the accountable agent; omit this for simple plans.
 
+For a material decision or operational dependency question, optionally consume the installed Semantier Core CLI's verified capabilities (see [knowledge-engineering](../knowledge-engineering/SKILL.md#optional-semantier-core-cli)). Preserve the existing dependency operator and plan owner; do not duplicate computations or task state. Distinguish bounded project deliverables from ongoing business responsibilities, recurring work and cross-cycle resource constraints when material. Do not invent unsupported CLI commands.
+
 ## Plan minimal frontier
 
 - **What is known:** current owner and real call path; checked source, usable fixtures, already qualified evidence and exact claim limitations.

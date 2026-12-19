@@ -11,6 +11,8 @@ description: Use when a written implementation plan is ready to execute continuo
 
 When the authoritative plan contains a computational dependency block, use the [shared operator](../writing-plans/references/computational-dependencies.md) at start, resume, or material change. Continue independent ready work; do not accept an unresolved goal or replay completed work based on an empty queue.
 
+When applicable, use the available Semantier Core CLI for qualified decision, dependency, supervision or learning operations; inspect actual supported capabilities first. Reuse the native plan and execution owners, continue independent ready work, and reassess only affected decisions and work. Completion of a project does not terminate an explicitly ongoing business responsibility; preserve its next-cycle state at the existing owner without creating an autonomous executor. See [optional Core integration](../knowledge-engineering/SKILL.md#optional-semantier-core-cli).
+
 ## One accountable execution
 
 Use [single accountable execution](../../docs/mvl-laws.md#single-accountable-execution). Break the goal into verifiable packages, identify real dependencies, and own integration. Parallelize deterministic tools or asynchronous jobs where dependencies and shared resources allow; never spawn, delegate to, or orchestrate agents. Respect independently authorized owners and genuine assurance requirements.

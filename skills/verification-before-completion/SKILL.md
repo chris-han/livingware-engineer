@@ -15,6 +15,8 @@ For materially affected AI-context behavior, apply [Minimum Sufficient Context](
 
 For ordinary tests, use [Token-Efficient Execution](../using-superpowers/references/token-efficient-execution.md#2-keep-tool-output-bounded-and-falsifiable): observe actual passing execution, retain test code and necessary fixtures, and report only the scoped result and material gaps. No separate successful-run artifact or evidence report is required; reuse native runner metadata when applicable. Required execution-specific records remain binding.
 
+Inherit qualified backend abstraction evidence when changed callers preserve the relevant SQL/schema, transaction, connection and persistence contracts. Revalidate only affected or previously unqualified properties; distinguish inherited backend qualification from newly observed CLI behavior. Do not require a fresh live backend fixture solely because a backend-neutral caller changed. Never infer backend parity from a different backend's test.
+
 ## Deliverable acceptance — all production work
 
 **Local correctness ≠ integrated correctness ≠ user acceptance.** Use the intended user, job, deliverable and usage context from the authoritative requirements. At final acceptance, consider three distinct evidence layers:

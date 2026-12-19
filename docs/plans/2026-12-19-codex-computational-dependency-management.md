@@ -24,3 +24,9 @@ Phase 2: assess a Semantier-Hermes adapter around the same property computation;
 - Released 6.20.0 on [GitHub main](https://github.com/chris-han/livingware-engineer/commit/52a34052768135538f6074a67411259b9c07e99e). The normal marketplace upgrade and in-place add both succeeded on WSL and Windows; Codex reports 6.20.0 installed and enabled on both. On WSL, the installed operator and both installed entry skills match the release bytes, and the installed operator successfully computed the fixture's ready set.
 
 **Terminal: `LIVINGWARE_CODEX_COMPUTATIONAL_DEPENDENCY_MANAGEMENT_VERIFIED`.** Phase 2 and Phase 3 were not activated.
+
+## Follow-on: WSL task-state recovery
+
+Owner direction, 2026-12-19: preserve each meaningful task transition and its evidence across Codex restart. Markdown still owns intent and acceptance; native local SQLite optionally owns live dependency state for a new or explicitly migrated plan. Reuse the same operator and Core projection interface. Do not introduce RPC, Semantica, an autonomous scheduler or a second live ledger. Existing plans stay unchanged by default. The [operator contract](../../skills/writing-plans/references/computational-dependencies.md#durable-task-status-in-local-sqlite) owns the API and recovery rules.
+
+Acceptance: in separate local processes, verify published task/evidence state survives termination, an uncommitted transition rolls back, and interrupted work is excluded from automatic replay. Compare a copied existing plan before and after import; verify the installed Core CLI can read the new representation using the candidate operator. Packing the candidate is not marketplace installation or a paid Codex behavioral test.

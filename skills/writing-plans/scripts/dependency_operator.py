@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
-"""Read-only Livingware planning projection. The plan and its evidence own all state."""
+"""Compute the Livingware frontier and persist explicitly selected local plan state."""
 import argparse
 from collections import defaultdict
 import json
 from pathlib import Path
 import re
+import sqlite3
 import sys
+
+import dependency_store
 
 
 def unique_object(pairs):
@@ -17,10 +20,30 @@ def unique_object(pairs):
     return result
 
 
+SQLITE_MARKER = "<!-- livingware-dependencies: sqlite -->"
+DEPENDENCY_BLOCK = r"^```livingware-dependencies[ \t]*\n(.*?)^```[ \t]*$"
+
+
+def storage_path(path):
+    path = Path(path)
+    if path.suffix.lower() == ".sqlite3":
+        return path
+    if path.suffix.lower() == ".md":
+        text = path.read_text(encoding="utf-8-sig")
+        if SQLITE_MARKER in text.splitlines():
+            if re.search(DEPENDENCY_BLOCK, text, re.M | re.S):
+                raise ValueError("SQLite plan must not also contain an inline dependency graph")
+            return path.with_suffix(".deps.sqlite3")
+    return None
+
+
 def load(path):
+    db = storage_path(path)
+    if db is not None:
+        return dependency_store.snapshot(db)
     content = Path(path).read_text(encoding="utf-8-sig")
     if Path(path).suffix.lower() == ".md":
-        blocks = re.findall(r"^```livingware-dependencies[ \t]*\n(.*?)^```[ \t]*$", content, re.M | re.S)
+        blocks = re.findall(DEPENDENCY_BLOCK, content, re.M | re.S)
         if len(blocks) != 1:
             raise ValueError("expected exactly one livingware-dependencies block")
         content = blocks[0]
@@ -69,6 +92,8 @@ def calculate(snapshot):
             raise ValueError(f"invalid package state or priority: {name}")
         if type(p.get("authorized", False)) is not bool:
             raise ValueError(f"authorized must be Boolean: {name}")
+        if status == "running":
+            occupied.update(resources)
         definitions[name] = (requires, acceptance, resources, produces)
         for prop in produces:
             producers[prop].append(name)
@@ -227,19 +252,54 @@ def impact(before, after):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("operation", choices=["derive", "validate", "ready", "next", "impact", "explain", "resume"])
+    parser.add_argument("operation", choices=["derive", "validate", "ready", "next", "impact", "explain", "resume",
+                                              "init", "snapshot", "transition", "replace"])
     parser.add_argument("plan")
     parser.add_argument("--before")
     parser.add_argument("--package")
+    parser.add_argument("--from", dest="source")
+    parser.add_argument("--expect-revision")
+    parser.add_argument("--change")
     args = parser.parse_args()
     try:
+        if args.operation in {"init", "transition", "replace"}:
+            db = storage_path(args.plan)
+            if db is None:
+                raise ValueError("mutation requires a .sqlite3 target or a marked SQLite plan")
+            if args.operation == "init":
+                if not args.source:
+                    raise ValueError("init requires --from with an explicit graph source")
+                seed = load(args.source)
+                dependency_store.init(db, seed, calculate)
+                result = calculate(seed)
+            else:
+                if not args.expect_revision:
+                    raise ValueError("mutation requires --expect-revision")
+                if args.operation == "replace":
+                    if not args.source:
+                        raise ValueError("replace requires --from with an explicit graph source")
+                    result = dependency_store.replace(db, args.expect_revision, load(args.source), calculate)
+                else:
+                    if not args.package or not args.change:
+                        raise ValueError("transition requires --package and --change JSON file")
+                    change = json.loads(Path(args.change).read_text(encoding="utf-8-sig"), object_pairs_hook=unique_object)
+                    result = dependency_store.transition(db, args.expect_revision, args.package, change, calculate)
+            print(json.dumps(result, sort_keys=True))
+            return
         snapshot = load(args.plan)
+        if args.operation == "snapshot":
+            calculate(snapshot)
+            print(json.dumps(snapshot, sort_keys=True))
+            return
         if args.operation == "impact":
             if not args.before:
                 raise ValueError("impact needs --before")
             result = impact(load(args.before), snapshot)
         else:
             result = calculate(snapshot)
+            if args.operation == "resume" and storage_path(args.plan) is not None:
+                result["reconcile_before_retry"] = sorted(name for name, package in snapshot["packages"].items()
+                                                         if package.get("state") == "running")
             if args.operation == "next":
                 result = {key: result[key] for key in ("revision", "next", "ready")}
             elif args.operation == "explain" and args.package:
@@ -251,7 +311,7 @@ def main():
                           "reasons": result["blocked"].get(args.package, {}),
                           "missing_goal": result["missing_goal"]}
         print(json.dumps(result, sort_keys=True))
-    except (OSError, ValueError, KeyError, TypeError, AttributeError) as error:
+    except (OSError, ValueError, KeyError, TypeError, AttributeError, sqlite3.Error) as error:
         parser.exit(2, f"invalid plan: {error}\n")
 
 

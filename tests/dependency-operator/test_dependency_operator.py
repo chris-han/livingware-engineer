@@ -3,8 +3,10 @@ import importlib.util
 import json
 from pathlib import Path
 import unittest
+import sys
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "skills/writing-plans/scripts"))
 SPEC = importlib.util.spec_from_file_location(
     "operator", ROOT / "skills/writing-plans/scripts/dependency_operator.py")
 operator = importlib.util.module_from_spec(SPEC)

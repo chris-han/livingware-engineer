@@ -28,6 +28,8 @@ Prefer independently verifiable end-to-end work packages where practical; split 
 
 - `resume PLAN`: reconstruct from the current snapshot after native host resume. Continue ready authorized work; read back partial effects before deciding what to repeat. Do not confuse an empty queue with verified completion, or indiscriminately reopen unrelated work.
 
+Dependency formation follows [Function First and test-scoped qualification](../../../docs/mvl-laws.md#function-first-governance-by-necessity-integration-by-contract). Use `requires` only for indispensable execution properties, `acceptance` for necessary proof conditions, and goal predicates only for binding final acceptance. Separate optional assurance from the required goal. Current authorized fixtures may establish generic functional properties without historical account or session dependencies; exact historical claims retain their original scope. The operator computes declared semantics, not the necessity of an edge; the accountable lead must reconcile unjustified edges before declaring a goal blocked.
+
 ## Durable task status in local SQLite
 
 For a new WSL plan needing restart-safe task transitions, keep intent, acceptance and human decisions in the plan Markdown. Add the exact standalone line `<!-- livingware-dependencies: sqlite -->` instead of an inline block. The sibling `PLAN.deps.sqlite3` is the only live owner of that plan's graph, tasks and evidence references. Keep it on local Linux storage, not in Git, on a shared mount or in a synchronized directory. Move/retain it with the plan when relocating or backing up the execution. This is not a network, cross-device or filesystem-loss recovery service.

@@ -1,0 +1,259 @@
+#!/usr/bin/env python3
+"""Read-only Livingware planning projection. The plan and its evidence own all state."""
+import argparse
+from collections import defaultdict
+import json
+from pathlib import Path
+import re
+import sys
+
+
+def unique_object(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(f"duplicate key: {key}")
+        result[key] = value
+    return result
+
+
+def load(path):
+    content = Path(path).read_text(encoding="utf-8-sig")
+    if Path(path).suffix.lower() == ".md":
+        blocks = re.findall(r"^```livingware-dependencies[ \t]*\n(.*?)^```[ \t]*$", content, re.M | re.S)
+        if len(blocks) != 1:
+            raise ValueError("expected exactly one livingware-dependencies block")
+        content = blocks[0]
+    return json.loads(content, object_pairs_hook=unique_object)
+
+
+def ids(values):
+    if not isinstance(values, list) or any(not isinstance(v, str) or not v.strip() for v in values):
+        raise ValueError("expected a list of nonempty property/resource IDs")
+    if len(set(values)) != len(values):
+        raise ValueError("duplicate ID in list")
+    return values
+
+
+def groups(value):
+    if not isinstance(value, list):
+        raise ValueError("expected AND-list of OR-groups")
+    result = [ids(group) for group in value]
+    if any(not group for group in result):
+        raise ValueError("empty OR-group")
+    return result
+
+
+def calculate(snapshot):
+    revision = snapshot["revision"]
+    if not isinstance(revision, str) or not revision.strip():
+        raise ValueError("revision must identify this input snapshot")
+    goal = groups(snapshot["goal"])
+    packages = snapshot["packages"]
+    facts = snapshot.get("facts", {})
+    occupied = set(ids(snapshot.get("occupied", [])))
+    producers = defaultdict(list)
+    definitions = {}
+    for name, p in packages.items():
+        if not name.strip() or not p["source"].strip() or not p["check"].strip():
+            raise ValueError("each package requires identity, source and independent check")
+        produces = ids(p["produces"])
+        if not produces:
+            raise ValueError(f"package {name} has no deliverable")
+        requires = groups(p.get("requires", []))
+        acceptance = groups(p.get("acceptance", []))
+        resources = ids(p.get("resources", []))
+        status = p.get("state", "pending")
+        priority = p.get("priority", 0)
+        if status not in ("pending", "running", "done") or type(priority) is not int:
+            raise ValueError(f"invalid package state or priority: {name}")
+        if type(p.get("authorized", False)) is not bool:
+            raise ValueError(f"authorized must be Boolean: {name}")
+        definitions[name] = (requires, acceptance, resources, produces)
+        for prop in produces:
+            producers[prop].append(name)
+
+    support = {}
+    statuses = {}
+    for prop, records in facts.items():
+        positives, negatives = set(), set()
+        problems = set()
+        if not isinstance(records, list):
+            raise ValueError("facts must be lists of evidence records")
+        for record in records:
+            status, ref = record["status"], record["ref"]
+            if status not in ("SATISFIED", "UNSATISFIED", "UNKNOWN", "STALE", "CONFLICT"):
+                raise ValueError(f"invalid evidence status: {prop}")
+            if not isinstance(ref, str) or not ref.strip():
+                raise ValueError(f"evidence reference required: {prop}")
+            if record["property"] != prop:
+                problems.add("UNKNOWN")
+            elif status == "SATISFIED":
+                positives.add(ref)
+            elif status == "UNSATISFIED":
+                negatives.add(ref)
+            else:
+                problems.add(status)
+        if "CONFLICT" in problems or (positives and negatives):
+            statuses[prop] = "CONFLICT"
+        elif positives:
+            statuses[prop] = "SATISFIED"
+            support[prop] = sorted(positives)
+        elif negatives:
+            statuses[prop] = "UNSATISFIED"
+        elif "STALE" in problems:
+            statuses[prop] = "STALE"
+        else:
+            statuses[prop] = "UNKNOWN"
+
+    def missing(requirements, available):
+        return [group for group in requirements if not any(prop in available for prop in group)]
+
+    def describe(requirements):
+        return [{prop: statuses.get(prop, "UNKNOWN") for prop in group}
+                for group in missing(requirements, support)]
+
+    needed, seen = set(), set()
+    unresolved = set()
+    stack = [prop for group in missing(goal, support) for prop in group]
+    # Expand only unsatisfied clauses; retain possible alternatives without claiming them.
+    while stack:
+        prop = stack.pop()
+        if prop in seen:
+            continue
+        seen.add(prop)
+        eligible = [n for n in sorted(producers[prop]) if packages[n].get("authorized", False)]
+        if not eligible:
+            unresolved.add(prop)
+        for name in eligible:
+            if name in needed:
+                continue
+            needed.add(name)
+            req, acc, _, _ = definitions[name]
+            stack.extend(p for group in missing(req + acc, support) for p in group)
+
+    # Optimistic least fixed point: seed externally unresolved inputs, never seed
+    # a producer's effects merely because its task is done. Any remainder has
+    # no grounded derivation within this catalog, even under that assumption.
+    possible = set(support) | unresolved
+    changed = True
+    while changed:
+        prev_size = len(possible)
+        for name in needed:
+            req, acc, _, prod = definitions[name]
+            if not missing(req + acc, possible):
+                possible.update(prod)
+        changed = prev_size != len(possible)
+    ungrounded = sorted(seen - possible)
+
+    ready, waiting, blocked, accepted = [], [], {}, []
+    for name in sorted(needed | set(packages)):
+        p = packages[name]
+        req, acc, resources, prod = definitions[name]
+        state = p.get("state", "pending")
+        if state == "done" and all(prop in support for prop in prod) and not missing(req + acc, support):
+            accepted.append(name)
+            continue
+        if name not in needed:
+            continue
+        reasons = {
+            "requires": describe(req), "acceptance_requires": describe(acc),
+            "occupied": sorted(set(resources) & occupied),
+        }
+        if state in ("running", "done"):
+            waiting.append(name)
+            reasons["state"] = ("running" if state == "running" else "requalify_before_repeat")
+        elif not reasons["requires"] and not reasons["occupied"]:
+            ready.append(name)
+            continue
+        blocked[name] = {key: val for key, val in reasons.items() if val}
+    ready.sort(key=lambda name: (-packages[name].get("priority", 0), name))
+    return {
+        "revision": revision, "work": sorted(needed), "ready": ready,
+        "next": ready[0] if ready else None, "waiting": waiting, "blocked": blocked,
+        "accepted": accepted, "missing_goal": describe(goal), "unresolved": sorted(unresolved),
+        "ungrounded": ungrounded, "support": support, "evidence_state": statuses,
+        "candidates": {prop: [{"package": n, "source": packages[n]["source"]}
+                              for n in sorted(producers[prop]) if n in needed]
+                       for prop in sorted(seen)},
+    }
+
+
+def impact(before, after):
+    old, new = calculate(before), calculate(after)
+    changed = {prop for prop in old["evidence_state"].keys() | new["evidence_state"].keys()
+               if (old["evidence_state"].get(prop), old["support"].get(prop))
+               != (new["evidence_state"].get(prop), new["support"].get(prop))}
+    witnesses = {ref for prop in changed for ref in old["support"].get(prop, [])}
+    names = before["packages"].keys() | after["packages"].keys()
+    revisions = {name: (before["packages"].get(name, {}), after["packages"].get(name, {}))
+                 for name in names}
+    # Index property consumers once. Structural changes must seed traversal
+    # even when no evidence value changed in this revision.
+    consumers = defaultdict(set)
+    affected = set()
+    pending = list(changed)
+    for name, (prev, curr) in revisions.items():
+        for package in (prev, curr):
+            for group in package.get("requires", []) + package.get("acceptance", []):
+                for prop in group:
+                    consumers[prop].add(name)
+        if prev != curr or witnesses.intersection(prev.get("consumed", [])):
+            affected.add(name)
+            pending.extend(prev.get("produces", []) + curr.get("produces", []))
+    checked = set()
+    while pending:
+        prop = pending.pop()
+        if prop in checked:
+            continue
+        checked.add(prop)
+        for name in consumers[prop] - affected:
+            affected.add(name)
+            prev, curr = revisions[name]
+            pending.extend(prev.get("produces", []) + curr.get("produces", []))
+    for name in names:
+        if (old["blocked"].get(name) != new["blocked"].get(name)
+                or (name in old["ready"]) != (name in new["ready"])
+                or (name in old["accepted"]) != (name in new["accepted"])):
+            affected.add(name)
+    return {"previous_revision": old["revision"], "revision": new["revision"],
+            "changed_properties": sorted(changed), "potentially_affected": sorted(affected),
+            "recheck_consumption": sorted(name for name, p in before["packages"].items()
+                                           if witnesses.intersection(p.get("consumed", []))),
+            "newly_ready": sorted(set(new["ready"]) - set(old["ready"])),
+            "preserved_acceptance": sorted((set(old["accepted"]) & set(new["accepted"])) - affected),
+            "missing_goal": new["missing_goal"]}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("operation", choices=["derive", "validate", "ready", "next", "impact", "explain", "resume"])
+    parser.add_argument("plan")
+    parser.add_argument("--before")
+    parser.add_argument("--package")
+    args = parser.parse_args()
+    try:
+        snapshot = load(args.plan)
+        if args.operation == "impact":
+            if not args.before:
+                raise ValueError("impact needs --before")
+            result = impact(load(args.before), snapshot)
+        else:
+            result = calculate(snapshot)
+            if args.operation == "next":
+                result = {key: result[key] for key in ("revision", "next", "ready")}
+            elif args.operation == "explain" and args.package:
+                if args.package not in snapshot["packages"]:
+                    raise ValueError(f"unknown package: {args.package}")
+                result = {"revision": result["revision"], "package": args.package,
+                          "ready": args.package in result["ready"],
+                          "accepted": args.package in result["accepted"],
+                          "reasons": result["blocked"].get(args.package, {}),
+                          "missing_goal": result["missing_goal"]}
+        print(json.dumps(result, sort_keys=True))
+    except (OSError, ValueError, KeyError, TypeError, AttributeError) as error:
+        parser.exit(2, f"invalid plan: {error}\n")
+
+
+if __name__ == "__main__":
+    main()

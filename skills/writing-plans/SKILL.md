@@ -17,6 +17,8 @@ Preserve one mutable plan in the repository's declared authoritative checkout/lo
 
 For an integrated goal name one accountable executor, the work breakdown, material dependencies, shared mutation surfaces, and the integration boundary. Plan concurrent deterministic tools only where dependency and resource constraints permit. Preserve independently authorized peer objectives and review ownership; do not plan agent delegation.
 
+For materially coupled work, use the [computational dependency operator](references/computational-dependencies.md) to derive and validate property-based packages in the existing plan. Keep semantic discovery and authority with the accountable agent; omit this for simple plans.
+
 ## Plan minimal frontier
 
 - **What is known:** current owner and real call path; checked source, usable fixtures, already qualified evidence and exact claim limitations.

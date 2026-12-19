@@ -9,6 +9,8 @@ description: Use when a written implementation plan is ready to execute continuo
 
 **Exit** at terminal evidence and owner-safe integration/retirement, or an actual user-owned missing decision; preserve the unfinished outer goal when a negative/inconclusive plan disposition closes only its bounded research/engineering scope. Do not preload verification, debugging, new design, research or branch-finishing instructions before those states are entered.
 
+When the authoritative plan contains a computational dependency block, use the [shared operator](../writing-plans/references/computational-dependencies.md) at start, resume, or material change. Continue independent ready work; do not accept an unresolved goal or replay completed work based on an empty queue.
+
 ## One accountable execution
 
 Use [single accountable execution](../../docs/mvl-laws.md#single-accountable-execution). Break the goal into verifiable packages, identify real dependencies, and own integration. Parallelize deterministic tools or asynchronous jobs where dependencies and shared resources allow; never spawn, delegate to, or orchestrate agents. Respect independently authorized owners and genuine assurance requirements.

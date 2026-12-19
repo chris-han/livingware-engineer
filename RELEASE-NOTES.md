@@ -1,3 +1,9 @@
+# 6.20.0 (2026-12-19)
+
+- Add a dependency-free planning operator for Codex: derive grounded work packages, explain blockers, keep independent work moving, and re-evaluate only affected work after evidence changes.
+- Integrate with the existing planning and execution skills. No second task store, autonomous subagents, Hermes integration or cloud scheduler.
+- See the [Phase 1 implementation plan](docs/plans/2026-12-19-codex-computational-dependency-management.md) for verification scope.
+
 # 6.19.1 (2026-12-18)
 
 - Bind approved user-visible requirements to observable acceptance coverage in the existing plan; reconcile material changes immediately during execution.

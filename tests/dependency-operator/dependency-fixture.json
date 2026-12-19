@@ -1,0 +1,60 @@
+{
+  "revision": "r1",
+  "goal": [
+    [
+      "case/ui@1"
+    ],
+    [
+      "case/reopen@1"
+    ]
+  ],
+  "packages": {
+    "ui": {
+      "source": "fixture contract/UI",
+      "check": "python3 -m unittest test_ui",
+      "authorized": true,
+      "produces": [
+        "case/ui@1"
+      ]
+    },
+    "journey": {
+      "source": "fixture contract/journey",
+      "check": "reopen matching report",
+      "authorized": true,
+      "requires": [
+        [
+          "case/doc@1"
+        ],
+        [
+          "case/pack-a@1",
+          "case/pack-b@1"
+        ]
+      ],
+      "produces": [
+        "case/reopen@1"
+      ]
+    },
+    "packA": {
+      "source": "fixture/local-pack",
+      "check": "verify its provenance",
+      "authorized": true,
+      "requires": [
+        [
+          "case/library@1"
+        ]
+      ],
+      "produces": [
+        "case/pack-a@1"
+      ]
+    },
+    "decoy": {
+      "source": "unrelated work",
+      "check": "not requested",
+      "authorized": true,
+      "produces": [
+        "case/decoy@1"
+      ]
+    }
+  },
+  "facts": {}
+}

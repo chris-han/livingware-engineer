@@ -22,6 +22,8 @@ changed production surface
 
 Prefer a current code graph when it materially improves confidence. `codebase-memory-mcp` can supply `search_graph`, `trace_path`, `query_graph`, `search_code`, and `get_code_snippet`. Whole-repository indexing is not a prerequisite for a bounded change; when graph evidence is unavailable, use targeted static/source evidence and state the lower confidence.
 
+Apply [test-scoped authorization and history-independent qualification](mvl-laws.md#function-first-governance-by-necessity-integration-by-contract): use current eligible test scope and reproducible inputs for ordinary functional verification. Verify governance and required integrated properties separately; original historical identity and evidence are prerequisites only for claims that actually require them. Preserve actual authorization and do not substitute fixture evidence for a stronger claim.
+
 ## Radius classes
 
 - `R0` — local behavior only: focused TDD/unit-level behavior evidence.

@@ -1,5 +1,5 @@
 name: livingware-engineer
-version: "7.1.1"
+version: "7.2.0"
 description: Livingware Engineer workflow and frontend-design skills for Hermes Agent
 author: chris-han
 provides_hooks:

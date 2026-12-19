@@ -1,3 +1,9 @@
+# 7.2.0 (2026-12-19)
+
+- Add opt-in native SQLite custody for Livingware dependency graphs, task status and exact evidence references. Publish state and evidence atomically, reject stale writes, and reconcile interrupted work before retrying.
+- Keep plan intent and acceptance in Markdown. Existing plans are unchanged; no new runtime dependency, RPC service, graph engine, or autonomous executor.
+- Verified focused restart recovery, packaging, and matching dependency projections for a copied real plan. No paid behavioral evaluation.
+
 # 7.1.1 (2026-12-19)
 
 - Establish UX-first JTBD delivery for new or materially changed user-facing journeys: interactive production UI with isolated mock services, explicit owner UX acceptance, then minimum sufficient real backend implementation and final real integration qualification.

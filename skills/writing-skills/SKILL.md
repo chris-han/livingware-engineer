@@ -78,6 +78,10 @@ description: Use while an observed failure is still unexplained and requires roo
 
 Routing is recurrent. A skill should exit when its state is resolved and let the next current-state skill match; it should not preload future-state skills merely because the task may eventually reach them.
 
+## Context pointer discipline
+
+For each conditional reference, name the material and the distinct current-state condition that requires it. If a necessary reference is repeatedly missed, sharpen its trigger before inlining its body; inline only what every applicable branch needs. Remove duplicate triggers and instructions that do not change behavior, preserving binding constraints and verified owner coverage. Treat actual missed context and unnecessary loading as different failure modes.
+
 ## Workflow authoring
 
 Express workflows as state transitions with evidence-based entry/exit conditions, not universal itineraries.

@@ -1,3 +1,9 @@
+# 6.20.1 (2026-12-19)
+
+- Refine conditional context pointers, reuse the existing computational dependency frontier, and prefer independently verifiable work packages without adding agent orchestration.
+- Improve failure attribution and mechanism-first remediation; treat domain semantics and scoped negative knowledge as reusable cognitive infrastructure.
+- Owner-directed refinement based on reported repeated planning/context reconstruction and external skill review. No new skill, dependency, mandatory gate or behavioral evaluation. Static anchor and declared manifest consistency checks only; installed behavior and measured savings remain unverified.
+
 # 6.20.0 (2026-12-19)
 
 - Add a dependency-free planning operator for Codex: derive grounded work packages, explain blockers, keep independent work moving, and re-evaluate only affected work after evidence changes.

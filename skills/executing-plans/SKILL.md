@@ -9,13 +9,15 @@ description: Use when a written implementation plan is ready to execute continuo
 
 **Exit** at terminal evidence and owner-safe integration/retirement, or an actual user-owned missing decision; preserve the unfinished outer goal when a negative/inconclusive plan disposition closes only its bounded research/engineering scope. Do not preload verification, debugging, new design, research or branch-finishing instructions before those states are entered.
 
-When the authoritative plan contains a computational dependency block, use the [shared operator](../writing-plans/references/computational-dependencies.md) at start, resume, or material change. Continue independent ready work; do not accept an unresolved goal or replay completed work based on an empty queue.
+When the authoritative plan contains a computational dependency block, compute the ready frontier at start, resume or material change using supported installed Semantier Core operations when applicable, otherwise the [shared operator](../writing-plans/references/computational-dependencies.md) directly. Do not run both for the same projection. Continue independent authorized ready work; on material changes compute impact against the prior revision, preserve valid evidence and reassess only affected dependencies. An empty queue is not goal acceptance.
+
+Preserve the active goal on intermediate directions, corrections, blocker repairs, priority changes and resume. Apply [goal continuity](../writing-plans/SKILL.md#goal-continuity); do not require a new `/goal` or reset acceptance for these actions.
 
 When applicable, use the available Semantier Core CLI for qualified decision, dependency, supervision or learning operations; inspect actual supported capabilities first. Reuse the native plan and execution owners, continue independent ready work, and reassess only affected decisions and work. Completion of a project does not terminate an explicitly ongoing business responsibility; preserve its next-cycle state at the existing owner without creating an autonomous executor. See [optional Core integration](../knowledge-engineering/SKILL.md#optional-semantier-core-cli).
 
 ## One accountable execution
 
-Use [single accountable execution](../../docs/mvl-laws.md#single-accountable-execution). Break the goal into verifiable packages, identify real dependencies, and own integration. Parallelize deterministic tools or asynchronous jobs where dependencies and shared resources allow; never spawn, delegate to, or orchestrate agents. Respect independently authorized owners and genuine assurance requirements.
+Use [single accountable execution](../../docs/mvl-laws.md#single-accountable-execution). Break the goal into verifiable packages, identify real dependencies, and own integration. Parallelize deterministic tools or asynchronous jobs where dependencies and shared resources allow; never spawn, delegate to, or orchestrate agents. Respect independently authorized owners and genuine assurance requirements. The lead retains global context, priorities and integration decisions; communicate only the relevant package, exact prerequisites, changed evidence and acceptance to existing independently authorized owners. They need not reconstruct global planning. Coordinate their existing work without creating agents, granting authority, or dispatching new autonomous tasks.
 
 ## Plan authority and workspace
 

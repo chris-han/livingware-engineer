@@ -1,3 +1,10 @@
+# 7.1.0 (2026-12-19)
+
+- Make computational goal breakdown, AND/OR dependencies, ready-frontier coordination and selective reassessment default for materially coupled plans. Prefer supported Semantier Core operations; retain the standalone Livingware operator as fallback, without duplicate computation.
+- Preserve one accountable lead and existing independently authorized executors; no autonomous agent dispatch or new scheduler.
+- Reserve `/goal` for genuine goal establishment or explicit replacement; ordinary intermediate directions, corrections and resume preserve the active goal and acceptance.
+- Reuse qualified knowledge and actual execution evidence; structural learning qualification does not establish effectiveness. No new skill or dependency. Static content and distribution-version checks only; installed behavior and efficiency benefit remain unverified.
+
 # 7.0.0 (2026-12-19)
 
 - Adopt Semantier Core CLI (`semantier-core`) as an optional knowledge-driven decision and business operation capability provider; preserve independent Livingware operation and native dependency computation.

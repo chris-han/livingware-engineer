@@ -1,3 +1,9 @@
+# 6.20.2 (2026-12-19)
+
+- Establish Development Database Disposability: use reproducible current bootstrap or disposable test state; do not recover historical test accounts or mock Billing solely to maintain continuity after migration.
+- Align recurring integration-blocker diagnosis and research methodology with independently persisted research assets, actual authority boundaries, real liabilities and scoped clean-bootstrap acceptance.
+- Owner-directed documentation/skill patch based on repeated test-identity recovery during database migrations. No new skill, infrastructure, runtime change or mandatory gate; static manifest and document consistency checks only. Installed behavior and measured savings remain unverified.
+
 # 6.20.1 (2026-12-19)
 
 - Refine conditional context pointers, reuse the existing computational dependency frontier, and prefer independently verifiable work packages without adding agent orchestration.

@@ -41,7 +41,7 @@ Broad suites are justified when impact is itself broad or uncertain: shared-core
 
 This section owns the shared scheduling and evidence-economy contract. Planning, execution and completion skills reference it rather than starting separate campaigns.
 
-**E2E is a goal-completion gate, not a per-task completion gate.** Finish all implementation tasks in the current goal's task list with focused checks; assemble the candidate, ready its real services/dependencies and fixtures, then run one consolidated E2E campaign before declaring the goal achieved. Final acceptance and cleanup tasks naturally follow implementation readiness; do not require them to finish before the campaign that proves them.
+**Real E2E is a goal-completion gate, not a per-task completion gate.** For new or materially changed user-facing journeys, the earlier [interactive mock UX acceptance](ia-before-ui.md#ux-first-interactive-acceptance) is a distinct product-design decision before new backend functionality, not an early real E2E campaign or qualification of an internal contract. Finish all implementation tasks in the current goal's task list with focused checks; assemble the candidate, ready its real services/dependencies and fixtures, then run one consolidated E2E campaign before declaring the goal achieved. Final acceptance and cleanup tasks naturally follow implementation readiness; do not require them to finish before the campaign that proves them.
 
 For a UI goal, start from the actual application UI and drive the connected user journey through CDP or the project's qualified UI automation adapter. Verify relevant backend effects and persistence, not only visible labels. API tests, mocked UI and screenshots alone cannot replace that journey. Use the required native/browser application; a web page cannot substitute for required native Electron acceptance. Non-UI goals use their real entry point; do not introduce a browser just for ceremony.
 
@@ -127,10 +127,11 @@ VIA is not the product evaluation loop and R0–R3 are not MVL levels. VIA choos
 `docs/ia-before-ui.md` asks whether a user-facing structure is conceptually correct before production UI coding begins. VIA asks how broadly the resulting code must be verified and when that evidence is needed:
 
 ```text
-IA-before-UI -> implementation tasks + focused checks
+IA-before-UI -> interactive UI + mock UX acceptance (when applicable)
+            -> real integration tasks + focused checks
             -> integrated candidate ready
             -> one consolidated real-UI E2E campaign
             -> evidence-backed goal completion and authorized cleanup
 ```
 
-Neither gate requires human approval by default.
+No additional approval is implied by VIA. The applicable UX-first decision is separate from real E2E; reuse accepted unchanged UX and do not repeat the final campaign merely because that earlier design evidence exists.

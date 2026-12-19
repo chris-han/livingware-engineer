@@ -1,3 +1,8 @@
+# 7.1.1 (2026-12-19)
+
+- Establish UX-first JTBD delivery for new or materially changed user-facing journeys: interactive production UI with isolated mock services, explicit owner UX acceptance, then minimum sufficient real backend implementation and final real integration qualification.
+- Align IA, planning, frontend, execution and evidence guidance; reuse accepted unchanged UX and continue independent authorized work without a new approval role. No live behavioral evaluation or product qualification is implied by this policy change.
+
 # 7.1.0 (2026-12-19)
 
 - Make computational goal breakdown, AND/OR dependencies, ready-frontier coordination and selective reassessment default for materially coupled plans. Prefer supported Semantier Core operations; retain the standalone Livingware operator as fallback, without duplicate computation.

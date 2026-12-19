@@ -84,6 +84,12 @@ When all applicable checks pass, disposition is `GO_FOR_UI` and implementation p
 
 Pure visual-token corrections, implementation-only refactors, renderer-performance work, and accessibility fixes that do not alter information architecture may record `NOT_APPLICABLE` with one sentence identifying the preserved task, hierarchy, and action semantics. This exception waives a new IA design, not inspection of applicable design sources or verification of the affected UI. A task being small, urgent, or described as polish does not exempt a navigation, hierarchy, action, or task-flow change.
 
+## UX-first interactive acceptance
+
+For a new or materially changed user-facing JTBD, `GO_FOR_UI` authorizes production UI implementation, not acceptance of the experience. Implement the actual interactive product surface and reuse its shell, design system and production components; isolate explicit synthetic fixtures and mock calls at the service boundary. Demonstrate the continuous job, meaningful navigation, representative success/empty/pending/blocked/error/recovery and scoped-access states as applicable. Keep mock identities consistent across views; label simulated data/actions and prevent live business mutations, protected-data access, provider sends and external effects. Do not present static screenshots, an agent walkthrough or mock results as actual user UX acceptance.
+
+Let the existing user/product authority exercise the runnable preview and explicitly accept or revise the UX before implementing new real backend functions for that journey. Capture the decision and preview revision in the existing plan/task; no new approval system. Reuse a previously accepted materially unchanged journey. Independent backend-only work, security/infrastructure changes, existing service reuse, necessary read-only inspection and bounded disposable feasibility checks do not require this decision. After UX acceptance connect the minimum sufficient real backend through native owners, remove or isolate mocks from live paths, and qualify the real journey. A mock pass supports only the interaction claim; do not infer actual behavior, durable state, permission enforcement or measured human benefit.
+
 ## Combined development sequence
 
 IA and verification impact analysis solve different problems and should be composed rather than substituted for one another:
@@ -94,10 +100,12 @@ requirement / problem
   -> JTBD + cognitive-work allocation
   -> IA-before-UI review + project design-source mapping
   -> implementation plan (when scope requires one)
-  -> implementation / focused TDD
+  -> interactive product UI + isolated mock services (new/materially changed journey)
+  -> explicit user UX acceptance (reuse prior acceptance if unchanged)
+  -> minimum sufficient real backend integration / focused TDD
   -> Verification Impact Analysis from observed production impact radius
   -> smallest sufficient integration/browser/E2E evidence + task-effort check
   -> completion claim
 ```
 
-IA-before-UI asks whether we are implementing the right user-facing structure. Verification Impact Analysis asks how much evidence the resulting code change needs. Neither implies running a broad suite or requesting human approval by default.
+IA-before-UI asks whether we are implementing the right user-facing structure. Verification Impact Analysis asks how much evidence the resulting code change needs. Neither implies a broad suite or ceremonial approval. The scoped UX decision above is required for a new or materially changed user-facing journey; other work has no additional UX gate.

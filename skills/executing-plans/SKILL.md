@@ -35,6 +35,8 @@ Read the repository's plan lifecycle rules. Before implementation edits, run its
 
 ## Execute the smallest validated path
 
+Apply [UX-first interactive acceptance](../../docs/ia-before-ui.md#ux-first-interactive-acceptance) to new/materially changed user-facing journeys. Deliver the actual product surface with explicit isolated mock service functions, present it to the existing user/product authority and capture their UX decision before starting newly required production backend functions. Do not treat a pending decision as blocking independent authorized work, rerun already accepted unchanged UX, or infer acceptance from silence, screenshots or automated walkthroughs. Implement the accepted minimal real integration and retain the final real E2E requirement.
+
 Use the plan's current product surface, implementation host, required acceptance environment, actual owners and verified predecessor evidence. Do not reinterpret a web-browser pass as Windows-native proof, or let an available tool silently add a new platform/phase.
 
 For a research-informed model, tool, configuration or mechanism choice, consume the existing [research-to-engineering disposition](../research-methodology/references/closeout-and-attribution-workflow.md#research-to-engineering-evidence-transfer) before the affected implementation or dispatch. Apply the authorized evidence-supported decision, or record the concrete task-specific reason to depart. Reuse valid retained artifacts; qualify only the missing native boundary on the next necessary operation where possible. Verify effective configuration and actual outcome rather than treating the research report or config edit as delivered benefit. No duplicate research or extra approval stage.

@@ -37,13 +37,19 @@ def storage_path(path):
     return None
 
 
-def load(path):
+PROSE_PLAN = object()
+
+
+def load(path, *, allow_prose=False):
     db = storage_path(path)
     if db is not None:
         return dependency_store.snapshot(db)
     content = Path(path).read_text(encoding="utf-8-sig")
     if Path(path).suffix.lower() == ".md":
         blocks = re.findall(DEPENDENCY_BLOCK, content, re.M | re.S)
+        if (allow_prose and content.strip() and not blocks
+                and not re.search(r"^\s*(?:```+|~~~+|<!--)\s*livingware-depend", content, re.I | re.M)):
+            return PROSE_PLAN
         if len(blocks) != 1:
             raise ValueError("expected exactly one livingware-dependencies block")
         content = blocks[0]
@@ -286,7 +292,12 @@ def main():
                     result = dependency_store.transition(db, args.expect_revision, args.package, change, calculate)
             print(json.dumps(result, sort_keys=True))
             return
-        snapshot = load(args.plan)
+        allow_prose = args.operation in {"validate", "ready"} and args.package is None
+        snapshot = load(args.plan, allow_prose=allow_prose)
+        if snapshot is PROSE_PLAN:
+            print(json.dumps({"status": "NOT_APPLICABLE", "reason": "No dependency graph declared. "
+                              "Follow the written plan and check authority separately."}))
+            return
         if args.operation == "snapshot":
             calculate(snapshot)
             print(json.dumps(snapshot, sort_keys=True))

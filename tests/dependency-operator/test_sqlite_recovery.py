@@ -36,6 +36,19 @@ class SQLiteRecovery(unittest.TestCase):
     def fact(prop):
         return {prop: [{"property": prop, "status": "SATISFIED", "ref": "fixture:" + prop}]}
 
+    def test_prose_plan_has_no_computed_readiness(self):
+        self.plan.write_text("# Pilot\n1. Prepare\n2. Verify\n")
+        for op in ("validate", "ready"):
+            result = self.call(op)
+            self.assertEqual(result["status"], "NOT_APPLICABLE")
+            self.assertNotIn("ready", result)
+        self.assertFalse(self.db.exists())
+        self.call("ready", "--package", "ui", status=2)
+        for broken in ("```livingware-dependencies\n{", "<!-- livingware-dependencies: sql -->", ""):
+            self.plan.write_text(broken)
+            self.call("validate", status=2)
+            self.call("ready", status=2)
+
     def test_transactional_restart_and_no_blind_retry(self):
         seed = self.call("init", "--from", str(self.source))
         self.assertEqual(seed, self.call("ready", plan=self.source))

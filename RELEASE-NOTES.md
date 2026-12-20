@@ -1,3 +1,7 @@
+# 7.3.1 (2026-12-20)
+
+Simple Markdown plans can use written sequencing. Unscoped dependency checks (`validate` and `ready`) report `NOT_APPLICABLE` when no graph is declared. Graph-backed execution and authorization rules remain unchanged.
+
 # 7.2.0 (2026-12-19)
 
 - Add opt-in native SQLite custody for Livingware dependency graphs, task status and exact evidence references. Publish state and evidence atomically, reject stale writes, and reconcile interrupted work before retrying.

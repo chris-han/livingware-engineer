@@ -42,7 +42,7 @@ Start with known owners rather than repository-wide rediscovery. Check whether a
 
 Every executable multi-step plan MUST declare an **authorized stopping criterion** and **permitted terminal dispositions** near the top. A plan is a completion contract, not merely a checklist.
 
-Bind the stopping criterion to [Plan integration and retirement](../../finishing-a-development-branch/references/plan-integration-and-retirement.md): name the integration target, required merged-result verification and owned-resource retirement. A preservation, qualification-only or PR-handoff exception must cite its user/repository authority; isolation alone does not authorize it. Push and production activation remain separate boundaries.
+Bind the stopping criterion to [Plan integration and retirement](../../finishing-a-development-branch/references/plan-integration-and-retirement.md): name the integration target and required merged-result verification, authorized remote synchronization/readback and owned-resource retirement in the final task. A preservation, qualification-only or PR-handoff exception must cite its user/repository authority; isolation alone does not authorize it. Source synchronization is distinct from production activation.
 
 Unless explicitly bounded, intermediate tasks, reviews, focused tests, commits and implementation milestones are non-terminal. Advance to the next dependency-ready obligation; route recoverable failures to repair/retest or bounded replanning, not a routine human checkpoint. Progress updates do not wait for acknowledgment. A predeclared negative/inconclusive outcome is terminal only when its predicate is proved.
 

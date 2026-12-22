@@ -1,3 +1,9 @@
+# 7.4.3
+
+- Define delivered development as accepted canonical integration and authorized remote synchronization, not a local or feature-branch checkpoint. Make integrate/synchronize/retire a final plan task owned by the accountable executor.
+- Backend-only increments use affected integration tests; UI changes use automated real-user-journey UAT against existing JTBD/UX requirements. Reuse qualified evidence, preserve authority, and verify remote reachability before safe owned-worktree retirement. No deployment authority or new review gate.
+- Update focused static contract and version checks; no behavioral-effectiveness claim.
+
 # 7.4.2
 
 - Narrow planning, design, review and worktree triggers to decisions and dependencies that need them. A plan-only request can end with the plan, and authorized tasks continue under their existing plan.

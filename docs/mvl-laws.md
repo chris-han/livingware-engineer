@@ -104,6 +104,6 @@ Place each verification at the earliest reliable boundary that directly controls
 ## Plan integration and retirement
 
 [Plan integration and retirement](../skills/finishing-a-development-branch/references/plan-integration-and-retirement.md)
-owns the default local integration/cleanup authorization, exception provenance,
+owns the canonical integration, authorized remote synchronization and cleanup contract, exception provenance,
 negative-outcome evidence retention and completion evidence. It is packaged with
 the skills so installed plugins can resolve the same policy as source checkouts.

@@ -7,9 +7,9 @@ description: Use when verified implementation is ready for an integration decisi
 
 ## Overview
 
-**Core principle:** Verify → Resolve authorized integration → Integrate → Verify target → Retire workspace.
+**Core principle:** Verify → Integrate → Verify target → Synchronize authorized remote → Verify remote → Retire workspace.
 
-For delegated packages, the accountable lead owns coherent source integration, required final acceptance and safe retirement. A child returns its verified diff/commit and material concerns; no separate release or completion ceremony unless required by an independent authority. Retire child workspaces when their owned purpose ends and recovery/live dependencies are protected.
+For delegated packages, the accountable lead owns coherent source integration, required final acceptance, authorized remote synchronization and safe retirement. A child returns its verified diff/commit and material concerns; no separate release or completion ceremony unless required by an independent authority. Retire child workspaces when their owned purpose ends and recovery/live dependencies are protected.
 
 For an auxiliary workspace whose bounded activity has reached completion, STOP or handoff, apply [auxiliary workspace retirement](references/plan-integration-and-retirement.md#auxiliary-workspace-retirement) directly. Do not enter a branch-integration menu or repeat tests solely to retire a verification workspace.
 
@@ -66,7 +66,7 @@ worktree_state
 
 Verify that the current worktree path and branch match the plan. If they do not, stop the branch-completion workflow and repair the binding; do not merge a different branch merely because it contains similar changes.
 
-For plan execution, use the default integration-and-retirement path in [Plan integration and retirement](references/plan-integration-and-retirement.md). Apply user/repository integration requirements and proceed to local merge/verification/cleanup without a menu. A plan-authored restriction is binding only when its actual user/repository source is recorded. For non-plan work, honor an already delegated action; otherwise use Step 4.
+For plan execution, use the default integration-and-retirement path in [Plan integration and retirement](references/plan-integration-and-retirement.md). Apply user/repository integration requirements and proceed through canonical merge, verification, authorized remote synchronization and cleanup without a menu. A plan-authored restriction is binding only when its actual user/repository source is recorded. For non-plan work, honor an already delegated action; otherwise use Step 4.
 
 Before merge/PR/discard actions, ensure every load-bearing artifact is committed. A clean working tree is required for merge/retirement; uncommitted evidence is not recoverable closure.
 
@@ -82,7 +82,7 @@ Confirm before merging: merging into the wrong base is expensive to undo.
 
 ## Step 4: Honor the Integration Decision
 
-For plan execution, proceed with the default local integration and retirement action, or the narrower action explicitly required by the user/repository. Do not stop at branch preservation merely because an agent wrote it into the plan.
+For plan execution, proceed with the default canonical integration, authorized remote synchronization and retirement action, or the narrower action explicitly required by the user/repository. Do not stop at branch preservation merely because an agent wrote it into the plan.
 
 Only non-plan work without a delegated integration action uses the menu below. If the user already selected an action/target, execute it within repository policy without asking again.
 
@@ -174,7 +174,7 @@ verify parent diff and affected parent checks
 commit/merge the parent pointer update
 ```
 
-Do not remove the submodule worktree while the parent still points at the old
+Synchronize and verify the child repository's authorized remote first, then commit the correct parent gitlink and synchronize its authorized remote. Do not remove the submodule worktree while the parent still points at the old
 commit. A merged submodule branch with an uncommitted or unmerged parent pointer
 is `INTEGRATION_INCOMPLETE`.
 
@@ -193,9 +193,21 @@ Do not overwrite a historical `execution_commit`; it records the frozen
 execution/evidence snapshot. `integrated_commit` records where that snapshot
 landed.
 
-Once the merged result, reachability proof, parent/submodule closure when
-applicable, and plan reconciliation are green: clean up the worktree (Step 6),
-then delete the branch:
+#### Synchronize and verify the authorized remote
+
+After merged-result acceptance and plan reconciliation, push/synchronize the
+canonical integration target through its authorized remote (normally GitHub
+main). Fetch the remote and prove the accepted commit/tree is reachable from
+that remote target, including required child/parent pins. A rejected push or
+required PR/review means reconcile or wait for that concrete dependency; do
+not force-push or treat a feature-branch push as remote main integration. A
+local-only explicit restriction or genuinely unavailable remote/access leaves
+remote delivery pending unless the repository has no remote. A deployment
+or release is a separate action. Use the [shared closure contract](references/plan-integration-and-retirement.md).
+
+Once the merged result, local and applicable remote reachability proof,
+parent/submodule closure and plan reconciliation are green: clean up the
+owned worktree (Step 6), then delete the branch:
 
 ```bash
 git branch -d <feature-branch>
@@ -320,7 +332,7 @@ integrated_commit: <verified integrated commit>
 retired_worktree: <former absolute path>
 ```
 
-A deleted directory without merge reachability is not closure. A merged commit with a still-active abandoned worktree is not retirement.
+A deleted directory without required local and remote merge reachability is not closure. A merged commit with a still-active abandoned worktree is not retirement.
 
 ### Remove the Deleted Worktree's Graph Index
 
@@ -332,7 +344,7 @@ Never delete main's index, an index shared with another checkout, or an ambiguou
 
 | Option | Merge | Push | Keep Worktree | Cleanup Branch |
 |--------|-------|------|---------------|----------------|
-| 1. Merge locally | yes | - | - | yes |
+| 1. Merge locally (explicit local-only) | yes | - | - | yes, if safe |
 | 2. Create PR | - | yes | yes | - |
 | 3. Keep as-is | - | - | yes | - |
 | Discard (explicit request only) | - | - | - | yes (force) |
@@ -343,7 +355,7 @@ Never delete main's index, an index shared with another checkout, or an ambiguou
 |--------|---------|
 | "Tests passed earlier this session" | Inspect the result and relevant state under verification-before-completion; reuse if valid, rerun affected checks if invalidated. |
 | "The plan says preserve, so I can finish here" | Agent-authored text cannot create an exception. Apply the default plan closure or cite the actual user/repository instruction. |
-| "They obviously want it merged" | Approved plan execution carries standing local integration/cleanup authorization. For non-plan work, honor delegation or resolve the choice. |
+| "They obviously want it merged" | Apply the authorized canonical integration and remote synchronization contract. Do not invent either push authority or an approval checkpoint. |
 | "They seem done with this feature — I'll offer to discard it" | The menu is complete as written. Discard happens only when your human partner asks for it in so many words. |
 | "'Yeah, get rid of it' counts as confirmation" | Only the typed word `discard` authorizes deletion. |
 | "The PR is up, so the worktree is clutter now" | PR feedback gets fixed in that worktree. It stays until the work lands. |

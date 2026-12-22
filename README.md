@@ -272,7 +272,7 @@ MVL is not a separate skill. For product features, it is the **feature-developme
 12. **technical + UX measurement / feedback / improvement / re-test** — use the same journey and realistic inputs to generate comparable product-learning evidence.
 13. **requesting-code-review** — verify specification compliance and code quality.
 14. **verification-before-completion** — distinguish task completion, implementation completion, and feature/MVL completion using fresh evidence.
-15. **finishing-a-development-branch** — close the implementation lifecycle cleanly.
+15. **finishing-a-development-branch** — integrate accepted development increments into canonical main, synchronize the authorized remote, verify reachability and retire owned resources.
 
 ## MVL: The Feature-Development Unit
 

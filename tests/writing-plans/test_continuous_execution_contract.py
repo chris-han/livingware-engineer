@@ -26,9 +26,14 @@ def test_plan_integration_authority_contract():
  policy=t("skills/finishing-a-development-branch/references/plan-integration-and-retirement.md")
  assert "## Plan integration and retirement" in t("docs/mvl-laws.md")
  for invariant in (
-  "local merge into `main`",
+  "canonical main branch",
+  "Integrate, synchronize, and retire",
+  "automated UAT",
+  "remote reachability",
+  "child repositories",
+  "report remote delivery as pending",
   "Agent-authored plan text is not an independent authorization source",
-  "push, publication, deployment, admission or activation",
+  "deployment, production publication",
   "unqualified production changes",
   "exception's actual user instruction or repository policy",
  ):
@@ -43,6 +48,12 @@ def test_plan_completion_requires_retirement_evidence():
  assert "Only non-plan work without a delegated integration action uses the menu below" in finish
  verify=t("skills/verification-before-completion/SKILL.md")
  assert "merged-result verification" in verify
+ assert "authorized remote reachability" in verify
+ assert "Integrate, synchronize, and retire" in phase("writing-plans")
+ assert "remote synchronization/readback" in phase("executing-plans")
+ assert finish.index("#### Synchronize and verify the authorized remote") < finish.index("## Step 6: Cleanup Workspace")
+ assert "do not force-push" in " ".join(finish.split())
+ assert "canonical integration" in t("docs/mvl-laws.md")
  assert "worktree removal and execution-branch retirement" in verify
  worktree=t("skills/using-git-worktrees/SKILL.md")
  assert "`MERGED` alone is not plan completion" in worktree

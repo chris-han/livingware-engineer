@@ -99,6 +99,6 @@ On notification, validate the owner, dependency identity, current contract/evide
 
 ## Completion transition (not an eager skill)
 
-At the actual goal/merge/release boundary, use `verification-before-completion` only to resolve evidence sufficiency. Once implementation is ready and the authorized integration action is known, enter `finishing-a-development-branch` for integration and owned retirement, applying [plan integration and retirement](../finishing-a-development-branch/references/plan-integration-and-retirement.md). Preserve the plan's actual `execution_commit`/integrated SHA and any required parent/submodule gitlink. Do not rerun a satisfied E2E on a skill transition or create a second completion matrix.
+At the actual goal/merge/release boundary, use `verification-before-completion` only to resolve evidence sufficiency. At the earliest independently accepted increment, enter `finishing-a-development-branch` for authorized canonical integration, remote synchronization/readback and owned retirement, applying [plan integration and retirement](../finishing-a-development-branch/references/plan-integration-and-retirement.md). Preserve the plan's actual `execution_commit`/integrated SHA and any required parent/submodule gitlink. Do not rerun a satisfied E2E on a skill transition or create a second completion matrix.
 
 For detailed exceptional branch/plan recovery, see [full execution workflow](references/detailed-execution-workflow.md); do not load it for an ordinary bounded task.

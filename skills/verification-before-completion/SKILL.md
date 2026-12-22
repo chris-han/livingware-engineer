@@ -31,7 +31,7 @@ For a new or materially changed user-facing journey, confirm the recorded [early
 
 ## Plan completion gate
 
-Confirm every required condition is covered using existing results and remaining gaps, not a newly rebuilt matrix or one file per requirement. Apply [Plan integration and retirement](../finishing-a-development-branch/references/plan-integration-and-retirement.md), including merged-result verification and worktree removal and execution-branch retirement where required. Plan disposition and outer-goal completion remain distinct; a negative outcome does not establish the goal.
+Confirm required conditions from existing results and gaps, not a newly rebuilt matrix or one file per requirement. Apply [Plan integration and retirement](../finishing-a-development-branch/references/plan-integration-and-retirement.md), including merged-result verification, authorized remote reachability, and worktree removal and execution-branch retirement where required. Plan disposition and outer-goal completion remain distinct; a negative outcome does not establish the goal.
 
 Report only the scoped verdict, gaps and existing result reference. Sufficient evidence ends verification; failures return to repair, not an endless audit. Preserve required financial/security/replay records and explicit user requirements. Stop for human input only under the User Intervention Necessity Test.
 

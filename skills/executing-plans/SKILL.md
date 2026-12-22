@@ -13,7 +13,7 @@ For a simple linear plan without a dependency declaration, follow its written se
 
 Preserve the active goal on intermediate directions, corrections, blocker repairs, priority changes and resume. Apply [goal continuity](../writing-plans/SKILL.md#goal-continuity); do not require a new `/goal` or reset acceptance for these actions.
 
-When applicable, use the available Semantier Core CLI for qualified decision, dependency, supervision or learning operations; inspect actual supported capabilities first. Reuse the native plan and execution owners, continue independent ready work, and reassess only affected decisions and work. Completion of a project does not terminate an explicitly ongoing business responsibility; preserve its next-cycle state at the existing owner without creating an autonomous executor. See [optional Core integration](../knowledge-engineering/SKILL.md#optional-semantier-core-cli).
+When applicable, use the installed `semantier-cli core` native extension for qualified decision, dependency, supervision or learning operations; inspect its actual capabilities first. Do not invoke an Agent turn for deterministic CLI work. If the native extension is absent, use the existing owner tools or Livingware dependency operator. Reuse the native plan and execution owners, continue independent ready work, and reassess only affected decisions and work. Completion of a project does not terminate an explicitly ongoing business responsibility; preserve its next-cycle state at the existing owner without creating an autonomous executor. See [optional Core integration](../knowledge-engineering/SKILL.md#optional-semantier-core-cli).
 
 ## One accountable execution
 

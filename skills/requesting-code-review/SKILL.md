@@ -1,6 +1,6 @@
 ---
 name: requesting-code-review
-description: Use when an architectural or high-risk change needs deliberate review, when a fresh perspective is useful, or when review is explicitly requested
+description: Review material architecture or high-risk changes, or perform an explicitly requested code review.
 ---
 
 # Requesting Code Review

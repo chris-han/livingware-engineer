@@ -15,7 +15,7 @@ For an auxiliary workspace whose bounded activity has reached completion, STOP o
 
 ## Step 1: Verify Tests
 
-Use `superpowers:verification-before-completion` as the owner of verification scope and result validity. Verify the required integration or release scope; reuse inspected passing results for unchanged relevant state. Run the full suite only when repository policy or demonstrated impact requires it. Unresolved required behavior or load-bearing review findings prevent claiming completion.
+Use [verification-before-completion](../verification-before-completion/SKILL.md) to check the integration claim and reuse applicable evidence. Verify the required integration or release scope; reuse inspected passing results for unchanged relevant state. Run the full suite only when repository policy or demonstrated impact requires it. Unresolved required behavior or load-bearing review findings prevent claiming completion.
 
 **If required checks fail or remain unverified**, diagnose/repair within scope and preserve state meanwhile; do not present the implementation as complete. A proved negative plan outcome instead follows the evidence-only integration path in the shared policy referenced below:
 
@@ -326,7 +326,7 @@ A deleted directory without merge reachability is not closure. A merged commit w
 
 When codebase-memory MCP is available, capture the exact worktree-root/project mapping from `list_projects` before removal. Only after authorized worktree removal succeeds, confirm the captured path is no longer a registered worktree and has not reappeared. Recheck that the same project still maps to that exact root, then call `delete_project` for that project and verify its absence with `list_projects`.
 
-Never delete main's index, an index shared with another checkout, or an ambiguously owned project. A missing path, temporary access failure, disconnected session, commit, or push is not proof of authorized worktree removal. Failed/refused removal means preserve the index. If the tool is unavailable or cleanup fails, report pending index cleanup; do not delete cache files manually. For Codex tool filtering, use the [MCP setup guidance](../using-superpowers/references/codex-tools.md#codebase-memory-mcp-tool-setup). No worktree removal means no index cleanup.
+Never delete main's index, an index shared with another checkout, or an ambiguously owned project. A missing path, temporary access failure, disconnected session, commit, or push is not proof of authorized worktree removal. Failed/refused removal means preserve the index. If the tool is unavailable or cleanup fails, report pending index cleanup; do not delete cache files manually. For Codex tool filtering, use the [optional graph indexing](../using-superpowers/references/codex-tools.md#optional-graph-indexing). No worktree removal means no index cleanup.
 
 ## Quick Reference
 

@@ -1,3 +1,9 @@
+# 7.4.2
+
+- Narrow planning, design, review and worktree triggers to decisions and dependencies that need them. A plan-only request can end with the plan, and authorized tasks continue under their existing plan.
+- Preserve project acceptance, human decisions and protected boundaries. Choose browsers and native hosts from the project acceptance contract and reuse verification covering the same affected path.
+- Update deterministic loading, browser selection and planning checks. Behavioral improvement remains unevaluated.
+
 # 7.3.1 (2026-12-20)
 
 ## 7.4.0 — Smaller core, native frontend design

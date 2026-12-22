@@ -8,45 +8,9 @@ This reference preserves the expanded workflow guidance. Load it only when the c
 
 **Entry:** an observed failure is still unexplained. **Exit:** root cause and affected behavior are sufficiently established, or diagnosis-only work is complete. Once exited, stop carrying this workflow forward. If implementation is authorized, the next task may match TDD; if a completion claim is imminent without a code change, it may match verification. Re-enter debugging only when new evidence makes the failure unexplained again.
 
-## Overview
+## Investigation depth
 
-**Core principle:** ALWAYS find root cause before attempting fixes. Symptom fixes are failure.
-
-**Violating the letter of this process is violating the spirit of debugging.**
-
-## The Iron Law
-
-```
-NO FIXES WITHOUT ROOT CAUSE INVESTIGATION FIRST
-```
-
-If you haven't completed Phase 1, you cannot propose fixes.
-
-## When to Use
-
-Use for ANY technical issue:
-- Test failures
-- Bugs in production
-- Unexpected behavior
-- Performance problems
-- Build failures
-- Integration issues
-
-**Use this ESPECIALLY when:**
-- Under time pressure (emergencies make guessing tempting)
-- "Just one quick fix" seems obvious
-- You've already tried multiple fixes
-- Previous fix didn't work
-- You don't fully understand the issue
-
-**Don't skip when:**
-- Issue seems simple (simple bugs have root causes too)
-- You're in a hurry (rushing guarantees rework)
-- Manager wants it fixed NOW (systematic is faster than thrashing)
-
-## The Four Phases
-
-You MUST complete each phase before proceeding to the next.
+Establish the cause before selecting a fix. Use the relevant parts of this reference for uncertainty that remains after direct inspection. Existing error output, a reliable reproduction or a current verified diagnosis can already establish the needed evidence. Phase headings help locate guidance and add no required handoff.
 
 ### Phase 1: Root Cause Investigation
 
@@ -141,7 +105,7 @@ You MUST complete each phase before proceeding to the next.
    - When a Windows-host Chrome endpoint is reachable from WSL, diagnose and clean up through WSL/CDP. Do not invoke PowerShell merely because Chrome runs on Windows.
    - Use a fixture-owned page and unconditional cleanup. Clear owned device-metrics overrides, detach sessions, close only owned pages, and disconnect the client.
 
-   Read [../test-driven-development/remote-cdp-browser-lifecycle.md](../test-driven-development/remote-cdp-browser-lifecycle.md) for the shared-browser lifecycle contract.
+   Read [../../test-driven-development/remote-cdp-browser-lifecycle.md](../../test-driven-development/remote-cdp-browser-lifecycle.md) for the shared-browser lifecycle contract.
 
 ### Phase 2: Pattern Analysis
 
@@ -191,102 +155,14 @@ You MUST complete each phase before proceeding to the next.
    - Ask for help
    - Research more
 
-### Phase 4: Implementation
+### Phase 4: Correction after diagnosis
 
-**Fix the root cause, not the symptom:**
+- Keep the smallest reliable reproduction or existing evidence that distinguishes the defect. Use the [verification and test triage](../../test-driven-development/SKILL.md) for an authorized fix. Add a permanent regression only when needed to distinguish the defect or satisfy the governing contract.
+- Correct the established cause. Reuse current evidence and verify changed behavior or missing coverage. Group independently understood fixes only when the tests still distinguish the relevant outcomes.
+- If a fix fails, revisit the hypothesis it invalidated. Check reproduction, dependencies, shared state and the affected boundary before selecting another safe probe. Reopen architecture only when evidence challenges an accepted property or the existing mechanism cannot meet the requirement. A failed-attempt count adds no decision or authority.
+- Keep diagnosis-only work within its selected scope. Escalate a protected change or material user-owned decision only when existing authority cannot cover it.
 
-1. **Create Failing Test Case**
-   - Simplest possible reproduction
-   - Automated test if possible
-   - One-off test script if no framework
-   - MUST have before fixing
-   - Use the `superpowers:test-driven-development` skill for writing proper failing tests
-
-2. **Implement Single Fix**
-   - Address the root cause identified
-   - ONE change at a time
-   - No "while I'm here" improvements
-   - No bundled refactoring
-
-3. **Verify Fix**
-   - Test passes now?
-   - No other tests broken?
-   - Issue actually resolved?
-   - Use the `superpowers:verification-before-completion` skill before claiming success
-
-4. **If Fix Doesn't Work**
-   - STOP
-   - Count: How many fixes have you tried?
-   - If < 3: Return to Phase 1, re-analyze with new information
-   - **If ≥ 3: STOP and reassess the evidence and architecture (step 5 below)**
-   - DON'T stack Fix #4 on top; reassess first, then test a safe bounded
-     hypothesis or discuss any material architectural change
-
-5. **If 3+ Fixes Failed: Reassess Before Continuing**
-
-   Repeated failed fixes show that the current explanation is incomplete. Recheck
-   assumptions, reproduction, dependencies, shared state, and boundary evidence.
-   Failure count alone does not prove the architecture is wrong or authorize an
-   architectural change.
-
-   **Signals that architecture may be part of the problem:**
-   - Each fix reveals new shared state/coupling/problem in different place
-   - Fixes require "massive refactoring" to implement
-   - Each fix creates new symptoms elsewhere
-
-   **Reassess fundamentals:**
-   - Is this pattern fundamentally sound?
-   - Are we "sticking with it through sheer inertia"?
-   - Should we refactor architecture vs. continue fixing symptoms?
-
-   If reassessment yields another safe, bounded hypothesis, test it minimally.
-   Discuss with your human partner before any architectural change or other action
-   that needs new authority.
-
-## Red Flags - STOP and Follow Process
-
-If you catch yourself thinking:
-- "Quick fix for now, investigate later"
-- "Just try changing X and see if it works"
-- "Add multiple changes, run tests"
-- "Skip the test, I'll manually verify"
-- "It's probably X, let me fix that"
-- "I don't fully understand but this might work"
-- "Pattern says X but I'll adapt it differently"
-- "Here are the main problems: [lists fixes without investigation]"
-- Proposing solutions before tracing data flow
-- Changing CSS after DOM geometry is already correct without checking screenshot, zoom, CDP, and stale-client state
-- Mutating a persistent browser's viewport for a quick screenshot
-- **"One more fix attempt" (when already tried 2+)**
-- **Each fix reveals new problem in different place**
-
-**ALL of these mean: STOP. Return to Phase 1.**
-
-**If 3+ fixes failed:** Reassess evidence and architecture (see Phase 4.5)
-
-## your human partner's Signals You're Doing It Wrong
-
-**Watch for these redirections:**
-- "Is that not happening?" - You assumed without verifying
-- "Will it show us...?" - You should have added evidence gathering
-- "Stop guessing" - You're proposing fixes without understanding
-- "Ultra-think this" - Question fundamentals, not just symptoms
-- "We're stuck?" (frustrated) - Your approach isn't working
-
-**When you see these:** STOP. Return to Phase 1.
-
-## Common Rationalizations
-
-| Excuse | Reality |
-|--------|---------|
-| "Issue is simple, don't need process" | Simple issues have root causes too. Process is fast for simple bugs. |
-| "Emergency, no time for process" | Systematic debugging is FASTER than guess-and-check thrashing. |
-| "Just try this first, then investigate" | First fix sets the pattern. Do it right from the start. |
-| "I'll write test after confirming fix works" | Untested fixes don't stick. Test first proves it. |
-| "Multiple fixes at once saves time" | Can't isolate what worked. Causes new bugs. |
-| "Reference too long, I'll adapt the pattern" | Partial understanding guarantees bugs. Read it completely. |
-| "I see the problem, let me fix it" | Seeing symptoms ≠ understanding root cause. |
-| "One more fix attempt" (after 2+ failures) | Reassess the evidence and assumptions before choosing another bounded hypothesis; the count alone proves no architecture diagnosis. |
+Pause the specific change when you cannot distinguish likely causes, when symptoms move across a boundary, or when verification would alter shared state. Continue independent work. For rendering/capture discrepancies, inspect the same target's geometry and automation state before changing CSS or switching hosts. Preserve shared profile and viewport state.
 
 ## Quick Reference
 
@@ -295,7 +171,7 @@ If you catch yourself thinking:
 | **1. Root Cause** | Read errors, reproduce, check changes, gather evidence | Understand WHAT and WHY |
 | **2. Pattern** | Find working examples, compare | Identify differences |
 | **3. Hypothesis** | Form theory, test minimally | Confirmed or new hypothesis |
-| **4. Implementation** | Create test, fix, verify | Bug resolved, tests pass |
+| **4. Implementation** | Reuse or add a discriminating check, fix, verify | Bug resolved, tests pass |
 
 ## When Process Reveals "No Root Cause"
 

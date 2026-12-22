@@ -6,7 +6,7 @@ The entry and authority boundaries are in `../SKILL.md`. Read only the sections 
 
 Help turn ideas into fully formed designs and specs through natural collaborative dialogue.
 
-Start by classifying how much process the request needs, then work through your path: understand the context, refine the idea, decide what should be reused or adopted versus built, present a design, and get your human partner's approval.
+Start by classifying how much process the request needs, then work through your path: understand the context, compare reuse and build choices, and resolve any material design or authority decision still open.
 
 Architecture design is not a parallel unguided mode. Reclassify when a conceptual or research discussion begins proposing code-level contracts, interfaces, services, stores, objects, or subsystems for a real project. In an existing repository, inspect the current project state and apply the Architecture Delta Probe in `docs/architecture-delta-principle.md` before proposing an architectural change, so an already-owned contract or subsystem is reused rather than redesigned from first principles. Purely conceptual research remains outside this workflow until a project design decision exists.
 
@@ -110,92 +110,21 @@ Do not treat approval of a spike as permission to ship it. Compare reuse/native/
 
 ## Checklist
 
-Use the relevant path as a checklist, not a requirement to generate a todo or artifact for every item.
-
-**Spike:**
-1. **Explore project context** — enough to frame the probe
-2. **Check reuse/dependency options when the feasibility question depends on them**
-3. **Present question + probe plan** — 2-3 sentences
-4. **Confirm scope** — use existing authorization for safe read-only investigation; ask for consequential experiments
-5. **Investigate** — as cheaply as correctness allows
-6. **Report findings** — a recommendation; label anything built as throwaway
-
-**Bounded:**
-1. **Explore project context** — check files, docs, recent commits
-2. **Check build/reuse/adopt options for any meaningful new capability**
-3. **Ask clarifying questions** — one at a time, the ones that matter
-4. **Present short design in chat** — approach, dependency decision if relevant, files touched, testing
-5. **Apply the Authorization Boundary** — proceed on an explicit, fully specified, reversible request; otherwise obtain the missing design or risk decision
-6. **Implement** — proceed with the normal development workflow (TDD applies); no plan document
-
-**Architectural:**
-1. **Explore project context** — check files, docs, recent commits
-2. **Offer the visual companion just-in-time** — NOT upfront. The first time a question would genuinely be clearer shown than described, offer it then (its own message); on approval its browser tab opens for you. If no visual question ever arises, never offer it. See the Visual Companion section below.
-3. **Ask clarifying questions** — one at a time, understand purpose/constraints/success criteria sufficiently to state required architectural properties
-4. **Run the Architecture Delta Probe** — classify required properties against observed architecture; investigate `UNKNOWN`; stop with `NO_CHANGE_REQUIRED` when the verified delta is empty
-5. **Evaluate build vs reuse vs open-source adoption for the verified delta** — research candidates where needed and make dependency ownership an explicit design choice
-6. **Propose 2-3 approaches** — with trade-offs, dependency strategy, and your recommendation, all inside the verified delta
-7. **Present design** — use sections scaled to complexity; obtain approval for the coherent design and unresolved material choices, not a separate yes for every section
-8. **Write design doc** — save to `docs/superpowers/specs/YYYY-MM-DD-<topic>-design.md` and commit
-9. **Spec self-review** — quick inline check for placeholders, contradictions, ambiguity, scope, architecture-delta traceability, and unresolved dependency decisions
-10. **Confirm design continuity** — if the written spec changes the approved scope or material decisions, obtain approval for those changes; otherwise reference it and proceed
-11. **Transition to implementation** — invoke writing-plans skill to create implementation plan
-
-## Process Flow
-
-```dot
-digraph brainstorming {
-    "Classify: spike / bounded / architectural" [shape=diamond];
-    "Explore project context" [shape=box];
-    "Ask clarifying questions" [shape=box];
-    "Architecture Delta Probe" [shape=diamond];
-    "No architecture change required" [shape=doublecircle];
-    "Investigate unknown/conflict" [shape=box];
-    "Build / reuse / adopt decision" [shape=diamond];
-    "Present design / approaches" [shape=box];
-    "Required authorization satisfied?" [shape=diamond];
-    "Investigate spike" [shape=doublecircle];
-    "Implement bounded via normal workflow" [shape=doublecircle];
-    "Write design doc" [shape=box];
-    "Spec self-review" [shape=box];
-    "Spec preserves approved design?" [shape=diamond];
-    "Invoke writing-plans skill" [shape=doublecircle];
-
-    "Classify: spike / bounded / architectural" -> "Explore project context";
-    "Explore project context" -> "Ask clarifying questions";
-    "Ask clarifying questions" -> "Architecture Delta Probe" [label="architectural"];
-    "Architecture Delta Probe" -> "No architecture change required" [label="empty delta"];
-    "Architecture Delta Probe" -> "Investigate unknown/conflict" [label="unknown/conflicting"];
-    "Investigate unknown/conflict" -> "Architecture Delta Probe";
-    "Architecture Delta Probe" -> "Build / reuse / adopt decision" [label="verified non-empty delta"];
-    "Build / reuse / adopt decision" -> "Present design / approaches";
-    "Explore project context" -> "Present design / approaches" [label="bounded"];
-    "Explore project context" -> "Required authorization satisfied?" [label="spike"];
-    "Present design / approaches" -> "Required authorization satisfied?";
-    "Required authorization satisfied?" -> "Investigate spike" [label="spike"];
-    "Required authorization satisfied?" -> "Implement bounded via normal workflow" [label="bounded"];
-    "Required authorization satisfied?" -> "Write design doc" [label="architectural"];
-    "Write design doc" -> "Spec self-review";
-    "Spec self-review" -> "Spec preserves approved design?";
-    "Spec preserves approved design?" -> "Present design / approaches" [label="material change: obtain approval"];
-    "Spec preserves approved design?" -> "Invoke writing-plans skill" [label="yes"];
-}
-```
-
-**Terminal states are path-bound.** Architectural: a verified empty delta terminates as `NO_CHANGE_REQUIRED`; otherwise the ONLY skill you invoke after brainstorming is writing-plans — never frontend-design, mcp-builder, or any other implementation skill. Bounded: with required authorization satisfied, implementation proceeds directly through the normal development workflow; no plan document. Spike: the terminal state is a reported recommendation.
+- **Feasibility probe:** define the question, use an authorized bounded probe, and report the result and its limits. A disposable probe grants no authority to ship.
+- **Bounded change:** use the nearest contract and implementation, resolve material ambiguity from evidence, and proceed under existing authority. Record a short approach only when useful.
+- **Architecture:** establish the actual delta, investigate unresolved properties, and preserve the existing decision when its properties still hold. Compare only viable alternatives. Record the selected design and affected verification in the owning specification. Obtain a decision only for an unresolved material choice or genuine boundary.
+- **Transition:** after design is settled, use the next workflow that fits the remaining work. Use a plan when real dependencies or acceptance gates need coordination. Continue an existing active plan when it already owns the work.
 
 ## The Process
 
-The subsections below serve the bounded and architectural paths (a spike stops at a scoped investigation and recommendation). Sections from **Exploring approaches** onward are architectural-path depth — for bounded work, context plus a few questions plus a short in-chat design is the whole process.
+The subsections below serve the bounded and architectural paths (a spike stops at a scoped investigation and recommendation). Sections from **Exploring approaches** onward are architectural-path depth — for bounded work, inspect the context and ask only about decisions that remain materially unresolved.
 
 **Understanding the idea:**
 
 - Check out the current project state first (files, docs, recent commits)
 - Before asking detailed questions, assess scope: if the request describes multiple independent subsystems, flag this immediately. Don't spend questions refining details of a project that needs to be decomposed first.
 - If the project is too large for a single spec, help the user decompose into sub-projects: what are the independent pieces, how do they relate, what order should they be built? Then brainstorm the first sub-project through the normal design flow. Each sub-project gets its own spec → plan → implementation cycle.
-- For appropriately-scoped projects, ask questions one at a time to refine the idea
-- Prefer multiple choice questions when possible, but open-ended is fine too
-- Only one question per message - if a topic needs more exploration, break it into multiple questions
+- Ask only about material unresolved choices. Group independent questions that need the same decision-maker and wait only for answers that block dependent work.
 - Focus on understanding: purpose, constraints, success criteria
 - For architecture-affecting work, distinguish required architectural properties from the user's or agent's initially proposed mechanism before calculating the delta
 - Identify meaningful capabilities that could be reused or supplied by existing/open-source dependencies before locking architecture around custom implementations
@@ -203,7 +132,7 @@ The subsections below serve the bounded and architectural paths (a spike stops a
 **Exploring approaches:**
 
 - Do not explore implementation approaches for architecture-affecting work until a non-empty Architecture Delta has been established
-- Propose 2-3 different approaches with trade-offs
+- Compare the viable approaches when the decision has material trade-offs
 - Include the build/reuse/adopt strategy when it materially differs between approaches
 - Present options conversationally with your recommendation and reasoning
 - Lead with your recommended option and explain why
@@ -240,12 +169,10 @@ The subsections below serve the bounded and architectural paths (a spike stops a
 
 **Documentation:**
 
-- Write the validated design (spec) to `docs/superpowers/specs/YYYY-MM-DD-<topic>-design.md`
-  - (User preferences for spec location override this default)
+- Update the existing design owner when a durable specification is required. Use the repository's chosen location for new specifications.
 - Record the Architecture Delta Review, including evidence basis, observed architecture, required properties, verified delta, scope fence, closing evidence, and disposition
 - Record material build/reuse/adopt decisions and selected dependency candidates in the design
-- Use elements-of-style:writing-clearly-and-concisely skill if available
-- Commit the design document to git
+- Commit the specification only when the current scope and repository workflow authorize a commit.
 
 **Spec Self-Review:**
 After writing the spec document, look at it with fresh eyes:
@@ -260,31 +187,15 @@ After writing the spec document, look at it with fresh eyes:
 
 Fix any issues inline. No need to re-review — just fix and move on.
 
-**User Review Gate:**
+**Decision continuity:**
 
-The written spec must preserve the approved design. Ask for approval when it introduces a material scope, authority, dependency, or design change; otherwise report its location and continue to planning under the existing authorization.
+The written spec must preserve the approved design. Ask for approval when it introduces a material scope, authority, dependency, or design change; otherwise reference the existing decision and continue the authorized work. Preserve project-required UX acceptance and independent assurance.
 
 **Implementation:**
 
-- Invoke the writing-plans skill to create a detailed implementation plan
-- The plan must carry forward the Architecture Delta Review and approved dependency decisions, adding install + verification prerequisites for any new dependency
-- Do NOT invoke any other skill. writing-plans is the next step.
+- Use [writing-plans](../../writing-plans/SKILL.md) when a new executable plan is needed. Carry the accepted delta, dependency choices and acceptance evidence into the current owner.
+- Use an existing plan or proceed with a bounded implementation when the remaining work already fits either path.
 
 ## Visual Companion
 
-A browser-based companion for showing mockups, diagrams, and visual options during brainstorming. Available as a tool — not a mode. Accepting the companion means it's available for questions that benefit from visual treatment; it does NOT mean every question goes through the browser.
-
-**Offering the companion (just-in-time):** Do NOT offer it upfront. Wait until a question would genuinely be clearer shown than told — a real mockup / layout / diagram question, not merely a UI *topic*. The first time that happens, offer it then, as its own message:
-> "This next part might be easier if I show you — I can put together mockups, diagrams, and comparisons in a browser tab as we go. It's still new and can be token-intensive. Want me to? I'll open it for you."
-
-**This offer MUST be its own message.** Only the offer — no clarifying question, summary, or other content. Wait for the user's response. If they accept, start the server with `--open` so their browser opens to the first screen automatically. If they decline, continue text-only and don't offer again unless they raise it.
-
-**Per-question decision:** Even after the user accepts, decide FOR EACH QUESTION whether to use the browser or the terminal. The test: **would the user understand this better by seeing it than reading it?**
-
-- **Use the browser** for content that IS visual — mockups, wireframes, layout comparisons, architecture diagrams, side-by-side visual designs
-- **Use the terminal** for content that is text — requirements questions, conceptual choices, tradeoff lists, A/B/C/D text options, scope decisions
-
-A question about a UI topic is not automatically a visual question. "What does personality mean in this context?" is a conceptual question — use the terminal. "Which wizard layout works better?" is a visual question — use the browser.
-
-If they agree to the companion, read the detailed guide before proceeding:
-`skills/brainstorming/visual-companion.md`
+Use a visual when a concrete layout, diagram or comparison improves the decision. Prefer the existing authorized presentation surface. If opening a separate browser or starting a service needs user action or consent, offer it with the relevant question and continue independent work during the wait. Follow the [visual companion guide](../visual-companion.md) when using that tool. Project requirements for an interactive UX decision and actual renderer still apply.

@@ -19,17 +19,15 @@ reject_text() {
   pass "$label"
 }
 
-# Prefer the installed plugin when it exists; clean CI/source checkouts use the
-# repository tree so contract verification does not require manufacturing an
-# installation. Set LIVINGWARE_REQUIRE_INSTALLED=1 to make absence fatal.
-if [[ -d "$INSTALL_ROOT" ]]; then
+# Verify the candidate source by default. Use an explicitly selected installed
+# tree only for package verification or the opt-in live probe.
+if [[ -n "${LIVINGWARE_INSTALL_ROOT:-}" || "${LIVINGWARE_REQUIRE_INSTALLED:-0}" == "1" ]]; then
+  [[ -d "$INSTALL_ROOT" ]] || fail "selected Livingware tree missing at $INSTALL_ROOT"
   CONTRACT_ROOT="$INSTALL_ROOT"
-  pass "installed Livingware $VERSION found"
-elif [[ "${LIVINGWARE_REQUIRE_INSTALLED:-0}" == "1" ]]; then
-  fail "installed Livingware $VERSION not found at $INSTALL_ROOT"
+  pass "verifying selected Livingware tree at $INSTALL_ROOT"
 else
   CONTRACT_ROOT="$ROOT"
-  pass "installed cache absent; verifying repository contracts"
+  pass "verifying repository source contracts"
 fi
 
 ROUTER="$CONTRACT_ROOT/skills/using-superpowers/SKILL.md"

@@ -19,20 +19,12 @@ GIT_COMMON=$(cd "$(git rev-parse --git-common-dir)" 2>/dev/null && pwd -P)
 BRANCH=$(git branch --show-current)
 ```
 
-- `GIT_DIR != GIT_COMMON` → already in a linked worktree (skip creation)
-- `BRANCH` empty → detached HEAD (cannot branch/push/PR from sandbox)
+- `GIT_DIR != GIT_COMMON` → check the submodule and linked-worktree indicators before creating another checkout.
+- `BRANCH` empty → detached HEAD. Check the host's actual Git capabilities and the selected scope before any mutation.
 
 See `using-git-worktrees` Step 0 and `finishing-a-development-branch`
 Step 1 for how each skill uses these signals.
 
 ## Codex App Finishing
 
-When the sandbox blocks branch/push operations (detached HEAD in an
-externally managed worktree), the agent commits all work and informs
-the user to use the App's native controls:
-
-- **"Create branch"** — names the branch, then commit/push/PR via App UI
-- **"Hand off to local"** — transfers work to the user's local checkout
-
-The agent can still run tests, stage files, and output suggested branch
-names, commit messages, and PR descriptions for the user to copy.
+When a required operation is blocked, verify the actual Git state, ownership, permissions and host capability. Preserve existing staged and unstaged work. Use the app's available branch or handoff controls only for an authorized integration action. An unavailable operation does not authorize a commit, remote side effect or extra handoff. Continue independent local checks and report any remaining required decision.

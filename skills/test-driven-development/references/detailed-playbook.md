@@ -252,7 +252,7 @@ Use this gate for changes to pages, routes, components, forms, dialogs, menus, t
 
 ### Browser Selection and Lifecycle
 
-Read [remote-cdp-browser-lifecycle.md](remote-cdp-browser-lifecycle.md) before browser automation. It owns evidence-lane selection, endpoint startup, shared-browser protection, and cleanup. Use the affected lane; do not run both browsers without an actual acceptance or compatibility requirement.
+Read [remote-cdp-browser-lifecycle.md](../remote-cdp-browser-lifecycle.md) before browser automation. It owns evidence-lane selection, endpoint startup, shared-browser protection, and cleanup. Select the evidence required for the affected surface. One qualified run can establish interaction and rendering together. Use another engine or host only for a distinct acceptance claim.
 
 The UI test must:
 - navigate to the real changed UI path
@@ -264,11 +264,11 @@ The UI test must:
 - use screenshots/DOM/accessibility state when useful as evidence
 - use fail-then-pass for new UI behavior or wiring defects, and green-before/green-after for behavior-preserving refactors
 
-For visual-only changes, inspect the rendered Chrome result at the natural viewport. Use an isolated browser/profile for exact synthetic viewport coverage. A unit test asserting `className` is not sufficient completion evidence.
+For visual changes, inspect the affected rendering in the project's qualified real browser or native host. Use an isolated profile for exact viewport checks. A source-level style assertion alone does not establish rendered correctness.
 
-For interaction changes that do not depend on rendered pixels, execute the real interaction through Lightpanda: click, type, select, route transition, DOM/state changes, and other supported browser behavior.
+For interaction changes, exercise the actual UI through the project-qualified runner. Assert the changed behavior and the meaningful visible result. Follow the actual native application requirement when the delivery contract depends on native behavior.
 
-Read [writing-good-tests.md](writing-good-tests.md) for detailed mock and browser-evidence rules. See [../../docs/testing.md](../../docs/testing.md) for the repository-wide L1/L2/L3 and UI strategy.
+Read [writing-good-tests.md](../writing-good-tests.md) for detailed mock and browser-evidence rules. See [testing strategy](../../../docs/testing.md) for the repository-wide L1/L2/L3 and UI strategy.
 
 ## Good Tests
 
@@ -278,7 +278,7 @@ Read [writing-good-tests.md](writing-good-tests.md) for detailed mock and browse
 | **Clear** | Name describes behavior | `test('test1')` |
 | **Shows intent** | Demonstrates desired API | Obscures what code should do |
 
-When writing or changing any test, read [writing-good-tests.md](writing-good-tests.md) for the rules that keep tests honest:
+Use [writing-good-tests.md](../writing-good-tests.md) for the affected test-design question, such as external substitutions or browser evidence:
 - Name the production change that would make the test fail — before writing it
 - Assert on real behavior, never on mock behavior
 - Keep test-only code in test utilities, out of production classes
@@ -306,9 +306,8 @@ These rationalizations apply to the chosen test-first route and to unverified im
 | "The mocked integration test passes" | A mocked internal architecture proves only the mock contract, not the implemented design. |
 | "Dependency isn't ready, so I'll fake it" | Missing internal dependency is a prerequisite failure, not permission to bypass the architecture. |
 | "Component tests pass, so the UI is done" | Component tests do not prove the real browser can render and execute the user path. |
-| "Lightpanda 9223 isn't running" | Start the installed Lightpanda CDP server, record ownership, run the behavior test, and stop only the process the test started. |
-| "Chrome is already open, so I'll use it for behavior too" | Browser choice follows the evidence type. Do not spend Chrome rendering capacity on ordinary behavior verification. |
-| "I'll run both to be safe" | Duplicate browser runs add cost without evidence. Run both only when the acceptance criterion needs both behavior and rendering proof. |
+| "The expected runner is unavailable" | Try an authorized compatible runner for the same claim. Keep the capability or host gap visible when no equivalent exists. |
+| "Run another browser for confidence" | Reuse the first run if its evidence covers the required claims. Run a distinct lane only for genuinely missing or explicitly required coverage. |
 
 ## Red Flags - STOP and Start Over
 
@@ -330,9 +329,9 @@ Apply RED-first flags only to the selected test-first route. For successful expl
 - Missing production dependency replaced with fake implementation for test convenience
 - Frontend change completed without a real-browser interaction/render test
 - UI completion evidence consists only of snapshots, jsdom, shallow render, mocked children, or source inspection
-- Behavior-only frontend work routed to Chrome merely because Lightpanda was not already running
-- Rendering correctness claimed from Lightpanda behavior evidence
-- The same browser scenario run in both engines without an acceptance or compatibility reason
+- Rendering claimed from interaction-only evidence.
+- Platform acceptance claimed from another host or application.
+- The same scenario rerun without a distinct acceptance or compatibility requirement.
 
 ## Example: Bug Fix
 
@@ -387,12 +386,9 @@ Before marking work complete:
 - [ ] New integration behavior or wiring defects: observed fail then pass; behavior-preserving refactors: affected real integration coverage stays green
 - [ ] Vertical/E2E coverage exists when the change crosses multiple architectural boundaries or delivers user-visible behavior
 - [ ] Any frontend/UI change has real-browser UI test evidence
-- [ ] Browser lane was chosen from the acceptance evidence: Lightpanda for BEHAVIOR, Windows Chrome for RENDERING
-- [ ] Lightpanda on `127.0.0.1:9223` was auto-started when a behavior test needed it and the installed service was not already running
-- [ ] Only a fixture-owned Lightpanda process was stopped during cleanup
-- [ ] Windows Chrome `127.0.0.1:9222` was required only when rendering or Chromium-specific evidence was needed
-- [ ] Shared Chrome state was preserved when Chrome was used
-- [ ] The same scenario was not run in both browsers without an explicit evidence reason
+- [ ] The runner and host satisfy the project acceptance claim.
+- [ ] Only fixture-owned processes, pages and profiles were cleaned up.
+- [ ] Reused evidence covers the current revision and assertions. A separate run has a distinct required claim.
 - [ ] UI test exercised the changed rendered interaction/path and verified the final result appropriate to its evidence type
 
 Can't satisfy the selected test cycle? Report the verification gap and close it before claiming completion. A refactor's green-before/green-after cycle does not require artificial RED evidence.
@@ -410,8 +406,7 @@ Can't check the UI boxes for frontend work? The frontend implementation is not c
 | Must mock everything | Code too coupled. Use dependency injection. |
 | Test setup huge | Extract helpers. Still complex? Simplify design. |
 | Integration requires unavailable internal dependency | Treat it as prerequisite; install/implement it before completion. |
-| Lightpanda `9223` is not reachable | If the binary is installed, start `lightpanda serve --host 127.0.0.1 --port 9223`, record ownership, wait for CDP, and run the behavior test. |
-| Rendering test cannot reach Chrome `9222` | Ask the user to launch the isolated Windows Chrome debug profile, then retry. Do not downgrade rendering evidence to Lightpanda. |
+| Browser evidence is unavailable | Use an authorized compatible runner for the same evidence. Ask for host action only when the required claim depends on it. Keep unproved rendering or native acceptance open. |
 
 ## Debugging Integration
 
@@ -421,7 +416,7 @@ If the bug occurs at a component boundary, add or strengthen the real-component 
 
 If the bug is user-visible, reproduce it in the browser test path as well.
 
-Never fix bugs without a test.
+Keep a discriminating regression or reuse adequate evidence under the selected test route. Follow binding project acceptance.
 
 ## Final Rule
 
@@ -430,7 +425,7 @@ New/changed behavior or bug fix: meaningful failing test/control -> implementati
 Behavior-preserving refactor: adequate green baseline -> refactor -> same coverage green
 Architecture: real components on the affected integration path; use the selected cycle above
 Frontend: real browser selected by required evidence lane; use the selected cycle above
-Do not run both unless the evidence requires both
+Use separate runs only for distinct required evidence
 Otherwise -> not complete
 ```
 

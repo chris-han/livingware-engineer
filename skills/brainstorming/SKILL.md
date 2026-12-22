@@ -1,6 +1,6 @@
 ---
 name: brainstorming
-description: Use when a software/project discussion needs design decisions about behavior, architecture, contracts, interfaces, services, stores, or subsystems, including when a conceptual discussion starts proposing code-level structure in an existing repo. Do not use for purely conceptual research with no project design decision.
+description: Resolve an open decision about product behavior or architecture contracts, including changes in an existing repo. Skip settled designs and purely conceptual research.
 ---
 
 # Brainstorming — Design Decisions

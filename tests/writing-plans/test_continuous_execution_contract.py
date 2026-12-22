@@ -65,7 +65,7 @@ def test_resumable_execution_economy_contract():
  executing = t("skills/executing-plans/SKILL.md")
  verify = t("skills/verification-before-completion/SKILL.md")
  economy = t("skills/executing-plans/references/execution-economics.md")
- for invariant in ("current execution frontier", "do not duplicate its procedures"):
+ for invariant in ("current execution frontier", "Do not duplicate skill procedures"):
   assert invariant in planning, invariant
  for invariant in (
   "read that frontier and relevant changes first",

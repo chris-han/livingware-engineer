@@ -1,6 +1,6 @@
 ---
 name: writing-plans
-description: Use when you have a spec or requirements for a multi-step task, before touching code
+description: Plan implementation from settled requirements when real dependencies or gates need coordination. Skip already scoped fixes and active plans.
 ---
 
 # Writing Plans — Minimal Executable Contract
@@ -59,4 +59,4 @@ A genuinely new dependency must be named/pinned and its minimum real behavior pr
 
 Tasks should be independently testable, preserve source/owner and relevant dependencies, and converge on the real user outcome. Reuse an existing plan/review block; add only applicable scope, risk, architecture, IA and acceptance deltas. Do not mechanically fill template sections or write a standalone plan for each micro-step. For detailed template options, scope decomposition and exceptional requirements, read [planning reference](references/detailed-plan-workflow.md) only when actually needed.
 
-**At the planning exit:** save the one authoritative plan, freeze current owner/requirements/evidence references, the integration target, target surface, stop/disposition conditions and execution authorization. A separate activation prompt for a new goal states only the verifiable outcome and points to the authoritative plan; continuation instructions preserve the existing goal without `/goal`. Do not duplicate skill procedures, history or checkpoints in prompts. Then leave this skill and invoke `executing-plans` only when actual implementation begins. Do not load final verification or branch retirement before that state.
+**At the planning exit:** save the one authoritative plan, freeze current owner/requirements/evidence references, the integration target, target surface, stop/disposition conditions and execution authorization. A separate activation prompt for a new goal states only the verifiable outcome and points to the authoritative plan; continuation instructions preserve the existing goal without `/goal`. Do not duplicate skill procedures, history or checkpoints in prompts. Return the requested plan if planning is the deliverable. If implementation is already authorized, continue when its actual entry conditions hold, using the existing plan and authorization. Enter `executing-plans` only when actual plan implementation begins. Load completion skills at the point their evidence is needed.

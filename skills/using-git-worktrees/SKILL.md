@@ -1,6 +1,6 @@
 ---
 name: using-git-worktrees
-description: Use when choosing workspace isolation for feature work or implementation plans, or separating shared WSL source from a native Windows desktop build environment.
+description: Choose or manage Git worktree isolation when concurrent changes, rollback, or host separation makes isolation necessary.
 ---
 
 # Using Git Worktrees
@@ -149,7 +149,7 @@ Use persistent repository-local storage by default. Do not place execution workt
 git check-ignore -q "$LOCATION" 2>/dev/null
 ```
 
-**If NOT ignored:** Add to .gitignore, commit the change, then proceed.
+**If not ignored:** use an already ignored, authorized path when available. An appropriate local Git exclude can protect a permitted checkout without a tracked change. Edit `.gitignore` only when the task authorizes that change, and commit it only when the task authorizes a commit. Preserve the ignore check and required isolation.
 
 **Why critical:** Prevents accidentally committing worktree contents to repository.
 
@@ -208,7 +208,7 @@ Pin the actual base and reuse relevant valid evidence before edits. Run the smal
 | `worktrees/` exists | Use it (verify ignored) |
 | Both exist | Use `.worktrees/` |
 | Neither exists | Check instruction file, then default `.worktrees/` |
-| Directory not ignored | Add to .gitignore + commit |
+| Directory not ignored | Select a safe authorized path or establish an authorized ignore rule |
 | Permission error on create | Preserve required isolation; resolve permissions or get explicit authorization for an allowed alternative |
 | Relevant baseline checks fail | Report concisely and investigate; ask only if user intervention is required |
 | Proven unrelated baseline failure | Record provenance; do not blanket-block isolated work |

@@ -63,7 +63,8 @@ require "$EXECUTION_POLICY" "Treat a user's correction to a search or tool choic
 # Progressive phase entry is a routing invariant, not a word-count contest.
 require "$DESIGN" "Do not preload planning, implementation, or verification skills" "design remains the active phase until settled"
 require "$PLANNING" "Do not preload the UI craft tool" "planning does not preload visual craft"
-require "$PLANNING" 'invoke `executing-plans` only when actual implementation begins' "planning exits before execution"
+require "$PLANNING" "only when actual plan implementation begins" "execution stays conditional on active implementation"
+require "$PLANNING" "Return the requested plan if planning is the deliverable" "planning-only tasks finish with their deliverable"
 require "$EXECUTING" "Do not preload verification" "execution does not preload completion verification"
 require "$EXECUTING" "No parallel tracker." "execution reuses the plan as authority"
 require "$FINAL" "Do not preload during implementation" "final verification is a claim check only"

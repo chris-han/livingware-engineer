@@ -5,6 +5,7 @@ ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 TDD_SKILL="$ROOT_DIR/skills/test-driven-development/SKILL.md"
 WRITING_GOOD_TESTS="$ROOT_DIR/skills/test-driven-development/writing-good-tests.md"
 REMOTE_LIFECYCLE="$ROOT_DIR/skills/test-driven-development/remote-cdp-browser-lifecycle.md"
+DETAIL="$ROOT_DIR/skills/test-driven-development/references/detailed-playbook.md"
 
 fail() {
   echo "FAIL: $*" >&2
@@ -52,5 +53,13 @@ assert_contains "$WRITING_GOOD_TESTS" 'remote-cdp-browser-lifecycle.md'
 # Guard against collapsing the policy back into one browser-for-everything advice.
 assert_not_contains "$WRITING_GOOD_TESTS" 'use Chrome for all frontend tests'
 assert_not_contains "$WRITING_GOOD_TESTS" 'use Lightpanda for rendering correctness'
+
+# The deeper playbook must preserve the same acceptance contract.
+assert_contains "$DETAIL" '../remote-cdp-browser-lifecycle.md'
+assert_contains "$DETAIL" 'project-qualified runner'
+assert_contains "$DETAIL" 'native application requirement'
+if grep -Ei 'lightpanda|\bchrome\b|127\.0\.0\.1:922[23]' "$DETAIL"; then
+  fail "detailed playbook must defer concrete engine and endpoint to project policy"
+fi
 
 echo "PASS: project-selected browser/host evidence and authenticated fixture policy"

@@ -102,6 +102,11 @@ def main() -> int:
         require(not any((p.startswith(("tests/", "docs/", "scripts/")) and p not in allowed_source_paths) for p in paths), "archive excludes other source-only paths")
 
         require(not any(p.startswith(("skills/subagent-driven-development/", "skills/dispatching-parallel-agents/")) for p in paths), "archive omits retired orchestration skills")
+        removed_prefixes = ("skills/hyperframes", "skills/media-use/", "skills/impeccable/",
+                            "skills/HYPERFRAMES-", "skills/writing-skills/")
+        require(not any(p.startswith(removed_prefixes) for p in paths),
+                "core archive omits retired vendor and skill-authoring assets")
+        require("skills/frontend-design/SKILL.md" in paths, "core archive has one native UI entry")
 
         with zipfile.ZipFile(out_zip) as zf:
             require(all(zf.read(path) == (ROOT / path).read_bytes() for path in probe_paths), "archive preserves probe code and dependencies exactly")

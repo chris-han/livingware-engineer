@@ -2,7 +2,7 @@
   "name": "livingware-engineer",
   "displayName": "Livingware Engineer",
   "description": "Governed planning, TDD, integration verification, debugging, and delivery workflows",
-  "version": "7.3.1",
+  "version": "7.4.0",
   "author": {
     "name": "chris-han"
   },

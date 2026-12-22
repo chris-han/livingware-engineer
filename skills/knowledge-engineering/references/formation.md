@@ -37,7 +37,7 @@ Prefer the simplest existing form that answers the competency question with adeq
 - Typed facts and structured knowledge objects for exact retrieval, comparison and aggregation.
 - Semantic model/ontology for definitions, shared concepts, relations and constraints. Add graph representation only when a named relationship-dependent computation or user need warrants it; the graph itself grants no authority.
 - Dynamic/causal/transition models for time-dependent behavior or interventions; use system-dynamics-modeling if that is the actual need, and distinguish hypotheses/simulations from observations.
-- Procedural guidance or Skills for repeatable context-conditioned work; use writing-skills for skill packaging, not to convert every principle into a prompt.
+- Procedural guidance or Skills for repeatable context-conditioned work; apply the [shared skill publication contract](../../../docs/skill-runtime-architecture.md#maintaining-and-publishing-shared-skills), not a new prompt for every principle.
 - Typed semantic predicates and decision contracts when material conditions and outcomes can be specified.
 - Compiled rules when the existing execution and governance contract warrants a formal decision artifact.
 

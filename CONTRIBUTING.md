@@ -88,9 +88,8 @@ If you are not sure whether your integration loads the bootstrap at session star
 
 Skills are not prose — they are code that shapes agent behavior. If you modify skill content:
 
-- Use `superpowers:writing-skills` to develop and test changes
-- Run adversarial pressure testing across multiple sessions
-- Show before/after eval results in your PR
+- Follow the [shared skill publication contract](docs/skill-runtime-architecture.md#maintaining-and-publishing-shared-skills) and include results of affected deterministic checks in your PR.
+- For material workflow changes, report what behavior the evidence actually establishes. Run live or paid pressure testing only when separately authorized; do not present a static check as behavioral evidence.
 - Do not modify carefully-tuned content (Red Flags tables, rationalization lists, "human partner" language) without evidence the change is an improvement
 
 ## Eval harness

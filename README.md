@@ -196,11 +196,13 @@ Restart active Hermes sessions after installation.
 
 ## Frontend Design
 
-Livingware Engineer provides **one discoverable `frontend-design` skill**, derived from upstream **Impeccable 4.9.2** and extended with Livingware's task/IA, cognitive-work, semantic-ownership, provenance and governed-action responsibilities. Impeccable's version-pinned playbooks and executable launcher are retained as internal resources under `skills/impeccable/`, without a second `SKILL.md` or automatic sub-skill activation. When a project already has a `DESIGN.md`, that project document remains the design authority: its visual language, information architecture, component conventions, and stated consistency objectives override generic design taste. A design-system replacement happens only when the task explicitly calls for one.
+Livingware Engineer provides **one discoverable `frontend-design` skill**. It uses the project's existing specification, design-system implementation, native tools and browser or desktop test entrypoint. In Semantier, the Runtime design law and shared Asimov–Hermes implementation are the binding sources; no external design engine or skill is loaded. Other projects retain their own UI authority.
 
 UI design follows one sequence: **JTBD → cognitive-work allocation → IA → project design-system mapping → visual design and implementation → task-path and conformance verification**. The [IA-before-UI contract](docs/ia-before-ui.md) applies across brainstorming, planning, frontend design and reviews. It assigns avoidable remembering, comparison, calculation and recovery to the system while preserving user judgment and authority. For Asimov projects, the [alignment reference](skills/frontend-design/references/asimov-alignment.md) requires inspection of the current workbench template and showcase components; Asimov is not imposed on unrelated projects.
 
 For context, information order, disclosure and recovery, the bundled [IA/UX principles](skills/frontend-design/references/ia-ux-principles.md) and [40 review checks](skills/frontend-design/references/ia-ux-checklist.md) make that contract concrete. Their [source evidence](skills/frontend-design/references/ia-ux-evidence.md) separates Nielsen, Norman, Kirsh, distributed cognition and cognitive offloading from project synthesis and unmeasured benefit hypotheses. Conditional Semantier examples cover workspace orientation, material/basis progression and Inspector/Chat coordination; they neither impose that product on others nor claim its UI has been changed by this release.
+
+Video-production skills are outside the core distribution. A separately installed video plugin remains independent. For skill authoring, use the host's native tools and the [shared publication contract](docs/skill-runtime-architecture.md#maintaining-and-publishing-shared-skills).
 
 ## Research Methodology
 

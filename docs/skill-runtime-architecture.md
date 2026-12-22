@@ -120,6 +120,12 @@ A skill is the user-facing discovery and workflow-entry package. A root `SKILL.m
 
 Reference knowledge remains reference knowledge. Deterministic mechanics remain executable owners. A skill does not become authoritative merely because it mentions them.
 
+### Maintaining and publishing shared skills
+
+Use the host's native authoring and discovery tools, such as Hermes `skill_manage`, for ordinary creation, targeted patches, reference maintenance and lint where available. Use the authoritative repository workflow for repo-owned skills; a local skill write, lint result or background learning suggestion does not publish or authorize a shared change. Do not load a separate skill creator to repeat these mechanics.
+
+Before publishing, verify the discovery trigger against the nearest competing state, preserve one owner per policy and tool, and keep detailed guidance conditional. For repo instructions, keep stable invariants and short pointers in `AGENTS.md`; move procedures only when the new owner actually covers the old behavior and exceptions. Check changed references, static contracts, package contents and native discovery. Use [skill review](../skills/skill-review/SKILL.md) only for a material review; generalized behavioral evaluation is separate, explicitly authorized work, not a publication default.
+
 ## Placement rule
 
 When adding or moving guidance, decide ownership in this order:

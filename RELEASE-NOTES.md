@@ -1,5 +1,12 @@
 # 7.3.1 (2026-12-20)
 
+## 7.4.0 — Smaller core, native frontend design
+
+- Remove the nine HyperFrames skills and `media-use` from core distribution. Separately installed skills are unchanged.
+- Keep one native `frontend-design` entry. Semantier uses the current Asimov design law and shared Hermes implementation; preserve rendered verification without a vendored design launcher or external skill.
+- Retire the discoverable skill-authoring workflow. Use host-native skill tools and preserve shared publication checks in the existing runtime architecture and skill-review owners.
+- Historical integrations: Impeccable 4.9.2 ([d41d9860](https://github.com/pbakaus/impeccable/commit/d41d9860b0094dcb68030657da63461212835aaa)) and HyperFrames ([63f32fef](https://github.com/heygen-com/hyperframes/commit/63f32fefa958f16545c9d62a3920bc9dd9c2d5ae)) were Apache-2.0 bundled assets in prior releases. Their source and notices remain in the [previous snapshot](https://github.com/chris-han/livingware-engineer/tree/38b83791f729e6ebeb70c86b62cbb35588e2b888/skills).
+
 Simple Markdown plans can use written sequencing. Unscoped dependency checks (`validate` and `ready`) report `NOT_APPLICABLE` when no graph is declared. Graph-backed execution and authorization rules remain unchanged.
 
 # 7.2.0 (2026-12-19)

@@ -15,7 +15,7 @@ The goal is not brevity for its own sake. Minimize always-loaded instruction cos
 2. Review descriptions before bodies. Flag broad, overlapping, contradictory, or excessive “pick me” activation language.
 3. Classify each instruction by owner using `../../docs/skill-runtime-architecture.md`: `TOOL/OPERATOR`, `POLICY`, `WORKFLOW`, `ROUTING`, or conditional `REFERENCE`.
 4. Flag deterministic mechanics repeated as prose, dynamic choices frozen into universal sequences, cross-cutting policy duplicated into skills, and references eagerly loaded without current need.
-5. Review project `AGENTS.md` using [the project instruction boundary](../writing-skills/SKILL.md#project-agentsmd-boundary): retain invariants and owner precedence, use task-triggered pointers, and verify owner coverage before removing instructions.
+5. Review project `AGENTS.md` using [the project instruction boundary](../../docs/skill-runtime-architecture.md#maintaining-and-publishing-shared-skills): retain invariants and owner precedence, use task-triggered pointers, and verify owner coverage before removing instructions.
 6. Check neighboring-state boundaries and likely activation collisions.
 7. Audit whole-loop token economics: routing context, selected workflow context, references, tool schemas/payloads, serial turns, repeated evidence, and unnecessary simulation/re-execution.
 8. Check decision and completion boundaries. Preserve real authority/safety limits; remove ceremonial stops.

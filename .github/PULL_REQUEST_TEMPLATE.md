@@ -117,8 +117,7 @@ paste the complete transcript here
 
 ## Rigor
 
-- [ ] If this is a skills change: I used `superpowers:writing-skills` and
-      completed adversarial pressure testing (paste results below)
+- [ ] For skill changes: I followed the shared skill publication contract and report affected static, packaging and discovery checks below. Any separately authorized behavioral evidence is labeled by provenance.
 - [ ] This change was tested adversarially, not just on the happy path
 - [ ] I did not modify carefully-tuned content (Red Flags table,
       rationalizations, "human partner" language) without extensive evals

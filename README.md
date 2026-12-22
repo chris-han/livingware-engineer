@@ -118,6 +118,10 @@ If you are working from a clone of this repository, the same flow is wrapped by:
 
 After an update, start a new Codex thread/session so new skills and plugin content are loaded.
 
+### Codex Cloud
+
+For a reusable environment, follow the [Livingware Marketplace setup](docs/codex-cloud-setup.md): install the approved revision in the environment's preparation step and verify skill discovery in a fresh Cloud task. A local installation does not configure a Cloud task.
+
 ### Cursor
 
 Install the plugin from this repository when using repository/plugin development flows. The manifest at `.cursor-plugin/plugin.json` identifies the plugin as `livingware-engineer`.

@@ -1,6 +1,10 @@
+# 7.4.8
+
+- Use formal systems-engineering language for functional decomposition, requirement allocation, responsibility, interfaces and shared mechanisms; no change to evidence or acceptance obligations.
+
 # 7.4.7
 
-- Center Livingware engineering on Systems Engineering V&V, validated requirements, functional decomposition and mapping (IDEF0/ICOM, bounded MECE responsibility and minimal sufficient mechanisms). Establish complete claim/decision dependency boundaries and falsifiable acceptance criteria in the existing Verification Impact Analysis, planning and final acceptance workflow. Changes to material decision inputs invalidate only affected claims.
+- Center Livingware engineering on Systems Engineering V&V, validated requirements, functional decomposition and mapping (IDEF0/ICOM, complete and consistent responsibility allocation and minimal sufficient mechanisms). Establish complete claim/decision dependency boundaries and falsifiable acceptance criteria in the existing Verification Impact Analysis, planning and final acceptance workflow. Changes to material decision inputs invalidate only affected claims.
 - Define the Visual Rendering Contract: actual component, CSS/cascade, theme/font/asset, state/environment, host and build dependencies together with matched real rendered verification; shared JSX alone is not presentation parity. Preserve accepted product-specific host differences and existing verification ownership.
 - Deterministic source-contract, reference and distribution checks only; no measured agent behavior or product UI qualification is claimed.
 

@@ -96,6 +96,12 @@ Cost cannot compensate for a violation of binding correctness, safety, security,
 
 **Prefer simple effective code.** Use the smallest clear native implementation that satisfies the actual requirement. Avoid speculative abstractions, unnecessary try/catch or try/except blocks, catch-all handlers, redundant defensive checks, and silent fallbacks. Handle credible failure modes once at the appropriate boundary; let unexpected failures surface with useful diagnostics. Preserve required cleanup, transactional rollback, authentication, authorization, data integrity, financial safeguards and other binding invariants. Add defensive machinery only when a concrete contract, reachable failure mode or credible threat requires it; reuse existing controls rather than duplicate them. No separate process or evidence artifact is required for routine simple code.
 
+### Replacement and Retirement Across the SDLC
+
+A replacement is an end-to-end lifecycle change, not a second path plus a future cleanup. At design and planning, identify the superseded product entry points, implementation and active consumers (including indirect callers, integrations and operational assets); name the target, data/lineage and recovery disposition, transition order, accountable owner and observable retirement conditions in the existing design and plan. A valid external or data/recovery dependency may require a temporary transition or the smallest supported retained path; record the concrete dependency and its retirement trigger rather than retaining a general fallback.
+
+During implementation and integration, converge current consumers on the target and revise affected verification and operational contracts at their existing owners. Prove the new path in its intended use, including affected data, access and recovery invariants. Once actual target cutover and absence of required active consumers are established, retire the superseded entry points, implementations, adapters, flags, configurations, obsolete artifacts and mechanism-specific checks. Verify removal of the obsolete references and affected regressions; preserve required data, lineage and recovery custody. A replacement is not complete while unjustified legacy paths remain. Record genuinely necessary remaining dependencies and their owner/trigger explicitly; do not delay independent qualified increments, weaken existing safety gates, invent another approval, or run a broad retirement campaign.
+
 ### Development Database Disposability
 
 Design development and test environments so their database state is either reproducible from the current canonical bootstrap/fixtures or disposable once durable assets and real obligations have independent custody. Stable test configuration is useful; historical test account IDs, passwords, mock balances, transient sessions and fixture history are not continuity requirements by default. A database version/schema/authority change must align affected installers, role/credential provisioning, fixtures, deployment/CI and verification to the new contract. When incompatible disposable accounts or mock business state block work, bootstrap fresh through current authorized owners, not legacy recovery, compatibility code or restored obsolete privileges. Verify the smallest real clean-bootstrap outcome and repeatability; existing usable environments need not be rebuilt for every run.
@@ -127,6 +133,7 @@ Verified delta: <only PARTIAL/UNSATISFIED gaps>
 Scope fence / does not change: <existing owners and boundaries preserved>
 Development/test impact: <incumbent vs smallest sufficient alternative; one-time/recurring effort, environment parity, evidence reuse, reason for added burden>
 Verification/operational delta: <affected checks, fixtures, smoke/UAT/release gates and procedures; retain/adapt/retire/add; update before corresponding implementation>
+Replacement/retirement (if applicable): <superseded path and actual consumer/dependency; target and data/recovery disposition; transition, owner and retirement evidence/trigger>
 Closing evidence: <observable proof for each delta item>
 Disposition: <one value below>
 ```

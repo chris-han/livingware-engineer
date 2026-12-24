@@ -52,6 +52,16 @@ require "$DELTA" 'Only `PARTIAL` and `UNSATISFIED` create delta items' \
   "Architecture Delta policy bounds delta-producing states"
 require "$DELTA" 'Only `PROCEED_WITH_DELTA` permits architecture-changing implementation work' \
   "Architecture Delta policy has a deterministic proceed disposition"
+require "$DELTA" "### Replacement and Retirement Across the SDLC" \
+  "canonical policy owns replacement and retirement throughout the lifecycle"
+require "$DELTA" "absence of required active consumers" \
+  "retirement requires actual consumer evidence"
+require "$BRAINSTORM" "#replacement-and-retirement-across-the-sdlc" \
+  "design specifies retirement before implementation"
+require "$PLANS" "#replacement-and-retirement-across-the-sdlc" \
+  "plan binds ordered cutover and retirement evidence"
+require "$ROOT/skills/executing-plans/SKILL.md" "#replacement-and-retirement-across-the-sdlc" \
+  "execution consumes the same lifecycle contract"
 require "$DELTA" "what must change" \
   "Architecture Delta remains upstream of impact analysis"
 

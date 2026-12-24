@@ -27,6 +27,43 @@ class NativeFrontendSkillTests(unittest.TestCase):
         ):
             self.assertIn(phrase, text)
 
+    def test_claim_boundary_contract_routes_from_planning_to_final_verification(self):
+        via = (ROOT / "docs/verification-impact-analysis-v1.md").read_text(encoding="utf-8")
+        for phrase in (
+            "## Claim boundary and acceptance closure", "complete boundary definition",
+            "observable acceptance predicate", "material transitive dependencies",
+            "explicit exclusions", "negative control", "after the last transformation",
+        ):
+            self.assertIn(phrase, via)
+        laws = (ROOT / "docs/mvl-laws.md").read_text(encoding="utf-8")
+        self.assertIn("## V&V-centered systems engineering", laws)
+        self.assertIn("verify the system against its specified obligations", laws)
+        self.assertIn("validate it against the stakeholder's intended use", laws)
+        self.assertIn("MECE is a bounded decomposition check", laws)
+        self.assertIn("IDEF0/ICOM", laws)
+        self.assertIn("Elegant system design", laws)
+        self.assertIn("Model-based systems engineering (MBSE)", laws)
+        self.assertIn("SysML v2", laws)
+        self.assertIn("alternative ranking", via)
+        self.assertIn("bidirectional traceability", via)
+        anchor = "verification-impact-analysis-v1.md#claim-boundary-and-acceptance-closure"
+        self.assertIn(anchor, (SKILLS / "requirements-clarification/references/requirements-workflow.md").read_text(encoding="utf-8"))
+        for skill in ("writing-plans", "verification-before-completion", "frontend-design"):
+            self.assertIn(anchor, (SKILLS / skill / "SKILL.md").read_text(encoding="utf-8"))
+
+    def test_visual_rendering_contract_covers_reachable_inputs_and_real_output(self):
+        text = FRONTEND.read_text(encoding="utf-8")
+        for phrase in (
+            "Visual Rendering Contract", "entrypoints and component/DOM composition",
+            "authored and generated styles", "import order and cascade",
+            "theme and token resolution", "actual glyph fonts", "asset identities",
+            "locale, viewport, DPI/zoom", "representative states and feature flags",
+            "browser/engine and host adapters", "bundling and packaged assets",
+            "computed styles and geometry", "interaction and accessibility",
+            "explicitly accepted host differences", "source reuse is not rendered parity",
+        ):
+            self.assertIn(phrase, text)
+
     def test_local_markdown_links_resolve(self):
         for link in re.findall(r"\]\(([^)]+)\)", FRONTEND.read_text(encoding="utf-8")):
             if link.startswith(("https:", "http:", "#")):

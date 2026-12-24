@@ -1,3 +1,9 @@
+# 7.4.7
+
+- Center Livingware engineering on Systems Engineering V&V, validated requirements, functional decomposition and mapping (IDEF0/ICOM, bounded MECE responsibility and minimal sufficient mechanisms). Establish complete claim/decision dependency boundaries and falsifiable acceptance criteria in the existing Verification Impact Analysis, planning and final acceptance workflow. Changes to material decision inputs invalidate only affected claims.
+- Define the Visual Rendering Contract: actual component, CSS/cascade, theme/font/asset, state/environment, host and build dependencies together with matched real rendered verification; shared JSX alone is not presentation parity. Preserve accepted product-specific host differences and existing verification ownership.
+- Deterministic source-contract, reference and distribution checks only; no measured agent behavior or product UI qualification is claimed.
+
 # 7.4.3
 
 - Define delivered development as accepted canonical integration and authorized remote synchronization, not a local or feature-branch checkpoint. Make integrate/synchronize/retire a final plan task owned by the accountable executor.

@@ -1,3 +1,8 @@
+# 7.4.9
+
+- For recurring execution limits, distinguish binding constraints, evidenced capability/resource conditions and revisable implementation choices. Reopen the owning decision and affected dependencies when local attempts lack material progress, with scoped evidence for empirical thresholds and unchanged higher-level boundaries.
+- Require safe retries to seek distinguishing evidence or eliminate a live hypothesis, not repeat a failed approach or create another approval gate. Focused deterministic contract and distribution verification; no measured agent productivity or causal-efficiency claim.
+
 # 7.4.8
 
 - Use formal systems-engineering language for functional decomposition, requirement allocation, responsibility, interfaces and shared mechanisms; no change to evidence or acceptance obligations.

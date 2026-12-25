@@ -98,10 +98,39 @@ def test_resumable_execution_economy_contract():
  assert "Do not introduce a mandatory receipt" in economy
 
 
+def test_evidence_earning_retry_and_decision_boundary_recovery():
+ executing = t("skills/executing-plans/SKILL.md")
+ recovery = executing.split("**Decision-boundary recovery:**", 1)
+ assert len(recovery) == 2, "recurring blockers must trigger parent decision reassessment"
+ rule = recovery[1].split("\n\n", 1)[0]
+ for invariant in (
+  "source, applicable scope and change authority",
+  "binding user, system, legal, safety and authorization constraints",
+  "observed capability and resource conditions",
+  "engineering estimates, selected methods and assumptions",
+  "Calibrate empirical thresholds with scoped evidence",
+  "without weakening protected limits or acceptance",
+  "owning parent plan or earlier decision",
+  "reopen alternative paths",
+  "unjustified self-imposed limits",
+  "unchanged higher-level boundaries",
+  "affected dependency edges and evidence",
+  "No new tracker, approval or retry-count gate",
+ ):
+  assert invariant in rule, invariant
+ debugging = t("skills/systematic-debugging/SKILL.md")
+ assert "actual effect and authorization contract" in debugging
+ assert "new distinguishing evidence or eliminate a credible hypothesis" in debugging
+ assert "do not repeat the unchanged probe" in debugging
+ assert "executing-plans/SKILL.md#goal-preserving-recovery--stop-has-the-burden-of-proof" in debugging
+ assert "Uncertain effects" in debugging
+
+
 if __name__ == '__main__':
     test_contract()
     test_plan_integration_authority_contract()
     test_plan_completion_requires_retirement_evidence()
     test_single_executor_source_contract()
     test_resumable_execution_economy_contract()
+    test_evidence_earning_retry_and_decision_boundary_recovery()
     print('Continuous execution, single execution and plan integration contract: PASS')

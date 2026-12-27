@@ -55,7 +55,7 @@ For material AI-context changes, bind the actual effective-request baseline, mat
 
 ### Preconditions, risky transitions and cost
 
-A genuinely new dependency must be named/pinned and its minimum real behavior proven before consumer code relies on it; do not build a fake in-repo replacement. For cross-owner/high-risk, asynchronous, native-lifecycle, tenant/identity, or irreversible changes, do one bounded [pre-execution failure review](references/pre-execution-failure-review.md); skip for routine local edits. Autonomous tests, reversible decisions and ordinary repair are not user-approval gates.
+A genuinely new dependency must be named/pinned and its minimum real behavior proven before consumer code relies on it; do not build a fake in-repo replacement. For material external dependency prerequisites, schedule the independently executable checks first under [foundational external dependency qualification](../../docs/verification-impact-analysis-v1.md#qualify-foundational-external-dependencies-first), in parallel with internal work rather than after application builds; bind only the affected claims to their results. For cross-owner/high-risk, asynchronous, native-lifecycle, tenant/identity, or irreversible changes, do one bounded [pre-execution failure review](references/pre-execution-failure-review.md); skip for routine local edits. Autonomous tests, reversible decisions and ordinary repair are not user-approval gates.
 
 ## Plan output and handoff
 

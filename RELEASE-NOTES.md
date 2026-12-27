@@ -1,3 +1,9 @@
+# 7.4.10
+
+- Qualify material foundational external interfaces and prerequisites independently at the earliest reliable opportunity, in parallel with internal work. Use actual authorized boundary evidence, retain dependent UNKNOWN/failed conditions and final real integration acceptance; no added authorization or gate.
+- Preserve cognitive invariance across ordinary context and state transitions; change cues when real information changes, preserve learned semantic/action paths, and justify necessary structural changes. Separate actual task-path verification from evidence of human cognitive benefit.
+- Focused deterministic source, routing and distribution checks; no live behavioral evaluation or measured productivity/usability claim.
+
 # 7.4.9
 
 - For recurring execution limits, distinguish binding constraints, evidenced capability/resource conditions and revisable implementation choices. Reopen the owning decision and affected dependencies when local attempts lack material progress, with scoped evidence for empirical thresholds and unchanged higher-level boundaries.

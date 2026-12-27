@@ -66,12 +66,33 @@ def test_via_keeps_test_scope_separate_from_mvl_value_evaluation():
         assert required in text, required
 
 
+
+def test_external_dependency_qualification_precedes_consumers():
+    via = VIA.read_text(encoding="utf-8")
+    heading = "### Qualify foundational external dependencies first"
+    assert heading in via
+    rule = via.split(heading, 1)[1].split("\n## ", 1)[0]
+    for required in (
+        "existing or new", "earliest dependency-ready work", "in parallel",
+        "without waiting for in-house components", "configuration",
+        "identity", "permissions", "network and egress", "smallest real operation",
+        "positive", "negative control", "read-only or disposable",
+        "external writes or spend", "does not prove an unexecuted operation", "UNKNOWN", "dependent claims",
+        "stubs", "final assembled real E2E",
+    ):
+        assert required in rule, required
+    anchor = "#qualify-foundational-external-dependencies-first"
+    for skill in ("writing-plans", "executing-plans"):
+        assert anchor in (ROOT / "skills" / skill / "SKILL.md").read_text(encoding="utf-8"), skill
+
+
 def _run_without_pytest() -> int:
     tests = [test_combined_ia_via_contract_is_explicit,
              test_plan_orders_ia_and_focused_implementation_before_goal_e2e,
              test_plan_header_requires_both_reviews,
              test_ia_gate_is_structural_not_default_human_approval,
-             test_via_keeps_test_scope_separate_from_mvl_value_evaluation]
+             test_via_keeps_test_scope_separate_from_mvl_value_evaluation,
+             test_external_dependency_qualification_precedes_consumers]
     failures = 0
     for test in tests:
         try:

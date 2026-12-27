@@ -65,6 +65,27 @@ class NativeFrontendSkillTests(unittest.TestCase):
         ):
             self.assertIn(phrase, text)
 
+
+    def test_cognitive_invariance_routes_verification_and_validation(self):
+        ia = (ROOT / "docs/ia-before-ui.md").read_text(encoding="utf-8")
+        heading = "### Preserve cognitive invariance across context and state"
+        self.assertIn(heading, ia)
+        rule = ia.split(heading, 1)[1].split("\n## ", 1)[0]
+        for required in (
+            "semantic role and meaning", "recognition, understanding and analysis",
+            "relative location and hierarchy", "keyboard, focus and action path",
+            "content, permissions, risks or task state",
+            "necessary safety, accessibility and correctness changes",
+            "relearning cost", "Verification:", "Validation:",
+            "matched tasks, content and context", "paired", "counterbalanced",
+            "accuracy", "time", "search", "misclicks", "relearning", "mental effort",
+            "not evidence of human benefit", "no new blanket human approval gate",
+        ):
+            self.assertIn(required.lower(), rule.lower())
+        self.assertIn("#preserve-cognitive-invariance-across-context-and-state",
+                      FRONTEND.read_text(encoding="utf-8"))
+
+
     def test_local_markdown_links_resolve(self):
         for link in re.findall(r"\]\(([^)]+)\)", FRONTEND.read_text(encoding="utf-8")):
             if link.startswith(("https:", "http:", "#")):

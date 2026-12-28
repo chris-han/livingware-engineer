@@ -86,6 +86,38 @@ class NativeFrontendSkillTests(unittest.TestCase):
                       FRONTEND.read_text(encoding="utf-8"))
 
 
+    def test_material_design_decisions_preserve_semantics_and_verification(self):
+        text = FRONTEND.read_text(encoding="utf-8")
+        rule = text.split("### Material unspecified design decisions", 1)[1].split("\n## ", 1)[0]
+        for phrase in (
+            "unspecified taste or design decision with material impact",
+            "compare viable alternatives at the decision point",
+            "canonical Asimov design principles and existing primitive",
+            "correct it before continuing",
+            "do not delay normal reversible work",
+            "eligibility, possibility, permission, and evidence",
+            "must not be turned into execution, guaranteed outcome or authority",
+            "only consequential, genuinely unspecified decisions",
+            "what you actually checked",
+            "Omit decisions already dictated by an explicit rule",
+            "do not invent verification evidence",
+            "no separate decision ledger, new approval gate or routine design report",
+            "not a replacement for actual rendered and interaction V&V",
+        ):
+            self.assertIn(phrase, rule)
+
+    def test_affected_render_check_detects_unintended_output(self):
+        text = FRONTEND.read_text(encoding="utf-8")
+        verification = text.split("## Verify the result", 1)[1]
+        for phrase in (
+            "In the same affected rendered check",
+            "unintended visible output at artifact or templating boundaries",
+            "literal escapes, code-fence markers, or debug copy",
+            "correct it at the originating boundary",
+            "DOM or geometry pass alone is not evidence of visual output cleanliness",
+        ):
+            self.assertIn(phrase, verification)
+
     def test_local_markdown_links_resolve(self):
         for link in re.findall(r"\]\(([^)]+)\)", FRONTEND.read_text(encoding="utf-8")):
             if link.startswith(("https:", "http:", "#")):

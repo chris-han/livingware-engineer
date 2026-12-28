@@ -1,3 +1,8 @@
+# 7.4.11
+
+- Make materially consequential unspecified Asimov design choices observable at their decision point; compare viable alternatives, repair canonical conflicts, preserve eligibility and authority semantics, and report only actual checks. No separate ledger or approval gate; real rendered and interaction V&V remains required.
+- Two independent bounded A/B comparisons found two source-level deviations in the baseline and none with the original prompt, with zero decorative deviations in both. One stronger self-check variant misstated eligibility; the corrected scoped wording preserved the task facts in one further generation. Subsequent independent rendered and interaction checks of the frozen static fixtures verified the scoped A/B behavior, including a baseline popup overflow and an intrinsic-sizing negative control. A further generation retained its corrected eligibility semantics but emitted visible literal escape text; a minimal diagnostic isolated that defect without changing the original result. Inspect affected rendered output for unintended artifact or templating text as part of the existing verification. No general efficacy, product acceptance, or user-benefit conclusion.
+
 # 7.4.10
 
 - Qualify material foundational external interfaces and prerequisites independently at the earliest reliable opportunity, in parallel with internal work. Use actual authorized boundary evidence, retain dependent UNKNOWN/failed conditions and final real integration acceptance; no added authorization or gate.

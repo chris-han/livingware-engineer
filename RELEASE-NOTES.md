@@ -1,3 +1,9 @@
+# 7.4.13
+
+- Add a tool-neutral Native Desktop UAT adapter reference within the existing UI verification workflow. Cua Driver, Skydive, or another project-qualified implementation can support the actual required native journey; no mandatory tool dependency or duplicate test lane.
+- Bind adapter/application/installation identity, target window and operating mode; protect foreground focus, user interruption and safe resumption, validate actual effects and persistence, and retain evidence for missing capability or denied scope. Distinguish fixture-level adapter qualification from actual native product UAT. Background input is required only for a binding user-journey claim.
+- Scope cleanup to owned test resources, preserve uncertain effects, and use existing plan/runner evidence. This release establishes the workflow contract; actual adapter comparison or behavioral benefit must be evaluated separately on the intended platform.
+
 # 7.4.12
 
 - Use contract-first integration for independently authorized parallel work: confirm the observable provider/consumer agreement, bind the accepted source/version, separate component, composition and intended-use evidence, and preserve real authority and required target acceptance.

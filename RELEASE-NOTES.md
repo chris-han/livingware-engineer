@@ -1,3 +1,12 @@
+# 7.4.12
+
+- Use contract-first integration for independently authorized parallel work: confirm the observable provider/consumer agreement, bind the accepted source/version, separate component, composition and intended-use evidence, and preserve real authority and required target acceptance.
+- Make functional decomposition and requirement derivation explicit: preserve source needs and revision identity, check recursive parent/child coverage and shared constraints, distinguish allocation and modeled satisfaction from actual verification evidence.
+- Reconcile concurrent requirements with actual Git base/candidate/target revisions and semantic deltas. The optional, read-only standard-library Git preflight detects changed consumed sources and concurrent file identities without imposing a new registry. Ten real disposable Git tests passed twice, including clean textual merge counterexamples and rejected stale push; no semantic or behavior-efficacy claim follows from identity checks.
+- Check material resource/timing/common-mode dependencies and degraded/recovery scenarios; verify test apparatus determinism, executed assertions and missing evidence. Retain applicable existing tests and authority, avoid unqualified full suite reruns, fixed procedure count and redundant ceremonies.
+- Remove the inherited mandatory branch-completion option menu and unjustified global stop, retain the actual unresolved-authority question, safe cleanup, destructive confirmation, and normal canonical integration/remote readback.
+- Source, version consistency and deterministic operator validation are distinct from live behavioral evaluation. No measured general productivity/agent compliance claim.
+
 # 7.4.11
 
 - Make materially consequential unspecified Asimov design choices observable at their decision point; compare viable alternatives, repair canonical conflicts, preserve eligibility and authority semantics, and report only actual checks. No separate ledger or approval gate; real rendered and interaction V&V remains required.

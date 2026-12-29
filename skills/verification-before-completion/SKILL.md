@@ -33,7 +33,7 @@ For a new or materially changed user-facing journey, confirm the recorded [early
 
 ## Plan completion gate
 
-Confirm required conditions from existing results and gaps, not a newly rebuilt matrix or one file per requirement. Apply [Plan integration and retirement](../finishing-a-development-branch/references/plan-integration-and-retirement.md), including merged-result verification, authorized remote reachability, and worktree removal and execution-branch retirement where required. Plan disposition and outer-goal completion remain distinct; a negative outcome does not establish the goal.
+Confirm required conditions from existing results and gaps, not a newly rebuilt matrix or one file per requirement. Apply [Plan integration and retirement](../finishing-a-development-branch/references/plan-integration-and-retirement.md), including merged-result verification, authorized remote reachability, and worktree removal and execution-branch retirement where required. Plan disposition and outer-goal completion remain distinct; a negative outcome does not establish the goal. Apply [Worktree lifecycle](../using-git-worktrees/references/worktree-lifecycle.md) to verify exact checkpoint survival and real retirement/readback, including child leases and non-success terminal exits. A helper eligibility result is not completion.
 
 Report only the scoped verdict, gaps and existing result reference. Sufficient evidence ends verification; failures return to repair, not an endless audit. Preserve required financial/security/replay records and explicit user requirements. Stop for human input only under the User Intervention Necessity Test.
 

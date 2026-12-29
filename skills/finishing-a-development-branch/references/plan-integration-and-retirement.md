@@ -70,6 +70,8 @@ When an owned execution worktree's isolation purpose ends, retire it and its wor
 
 ## Auxiliary workspace retirement
 
+Use [Worktree lifecycle](../../using-git-worktrees/references/worktree-lifecycle.md) for task/group/child lease identity, non-success terminal exits and crash reconciliation. Native removal occurs only after checkpoint, live-consumer and ignored-evidence checks; branch disposition follows actual removal readback.
+
 A temporary verification, integration, build or reproduction worktree has its
 own end condition, even when the parent plan and its primary worktree remain
 active. The workflow that creates it owns its disposition unless ownership is

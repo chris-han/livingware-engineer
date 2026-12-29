@@ -35,6 +35,8 @@ worktree_state: ACTIVE
 
 The authoritative plan is the lifecycle ledger. Do not create a second worktree-tracking document merely to remember path/branch state.
 
+For task ownership, grouped child/submodule leases, terminal outcomes and crash reconciliation, apply [Worktree lifecycle](references/worktree-lifecycle.md). Its optional stateless decision helper never grants cleanup authority. Do not infer ownership from placement, age or a clean checkout.
+
 ### Entry invariants
 
 Before substantive work in a linked worktree:

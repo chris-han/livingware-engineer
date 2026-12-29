@@ -1,3 +1,9 @@
+# 7.4.14
+
+- Bind isolated execution worktrees to the existing accountable task/owner, integration group and child leases with exact repository/path/pins; checkpoint recoverable source and ignored evidence on terminal success, abort, cancellation, failure and handoff.
+- Add a stateless, tool-neutral lifecycle decision helper to support fail-closed retirement and crash reconciliation. Ordinary native removal and readback precede any safe branch disposition; no force, age-based cleanup or duplicate tracker. Integrate the existing worktree, finishing, execution and verification flows.
+- Worktrunk remains optional and unqualified until actual isolated Windows/Linux equivalence tests; no new dependency or behavioral efficacy claim.
+
 # 7.4.13
 
 - Add a tool-neutral Native Desktop UAT adapter reference within the existing UI verification workflow. Cua Driver, Skydive, or another project-qualified implementation can support the actual required native journey; no mandatory tool dependency or duplicate test lane.

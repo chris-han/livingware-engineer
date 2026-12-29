@@ -53,6 +53,8 @@ When the repository requires execution metadata, bind the active execution metho
 
 ## Worktree execution tracking
 
+For separately authorized parallel/child work bind the actual task owner, group, canonical worktree and recursive pins through [Worktree lifecycle](../../using-git-worktrees/references/worktree-lifecycle.md), then retire at the exact terminal task/lease outcome, not merely outer plan completion. No autonomous dispatch or extra tracker.
+
 When execution runs in an isolated worktree, the worktree lifecycle binding is part of the plan contract, not incidental environment state.
 
 Before the first substantive edit and again before every hard execution gate, verify:

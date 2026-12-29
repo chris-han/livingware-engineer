@@ -62,7 +62,9 @@ Verify that the current worktree path and branch match the plan. If they do not,
 
 For plan execution, use the default integration-and-retirement path in [Plan integration and retirement](references/plan-integration-and-retirement.md). Apply user/repository integration requirements and proceed through canonical merge, verification, authorized remote synchronization and cleanup without a menu. A plan-authored restriction is binding only when its actual user/repository source is recorded. For other work, honor the delegated action; Step 4 resolves only genuinely missing integration authority.
 
-Before merge/PR/discard actions, ensure every load-bearing artifact is committed. A clean working tree is required for merge/retirement; uncommitted evidence is not recoverable closure.
+Apply [Worktree lifecycle](../using-git-worktrees/references/worktree-lifecycle.md) to every task terminal outcome (including abort, cancel, failure or handoff) and crash reconciliation. Retire only after exact owner, checkpoint, live-consumer, lock, ignored evidence and child-lease checks.
+
+Before merge/PR/discard actions, ensure every load-bearing artifact is committed or preserved in its existing authorized durable evidence owner with verified readback. A clean working tree is required for merge/retirement; unpreserved evidence is not recoverable closure.
 
 If `execution_commit` exists, treat it as the minimum frozen snapshot that must survive integration. Later commits may add fixes or metadata, but closure must prove that the frozen snapshot is an ancestor of the integrated target.
 
@@ -171,7 +173,9 @@ or release is a separate action. Use the [shared closure contract](references/pl
 
 Once the merged result, local and applicable remote reachability proof,
 parent/submodule closure and plan reconciliation are green: clean up the
-owned worktree (Step 6), then delete the branch:
+owned worktree (Step 6). Only after exact absence readback, verified integration,
+explicit branch retention policy allowing deletion, and no other checkout or
+consumer of the owned ref, may you delete that branch:
 
 ```bash
 git branch -d <feature-branch>
@@ -202,10 +206,9 @@ This path exists only as a response to an explicit request to throw the
 work away. Confirm first:
 
 ```
-This will permanently delete:
-- Branch <name>
-- All commits: <commit-list>
-- Worktree at <path>
+This will abandon the work without integrating it:
+- Branch <name> and commits <commit-list> will be preserved if unmerged
+- Worktree at <path> will be removed only after safe checkpoint and owner preflight
 
 Type 'discard' to confirm.
 ```
@@ -217,22 +220,18 @@ MAIN_ROOT=$(git -C "$(git rev-parse --git-common-dir)/.." rev-parse --show-tople
 cd "$MAIN_ROOT"
 ```
 
-Then clean up the worktree (Step 6) and force-delete the branch:
-
-```bash
-git branch -D <feature-branch>
-```
+Then apply Step 6 and preserve the branch/ref if unmerged. Ordinary `git branch -d` is eligible only after verified integration and no other checkout/consumer. Routine retirement never force-deletes a branch.
 
 ## Step 6: Cleanup Workspace
 
-For auxiliary workspaces, use the separate retirement path above. Retire an owned branch workspace only after required integration or explicitly confirmed discard; a pending PR/preserved branch retains its workspace while still needed. Worktree removal must run from outside the worktree; use the exact captured `GIT_DIR`/`GIT_COMMON`/`WORKTREE_PATH` values.
+For auxiliary workspaces, use the separate retirement path above. Retire an owned branch workspace only after required integration or a proved terminal checkpoint and authorized nonintegration disposition; a pending PR/preserved branch retains its workspace while still needed. Worktree removal must run from outside the worktree; use the exact captured `GIT_DIR`/`GIT_COMMON`/`WORKTREE_PATH` values.
 
 **If `GIT_DIR == GIT_COMMON`:** Normal repo, no worktree to clean up. Done.
 
 Clean up only when this session/workflow actually created the exact worktree, or
 your human partner explicitly authorized cleanup of that exact path. Directory
 placement under `.worktrees/` or `worktrees/` is not ownership evidence. Confirm
-the captured path still names the registered worktree before removal. When using
+the captured path still names the registered worktree and all [terminal preflight facts](../using-git-worktrees/references/worktree-lifecycle.md#preflight--remove--verify) before removal, including ignored evidence and live leases. When using
 codebase-memory, capture its exact root/project mapping now for the index-cleanup
 subsection below:
 
@@ -246,7 +245,7 @@ preserve the worktree and report its path. If the host environment owns it, use 
 workspace-exit tool when available; do not infer permission to delete it.
 
 **If removal is refused** (`contains modified or untracked files`): the
-worktree may hold unique files — inspect and preserve them. Never `--force` on your own initiative. Resolve known owned disposable or safely preservable outputs under existing authority; if a unique or ambiguously owned artifact needs a nondelegable disposition, show what is at stake and ask:
+worktree may hold unique files — inspect and preserve them. Never `--force` on your own initiative or as a routine retirement operation. Resolve known owned disposable or safely preservable outputs under existing authority; if a unique or ambiguously owned artifact needs a nondelegable disposition, show what is at stake and ask:
 
 ```bash
 git -C "$WORKTREE_PATH" status --porcelain -uall
@@ -258,8 +257,8 @@ Worktree removal refused — these files were never committed:
 <file list>
 
 1. Commit them to <branch> before cleanup
-2. Move them into <main repo root>
-3. Delete them (unrecoverable)
+2. Preserve at the authorized durable evidence location with verified readback
+3. Dispose of the explicitly identified owned disposable files only if separately authorized
 
 Which?
 ```
@@ -277,7 +276,7 @@ test ! -d "$WORKTREE_PATH"
 
 - the removed path is no longer registered as a worktree;
 - the removed path no longer exists as an active checkout;
-- the feature branch has no unmerged load-bearing commits relative to the intended integration target, unless it was intentionally preserved for PR review;
+- the feature branch has no unmerged load-bearing commits relative to the intended integration target, or the unmerged checkpoint and required evidence remain durably reachable in an explicitly retained ref;
 - any required parent/submodule pointer update is integrated;
 - the authoritative plan's worktree state is reconciled on the surviving integration branch when that plan owns the lifecycle metadata.
 
@@ -305,7 +304,7 @@ Never delete main's index, an index shared with another checkout, or an ambiguou
 | 1. Merge locally (explicit local-only) | yes | - | - | yes, if safe |
 | 2. Create PR | - | yes | yes | - |
 | 3. Keep as-is | - | - | yes | - |
-| Discard (explicit request only) | - | - | - | yes (force) |
+| Discard (explicit request only) | - | - | - | preserve unmerged; normal delete only when safe |
 
 ## Common Rationalizations
 
@@ -315,10 +314,10 @@ Never delete main's index, an index shared with another checkout, or an ambiguou
 | "The plan says preserve, so I can finish here" | Agent-authored text cannot create an exception. Apply the default plan closure or cite the actual user/repository instruction. |
 | "They obviously want it merged" | Apply the authorized canonical integration and remote synchronization contract. Do not invent either push authority or an approval checkpoint. |
 | "They seem done with this feature — I'll offer to discard it" | Discard happens only under the explicit destructive-action confirmation; it is not a routine integration alternative. |
-| "'Yeah, get rid of it' counts as confirmation" | Only the typed word `discard` authorizes deletion. |
+| "'Yeah, get rid of it' counts as confirmation" | Only the typed word `discard` authorizes explicit abandonment; unique work is checkpointed and routine retirement does not force deletion. |
 | "The PR is up, so the worktree is clutter now" | PR feedback gets fixed in that worktree. It stays until the work lands. |
 | "This worktree is under `.worktrees/`, so we own it" | Directory names do not establish creation ownership. Preserve it unless this workflow created it or your human partner authorized cleanup of the exact path. |
-| "Removal refused — `--force` is just finishing the cleanup" | The refusal means files exist only in that worktree. `--force` destroys them permanently. Show your human partner and ask. |
+| "Removal refused — `--force` is just finishing the cleanup" | The refusal means files exist only in that worktree. `--force` can destroy them permanently. Preserve them and resolve the specific ownership/evidence problem; never force removal. |
 | "The merged-result failure is probably flaky" | A failing merged result stops that affected delivery. Branch and worktree stay put while you investigate; independent authorized work can continue. |
 | "The base branch is obviously main" | Confirm the fork point or ask. Merging into the wrong base is expensive to undo. |
 | "The push was rejected — force-push will fix it" | A rejected push means the remote moved. Investigate; force-push only on your human partner's explicit request. |

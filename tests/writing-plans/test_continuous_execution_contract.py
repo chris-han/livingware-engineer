@@ -50,7 +50,17 @@ def test_plan_integration_authority_contract():
 def test_plan_completion_requires_retirement_evidence():
  finish=t("skills/finishing-a-development-branch/SKILL.md")
  assert "For plan execution, use the default integration-and-retirement path" in finish
- assert "Only non-plan work without a delegated integration action uses the menu below" in finish
+ for invariant in (
+  "For non-plan work, use the same authority test",
+  "If the user/repository has settled the action and target, proceed within scope",
+  "otherwise ask only the unresolved integration decision",
+  "or impose a fixed menu",
+  "Explicit destructive discard retains its separate confirmation",
+  "Type 'discard' to confirm.",
+ ):
+  assert invariant in finish, invariant
+ assert "Present the menu exactly as written" not in finish
+ assert "Never `--force` on your own initiative" in finish
  verify=t("skills/verification-before-completion/SKILL.md")
  assert "merged-result verification" in verify
  assert "authorized remote reachability" in verify

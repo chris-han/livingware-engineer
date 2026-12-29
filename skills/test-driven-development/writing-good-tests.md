@@ -103,6 +103,10 @@ BEFORE adding a mock or test helper:
     Unmock it or delete the assertion.
 ```
 
+### Deterministic execution and fixture independence
+
+When an affected check can be falsified by asynchrony, wall-clock boundaries, resource reuse or test ordering, control that variable explicitly: await meaningful observable transitions (with a bounded deadline), inject/freeze a clock or reproducible seed where it is not itself the subject of the claim, and isolate/clean fixture state. Use actual target clocks and workloads for claims about real elapsed performance. Establish boundary cases on both sides and at the limit where relevant; bind acceptance units and uncertainty to the source contract. Check that async assertions run and are awaited, that required tests were discovered/executed rather than silently skipped/focused/conditional, and that retries did not hide the initial failure. When order dependence or flaky execution is a credible risk, a bounded independent/reordered replay is useful evidence; retain the first failure and fix the test apparatus or product cause based on evidence. Avoid unconditional burn-in, arbitrary timing/length ceilings, and duplicate test suites. A skip or non-executed assertion is not coverage; an explicitly inapplicable check is not a failure.
+
 ## Principle 3: Prove the Architecture Exists
 
 A passing unit suite can still describe a system that does not exist in production. For architectural work, test doubles must not replace the very components the design claims to connect.

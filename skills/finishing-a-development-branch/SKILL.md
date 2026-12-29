@@ -42,13 +42,7 @@ or explicit user authorization. Record `created by this workflow`, `cleanup
 authorized for this exact path`, or `unknown`; never derive it from the directory
 name.
 
-For non-plan work this determines which menu to show. Plan execution follows the default closure path below. In both cases it determines cleanup ownership:
-
-| State | Menu | Cleanup |
-|-------|------|---------|
-| `GIT_DIR == GIT_COMMON` (normal repo) | Standard 3 options | No worktree to clean up |
-| `GIT_DIR != GIT_COMMON`, named branch | Standard 3 options | Creation-ownership or explicit authorization (see Step 6) |
-| `GIT_DIR != GIT_COMMON`, detached HEAD | Reduced 2 options for branch integration (no merge) | Creation-ownership or explicit authorization; use the auxiliary path when applicable |
+This determines applicable integration and cleanup paths, not a required user-facing menu. A normal repository has no separate worktree to retire. A named or detached worktree requires creation ownership or explicit cleanup authorization (Step 6); detached auxiliary work uses the auxiliary retirement path.
 
 ## Worktree closure preflight
 
@@ -66,7 +60,7 @@ worktree_state
 
 Verify that the current worktree path and branch match the plan. If they do not, stop the branch-completion workflow and repair the binding; do not merge a different branch merely because it contains similar changes.
 
-For plan execution, use the default integration-and-retirement path in [Plan integration and retirement](references/plan-integration-and-retirement.md). Apply user/repository integration requirements and proceed through canonical merge, verification, authorized remote synchronization and cleanup without a menu. A plan-authored restriction is binding only when its actual user/repository source is recorded. For non-plan work, honor an already delegated action; otherwise use Step 4.
+For plan execution, use the default integration-and-retirement path in [Plan integration and retirement](references/plan-integration-and-retirement.md). Apply user/repository integration requirements and proceed through canonical merge, verification, authorized remote synchronization and cleanup without a menu. A plan-authored restriction is binding only when its actual user/repository source is recorded. For other work, honor the delegated action; Step 4 resolves only genuinely missing integration authority.
 
 Before merge/PR/discard actions, ensure every load-bearing artifact is committed. A clean working tree is required for merge/retirement; uncommitted evidence is not recoverable closure.
 
@@ -75,45 +69,13 @@ If `execution_commit` exists, treat it as the minimum frozen snapshot that must 
 
 ## Step 3: Determine Base Branch
 
-The base branch is whatever this work forked from — usually named in the
-plan, the conversation, or the branch's upstream. If it is not already
-known, ask: "This branch split from <your best guess> - is that correct?"
-Confirm before merging: merging into the wrong base is expensive to undo.
+Determine the authorized integration target from the plan, repository policy, explicit conversation direction and actual Git ancestry/upstream; a fork point alone is not release authority. Resolve an ambiguous target from these sources first. Ask only if multiple materially different authorized destinations remain and no safe delegated choice exists. Never silently merge into an assumed base.
 
 ## Step 4: Honor the Integration Decision
 
 For plan execution, proceed with the default canonical integration, authorized remote synchronization and retirement action, or the narrower action explicitly required by the user/repository. Do not stop at branch preservation merely because an agent wrote it into the plan.
 
-Only non-plan work without a delegated integration action uses the menu below. If the user already selected an action/target, execute it within repository policy without asking again.
-
-**Normal repo and named-branch worktree — present exactly these 3 options:**
-
-```
-Implementation complete. What would you like to do?
-
-1. Merge back to <base-branch> locally
-2. Push and create a Pull Request
-3. Keep the branch as-is (I'll handle it later)
-
-Which option?
-```
-
-**Detached HEAD — for branch integration, present exactly these 2 options:**
-
-```
-Implementation complete. You're on a detached HEAD (externally managed workspace).
-
-1. Push as new branch and create a Pull Request
-2. Keep as-is (I'll handle it later)
-
-Which option?
-```
-
-Present the menu exactly as written — concise, with every option coming
-from the list above. Discarding the work happens only in response to your
-human partner explicitly asking for it (see "If your human partner asks to
-discard the work" below). Wait for their answer; the integration decision
-is theirs.
+For non-plan work, use the same authority test. If the user/repository has settled the action and target, proceed within scope; otherwise ask only the unresolved integration decision using applicable options: canonical/local integration, PR, or preserve pending genuine authority. A detached HEAD may need a named branch before the supported PR path. Do not present an inapplicable option, offer discard speculatively, or impose a fixed menu. Explicit destructive discard retains its separate confirmation below.
 
 ## Step 5: Execute Choice
 
@@ -126,7 +88,9 @@ cd "$MAIN_ROOT"
 
 # Merge first — verify success before removing anything
 git checkout <base-branch>
-git pull
+# Inspect the already authorized, clean integration checkout; fetch the known
+# target remote, reconcile its actual upstream/divergence without overwriting
+# user work, then integrate the intended branch under repository policy.
 git merge <feature-branch>
 
 # Verify the merged state under verification-before-completion.
@@ -261,11 +225,7 @@ git branch -D <feature-branch>
 
 ## Step 6: Cleanup Workspace
 
-For auxiliary workspaces, the separate retirement path above owns the exit trigger, including owned detached checkouts. **In the branch-integration menu, cleanup runs for Option 1 and confirmed discards.** Options 2 and 3 always
-preserve the worktree. Both callers have already changed directory to the
-main repo root — worktree removal must run from outside the worktree —
-and use the `GIT_DIR`/`GIT_COMMON`/`WORKTREE_PATH` values captured in
-Step 2, from before that directory change.
+For auxiliary workspaces, use the separate retirement path above. Retire an owned branch workspace only after required integration or explicitly confirmed discard; a pending PR/preserved branch retains its workspace while still needed. Worktree removal must run from outside the worktree; use the exact captured `GIT_DIR`/`GIT_COMMON`/`WORKTREE_PATH` values.
 
 **If `GIT_DIR == GIT_COMMON`:** Normal repo, no worktree to clean up. Done.
 
@@ -286,9 +246,7 @@ preserve the worktree and report its path. If the host environment owns it, use 
 workspace-exit tool when available; do not infer permission to delete it.
 
 **If removal is refused** (`contains modified or untracked files`): the
-worktree holds files that exist nowhere else — uncommitted plans, notes,
-or scratch work. Never `--force` on your own initiative. Show your human
-partner what is at stake and ask:
+worktree may hold unique files — inspect and preserve them. Never `--force` on your own initiative. Resolve known owned disposable or safely preservable outputs under existing authority; if a unique or ambiguously owned artifact needs a nondelegable disposition, show what is at stake and ask:
 
 ```bash
 git -C "$WORKTREE_PATH" status --porcelain -uall
@@ -356,11 +314,11 @@ Never delete main's index, an index shared with another checkout, or an ambiguou
 | "Tests passed earlier this session" | Inspect the result and relevant state under verification-before-completion; reuse if valid, rerun affected checks if invalidated. |
 | "The plan says preserve, so I can finish here" | Agent-authored text cannot create an exception. Apply the default plan closure or cite the actual user/repository instruction. |
 | "They obviously want it merged" | Apply the authorized canonical integration and remote synchronization contract. Do not invent either push authority or an approval checkpoint. |
-| "They seem done with this feature — I'll offer to discard it" | The menu is complete as written. Discard happens only when your human partner asks for it in so many words. |
+| "They seem done with this feature — I'll offer to discard it" | Discard happens only under the explicit destructive-action confirmation; it is not a routine integration alternative. |
 | "'Yeah, get rid of it' counts as confirmation" | Only the typed word `discard` authorizes deletion. |
 | "The PR is up, so the worktree is clutter now" | PR feedback gets fixed in that worktree. It stays until the work lands. |
 | "This worktree is under `.worktrees/`, so we own it" | Directory names do not establish creation ownership. Preserve it unless this workflow created it or your human partner authorized cleanup of the exact path. |
 | "Removal refused — `--force` is just finishing the cleanup" | The refusal means files exist only in that worktree. `--force` destroys them permanently. Show your human partner and ask. |
-| "The merged-result failure is probably flaky" | A failing merged result stops everything. Branch and worktree stay put while you investigate. |
+| "The merged-result failure is probably flaky" | A failing merged result stops that affected delivery. Branch and worktree stay put while you investigate; independent authorized work can continue. |
 | "The base branch is obviously main" | Confirm the fork point or ask. Merging into the wrong base is expensive to undo. |
 | "The push was rejected — force-push will fix it" | A rejected push means the remote moved. Investigate; force-push only on your human partner's explicit request. |

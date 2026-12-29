@@ -186,7 +186,7 @@ Follow [remote-cdp-browser-lifecycle.md](remote-cdp-browser-lifecycle.md) for th
 Select the **product/frontend** and **evidence type** independently of the development host. Use the project's qualified browser or native application for the required claim:
 - **BEHAVIOR:** exercise the affected interaction/state through a real browser supporting the needed APIs.
 - **RENDERING:** use a rendering-capable browser for layout/pixels/fonts/canvas; the same engine may also satisfy behavior.
-- **NATIVE APP:** use the target native application only if its own integration or platform-specific behavior is within this phase's acceptance.
+- **NATIVE APP:** use the target native application only if its own integration or platform-specific behavior is within this phase's acceptance. For desktop input, target identity, focus and actual user acceptance, apply the [native desktop UAT adapter contract](native-desktop-uat-adapters.md), selecting a project-qualified adapter without introducing another required test lane.
 - **BOTH:** combine assertions in one run when credible; add a separate engine/host only for a named compatibility or platform difference.
 
 Read the project instructions/specs and existing runner for concrete engine, executable, endpoint, host and fixture ownership. Do not promote Lightpanda, Windows Chrome, WSL, or any example port to universal prerequisites. An available tool or another product frontend does not authorize an additional test lane. Only the selected required capability can block its gate.

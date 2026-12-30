@@ -70,6 +70,8 @@ If the next workflow state is genuinely ambiguous, read [workflow routing](refer
 
 Only actual unavailable user-owned access, authorization, consequential external effect, or a materially unresolved choice after safe delegated recovery satisfies the **User Intervention Necessity Test** (`docs/mvl-laws.md`). A proven negative/inconclusive terminal is legitimate within its frozen predicate; do not claim it also proves the outer customer goal.
 
+Before a materially expensive shared build/sign/install/integration or repeated staging hash/scan, apply [expensive artifact preflight](references/expensive-artifact-preflight.md): exercise the actual acceptance entrypoint against the relevant packaged path/topology, compare exact manifest members and roles, freeze the affected evidence frontier and one owner, and reuse verified immutable cache/seal evidence only within its established custody. Retain all required protected and final-target checks; no metadata-only integrity shortcut or duplicate expensive invocation.
+
 For nonroutine execution economics compare complete loop cost, not just tokens: reuse [execution economics](references/execution-economics.md) and [token-efficient policy](../using-superpowers/references/token-efficient-execution.md) only when needed. No automatic telemetry reporting, huge model/CDP traces or speculative performance claim; inaccessible token counts are UNKNOWN.
 
 ## Goal-preserving recovery — STOP has the burden of proof

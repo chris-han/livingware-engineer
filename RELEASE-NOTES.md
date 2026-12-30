@@ -1,3 +1,9 @@
+# 7.4.15
+
+- Preflight materially expensive shared artifact work through the actual acceptance entrypoint and exact expected/observed manifest path-role membership (same-count wrong-member negative), with one accountable owner and a bounded effect/verification frontier.
+- Reuse unchanged applicable evidence and immutable content-addressed seals only within verified custody and exact dependency/authority basis; mutable or untrusted paths require actual current verification. Preserve protected signatures, integrity, independent assurance and final-target checks, never metadata-only shortcuts.
+- Add a stateless advisory stdlib checker, real disposable topology/mutation controls and stage overlap measurement guidance to the existing execution, debugging and verification flow. No new tracker, cache service, policy bypass or measured general efficiency claim.
+
 # 7.4.14
 
 - Bind isolated execution worktrees to the existing accountable task/owner, integration group and child leases with exact repository/path/pins; checkpoint recoverable source and ignored evidence on terminal success, abort, cancellation, failure and handoff.

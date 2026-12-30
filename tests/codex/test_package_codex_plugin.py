@@ -93,6 +93,11 @@ def main() -> int:
         require(all(path in paths for path in ia_references), "archive includes the complete IA/UX reference package")
         policy_path = "skills/finishing-a-development-branch/references/plan-integration-and-retirement.md"
         require(policy_path in paths, "archive includes the shared plan integration policy")
+        artifact_preflight_paths = [
+            "skills/executing-plans/references/expensive-artifact-preflight.md",
+            "skills/executing-plans/scripts/expensive_run_preflight.py",
+        ]
+        require(all(path in paths for path in artifact_preflight_paths), "archive includes the expensive artifact preflight contract and helper")
         research_services = "skills/research-methodology/references/research-services.md"
         require(research_services in paths, "archive includes the shared research-service contract")
         require("skills/brainstorming/agents/openai.yaml" in paths, "archive includes OpenAI metadata")
@@ -112,6 +117,11 @@ def main() -> int:
             require(all(zf.read(path) == (ROOT / path).read_bytes() for path in probe_paths), "archive preserves probe code and dependencies exactly")
             manifest = json.loads(zf.read(".codex-plugin/plugin.json"))
             require(zf.read(policy_path) == (ROOT / policy_path).read_bytes(), "archive preserves the canonical integration policy exactly")
+            require(all(zf.read(path) == (ROOT / path).read_bytes() for path in artifact_preflight_paths), "archive preserves the expensive artifact preflight contract and helper exactly")
+            installed_helper = tmp / "installed-expensive-run-preflight.py"
+            installed_helper.write_bytes(zf.read(artifact_preflight_paths[1]))
+            preflight = subprocess.run([sys.executable, str(installed_helper)], input="{}", text=True, capture_output=True)
+            require(preflight.returncode == 2 and json.loads(preflight.stdout)["action"] == "HOLD", "packaged preflight entry fails closed without verified projection")
             require(zf.read(requirements_contract) == (ROOT / requirements_contract).read_bytes(), "archive preserves the shared requirements contract exactly")
             require(
                 zf.read(research_services) == (ROOT / research_services).read_bytes(),

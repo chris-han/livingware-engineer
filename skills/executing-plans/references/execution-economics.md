@@ -38,6 +38,8 @@ If telemetry cannot be collected automatically, reuse available end-of-run total
 
 For distributed delivery, prioritize elapsed critical-path time to verified acceptance. Attribute observed dependency waits, coordination/context transfer, shared build/deployment cycles and rework separately from active work when existing logs support it; overlapping execution durations are not additive wall time. Compare ordinary delegation with sequential execution at equivalent acceptance, including the lead's integration cost. No new telemetry or reporting gate.
 
+For small-file hashing, staging and install costs, use [expensive artifact preflight](expensive-artifact-preflight.md#measure-before-optimizing) only for the actual material gap. Report observed stage and same-clock overlap, CPU/I/O counters and cache-hit verification separately; do not add inclusive intervals or treat unknown as zero. Retain normal integrity and protected gates.
+
 ## Compare against a baseline
 
 Historical reference: [Semantier Windows Provider-query-only baseline](../../../docs/engineering-economics/2026-11-07-windows-provider-query-only-baseline.md).

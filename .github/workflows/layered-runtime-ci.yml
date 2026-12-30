@@ -84,6 +84,7 @@ jobs:
         run: |
           python3 tests/writing-plans/test_continuous_execution_contract.py
           python3 tests/writing-plans/test_worktree_lifecycle_decision.py
+          python3 tests/writing-plans/test_expensive_run_preflight.py
       - name: Architecture routing and delta
         run: bash tests/writing-skills/test-architecture-routing.sh
       - name: Layered skill and token economics

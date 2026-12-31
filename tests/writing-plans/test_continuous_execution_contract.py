@@ -293,6 +293,34 @@ def test_development_release_boundary_guidance():
         # Installed skills must carry the operative distinction even without source docs.
         assert "DEV" in entry and "publisher" in entry and "signing" in entry, skill
 
+def test_cross_boundary_escalation_guidance():
+    """Static decision-table and conflict controls, not live agent behavior."""
+    execution = t("skills/executing-plans/SKILL.md")
+    rule = execution.split("## External dependency handoff and event-driven resumption", 1)[1]
+    table = rule.split("### Attention isolation", 1)[0]
+    cases = (
+        ("Unchanged, non-material or duplicate", "durable publication or silence", "no wake"),
+        ("Material dependency; known owner with sufficient authority", "direct scoped message", "no coordinator relay"),
+        ("Materially blocked acceptance property beyond sender boundary", "Promptly escalate", "even while independent work remains"),
+        ("Genuinely non-delegable user decision", "existing authorized coordinator or user-facing role", "User Intervention Necessity Test"),
+    )
+    for case, route, boundary in cases:
+        row = next((line for line in table.splitlines() if line.startswith("|") and case in line), "")
+        assert route in row and boundary in row, (case, row)
+    for phrase in (
+        "dependency-relevant milestone", "no actionable acknowledgment",
+        "conflicting owners", "failed or abandoned dependency", "resource or priority collision",
+        "same unresolved handoff without material progress", "affected acceptance property",
+        "contract/pin", "observed evidence", "decision/action", "delivery impact",
+        "consumer", "provider", "not only `GOAL_BLOCKED`",
+        "actual safety, deadline or critical-path impact",
+        "only the authorized host/runtime", "no fixed wait",
+    ):
+        assert phrase in table, phrase
+    assert "Once the goal is genuinely blocked, record" not in rule
+    assert "Suspend only the blocked execution" in rule
+    assert "escalate the specific boundary to the existing integration owner" in rule
+
 if __name__ == '__main__':
     test_contract()
     test_plan_integration_authority_contract()
@@ -305,4 +333,5 @@ if __name__ == '__main__':
     test_attention_isolation_guidance()
     test_native_dependency_cli_guidance()
     test_development_release_boundary_guidance()
+    test_cross_boundary_escalation_guidance()
     print('Continuous execution, single execution and plan integration contract: PASS')

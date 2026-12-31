@@ -1,3 +1,8 @@
+# 7.4.17
+
+- Add an optional, read-only estimated critical-path projection over the existing dependency graph. Report a dependency-only lower bound for a resolved necessary acyclic route with declared remaining durations and provenance; distinguish unknown or conditional routes, separate proof and resource conflicts, and preserve existing readiness and authority. No resource schedule or automatic dispatch.
+- Establish attention isolation in existing owner-to-owner planning and execution guidance: material checkpoint consumption, bounded deferral/reassessment and host-authorized wake/preemption only. No coordination service, runtime enforcement or measured behavioral benefit claim.
+
 # 7.4.16
 
 - At planning/execution entry and material changes, distinguish genuinely simple linear plans from materially coupled prose or tables. For the latter derive and validate the minimum necessary declaration before using the existing dependency projection; absence never proves readiness or authority.

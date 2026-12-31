@@ -1,8 +1,10 @@
 """Portable compiler controls; fixture is synthetic, not a real release acceptance."""
+import importlib
 import io
 import json
 import sys
 import tempfile
+import types
 from contextlib import redirect_stdout, redirect_stderr
 from copy import deepcopy
 from pathlib import Path
@@ -270,12 +272,32 @@ def test_legacy_file_entrypoints():
             assert rc == 0 and not err and json.loads(out)["status"] == "NOT_APPLICABLE"
 
 
+
+def test_package_safe_source_import():
+    # Actual Python package resolution from the same two unmodified source files.
+    # Ensure no accidental use of the already imported top-level dependency kernel.
+    package = "_livingware_portable_planning_test"
+    namespace = types.ModuleType(package)
+    namespace.__path__ = [str(ROOT / "skills" / "writing-plans" / "scripts")]
+    assert package not in sys.modules
+    sys.modules[package] = namespace
+    try:
+        portable = importlib.import_module(package + ".planning_compiler")
+        kernel = importlib.import_module(package + ".dependency_kernel")
+        assert portable.calculate is kernel.calculate and portable.calculate is not calculate
+        assert portable.form_plan(fixture()) == form_plan(fixture())
+    finally:
+        for name in (package + ".planning_compiler", package + ".dependency_kernel", package):
+            sys.modules.pop(name, None)
+
+
 def run_tests():
     tests = [test_formation_and_independent_join, test_coarse_boundary_errors,
              test_selection_and_explicit_alternatives, test_authority_capability_and_action_site,
              test_evidence_version_and_conflict, test_resource_occupancy_not_false_dependency,
              test_proof_not_execution_and_or_cycle, test_parent_coverage_and_simple,
-             test_readonly_cli_form_compile_and_invalid, test_legacy_file_entrypoints]
+             test_readonly_cli_form_compile_and_invalid, test_legacy_file_entrypoints,
+             test_package_safe_source_import]
     for test in tests:
         test()
     print(f"Planning compiler v1: {len(tests)} control families PASS (synthetic fixture; no execution)")

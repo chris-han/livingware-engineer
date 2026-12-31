@@ -6,7 +6,10 @@ Pair with dependency_kernel.py from the same source revision.
 from collections import defaultdict
 from copy import deepcopy
 
-from dependency_kernel import DEPENDENCY_CONTRACT_VERSION, calculate, groups, ids
+if __package__:
+    from .dependency_kernel import DEPENDENCY_CONTRACT_VERSION, calculate, groups, ids
+else:
+    from dependency_kernel import DEPENDENCY_CONTRACT_VERSION, calculate, groups, ids
 
 PLANNING_CONTRACT_VERSION = 1
 _EVIDENCE_STATES = {"SATISFIED", "UNSATISFIED", "UNKNOWN", "STALE", "CONFLICT"}

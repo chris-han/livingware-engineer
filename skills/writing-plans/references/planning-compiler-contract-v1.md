@@ -95,7 +95,8 @@ compiler does not infer its necessity or detect all missing real-world facts.
 The portable modules `skills/writing-plans/scripts/planning_compiler.py` and
 `dependency_kernel.py` are MIT licensed. Carry these two files from the same
 accepted immutable Git commit (and retain LICENSE); pin their exact source hashes
-and contract versions in the existing Semantier adapter. Import `compile_plan`
+and contract versions in the existing Semantier adapter. Both direct script-path and package-relative imports are supported without editing the source.
+Import `compile_plan`
 and `form_plan` through that supported local adapter to use the same pure
 functions, not via a network call or installation of Livingware inside the
 Runtime. The adapter qualifies owner, capability, exact evidence, scope and

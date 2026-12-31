@@ -340,6 +340,48 @@ def test_cross_boundary_escalation_guidance():
     assert "Suspend only the blocked execution" in rule
     assert "escalate the specific boundary to the existing integration owner" in rule
 
+
+def test_target_lane_and_journey_verification_economy():
+    """Check operative guidance only; not evidence of any product or platform test."""
+    planning = t("skills/writing-plans/SKILL.md")
+    for phrase in (
+        "actual execution owner, target/toolchain, exclusive resources and acceptance ordering",
+        "Windows-native feature/UAT and genuinely Linux-specific shared CI",
+        "exact output/evidence join when both are required",
+        "not a reason to divert native-target work",
+        "smallest independently useful real journey or observable failure",
+        "retain binding parent acceptance and real dependency joins",
+        "actual failing observable first, not a suite count",
+    ):
+        assert phrase in planning, phrase
+    executing = t("skills/executing-plans/SKILL.md")
+    assert "At activation, resume or a material lane change" in executing
+    assert "#plan-minimal-frontier" in executing
+    assert "target-specific runtime/model test that is materially expensive" in executing
+    preflight = " ".join(t("skills/executing-plans/references/expensive-artifact-preflight.md").split())
+    for phrase in (
+        "exact current dependency lock/resolved versions, target OS/architecture",
+        "relevant ABI, actual toolchain/runtime and effective capability",
+        "Reuse a qualified environment and its evidence",
+        "without loading model weights if the question is independent of them",
+        "A no-weight probe does not qualify model behavior",
+        "hardware-specific optimizations or a verified scoped fallback",
+        "a limitation on one target is not a global downgrade decision",
+        "Retain the required functional outcome and protected limits",
+        "Do not make this a full machine inventory",
+    ):
+        assert phrase in preflight, phrase
+    via = t("docs/verification-impact-analysis-v1.md")
+    for phrase in (
+        "consecutive operations or interruption/recovery",
+        "discriminating sequence on the actual required scope",
+        "observed state/effect and affected safety invariants",
+        "Separate isolated component passes or high test counts cannot prove",
+        "not a universal repeated-run quota",
+    ):
+        assert phrase in via, phrase
+
+
 if __name__ == '__main__':
     test_contract()
     test_plan_integration_authority_contract()
@@ -354,6 +396,7 @@ if __name__ == '__main__':
     test_development_release_boundary_guidance()
     test_functional_acceptance_before_packaging_guidance()
     test_cross_boundary_escalation_guidance()
+    test_target_lane_and_journey_verification_economy()
     from test_planning_compiler import run_tests
     run_tests()
     print('Continuous execution, single execution and plan integration contract: PASS')

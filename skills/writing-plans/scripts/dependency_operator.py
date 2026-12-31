@@ -210,6 +210,117 @@ def calculate(snapshot):
     }
 
 
+def critical_path(snapshot):
+    """Optional dependency-only lower bound; never a dispatch or resource schedule."""
+    frontier = calculate(snapshot)
+    packages = snapshot["packages"]
+    support = frontier["support"]
+    dependencies, unresolved, open_acceptance = {}, [], []
+    queue = []
+
+    def resolve(group, consumer, kind):
+        if any(prop in support for prop in group):
+            return None
+        candidates = sorted({item["package"] for prop in group
+                             for item in frontier["candidates"].get(prop, [])})
+        # Do not select an alternative just because it is the only local producer:
+        # an unresolved external property may be the actually intended route.
+        if len(group) != 1 or len(candidates) != 1:
+            unresolved.append(dict(consumer=consumer, kind=kind,
+                                   properties=group, candidates=candidates))
+            return None
+        name = candidates[0]
+        if name not in dependencies:
+            dependencies[name] = set()
+            queue.append(name)
+        return name
+
+    for group in groups(snapshot["goal"]):
+        resolve(group, None, "goal")
+    while queue:
+        name = queue.pop()
+        p = packages[name]
+        for group in groups(p.get("requires", [])):
+            producer = resolve(group, name, "requires")
+            if producer is not None:
+                dependencies[name].add(producer)
+        for group in groups(p.get("acceptance", [])):
+            if not any(prop in support for prop in group):
+                open_acceptance.append(dict(consumer=name, properties=group))
+                # Proof is a necessary obligation, not an execution predecessor.
+                resolve(group, name, "acceptance")
+
+    durations, unknown, lanes = {}, [], defaultdict(list)
+    occupied = set(snapshot.get("occupied", []))
+    for name, p in packages.items():
+        if p.get("state", "pending") == "running":
+            occupied.update(p.get("resources", []))
+    for name in sorted(dependencies):
+        p = packages[name]
+        d = p.get("duration")
+        valid = (isinstance(d, dict) and isinstance(p.get("revision"), str)
+                 and bool(p["revision"].strip()) and d.get("revision") == p["revision"]
+                 and type(d.get("seconds")) is int and d["seconds"] >= 0
+                 and d.get("kind") in ("measured", "estimated")
+                 and isinstance(d.get("ref"), str) and bool(d["ref"].strip())
+                 and p.get("state", "pending") != "done"
+                 and (p.get("state", "pending") != "running" or d.get("remaining") is True))
+        if valid:
+            durations[name] = d["seconds"]
+        else:
+            unknown.append(name)
+        for lane in p.get("resources", []):
+            lanes[lane].append(name)
+
+    # Longest path in the selected execution DAG, ignoring resource serialization.
+    # Kahn traversal avoids recursion on long plans; unresolved proof cycles are
+    # also surfaced by the existing groundedness projection.
+    successors = defaultdict(list)
+    degree = {name: len(pred) for name, pred in dependencies.items()}
+    for name, preds in dependencies.items():
+        for pred in preds:
+            successors[pred].append(name)
+    roots = sorted(name for name, count in degree.items() if not count)
+    order = []
+    while roots:
+        name = roots.pop()
+        order.append(name)
+        for succ in sorted(successors[name]):
+            degree[succ] -= 1
+            if not degree[succ]:
+                roots.append(succ)
+    cyclic = sorted(set(dependencies) - set(order))
+    completion, paths = {}, {}
+    if not unresolved and not unknown and not cyclic and not frontier["ungrounded"]:
+        for name in order:
+            preds = dependencies[name]
+            pred = max(preds, key=lambda n: (completion[n], n)) if preds else None
+            completion[name] = (completion[pred] if pred is not None else 0) + durations[name]
+            paths[name] = (paths[pred] if pred is not None else []) + [name]
+    status = ("SATISFIED" if not frontier["missing_goal"] else
+              "CONDITIONAL" if unresolved else
+              "UNKNOWN" if unknown or cyclic or frontier["ungrounded"] else "PROJECTED")
+    end = max(completion, key=lambda n: (completion[n], n)) if completion else None
+    seconds = (0 if status == "SATISFIED" else completion[end]
+               if status == "PROJECTED" and end is not None else None)
+    pending_lanes = {lane: [name for name in names if packages[name].get("state", "pending") == "pending"]
+                     for lane, names in sorted(lanes.items()) if lane in occupied}
+    return dict(revision=frontier["revision"], status=status,
+                dependency_lower_bound_seconds=seconds,
+                critical_path=paths[end] if end is not None else [],
+                unresolved_routes=unresolved, unknown_durations=unknown,
+                cycle_or_downstream=cyclic, ungrounded=frontier["ungrounded"],
+                open_acceptance=open_acceptance,
+                duration_basis={name: {key: packages[name]["duration"][key]
+                                       for key in ("seconds", "kind", "ref", "revision")}
+                                for name in sorted(durations)},
+                resource_conflicts={lane: names for lane, names in sorted(lanes.items()) if len(names) > 1},
+                occupied_lanes=sorted(occupied),
+                occupied_conflicts={lane: names for lane, names in pending_lanes.items() if names},
+                resource_constrained_schedule=False, ready=frontier["ready"],
+                missing_goal=frontier["missing_goal"])
+
+
 def impact(before, after):
     old, new = calculate(before), calculate(after)
     changed = {prop for prop in old["evidence_state"].keys() | new["evidence_state"].keys()
@@ -259,7 +370,7 @@ def impact(before, after):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("operation", choices=["derive", "validate", "ready", "next", "impact", "explain", "resume",
-                                              "init", "snapshot", "transition", "replace"])
+                                              "init", "snapshot", "transition", "replace", "critical-path"])
     parser.add_argument("plan")
     parser.add_argument("--before")
     parser.add_argument("--package")
@@ -292,11 +403,14 @@ def main():
                     result = dependency_store.transition(db, args.expect_revision, args.package, change, calculate)
             print(json.dumps(result, sort_keys=True))
             return
-        allow_prose = args.operation in {"validate", "ready"} and args.package is None
+        allow_prose = args.operation in {"validate", "ready", "critical-path"} and args.package is None
         snapshot = load(args.plan, allow_prose=allow_prose)
         if snapshot is PROSE_PLAN:
             print(json.dumps({"status": "NOT_APPLICABLE", "reason": "No dependency graph declared. "
                               "Follow the written plan and check authority separately."}))
+            return
+        if args.operation == "critical-path":
+            print(json.dumps(critical_path(snapshot), sort_keys=True))
             return
         if args.operation == "snapshot":
             calculate(snapshot)

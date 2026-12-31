@@ -18,6 +18,7 @@ on:
       - 'tests/codex/**'
       - 'tests/writing-skills/**'
       - 'tests/writing-plans/**'
+      - 'tests/dependency-operator/**'
       - 'tests/systematic-debugging/**'
       - 'tests/data-collection-pipeline/**'
       - 'tests/eval-skills/**'
@@ -47,6 +48,7 @@ on:
       - 'tests/codex/**'
       - 'tests/writing-skills/**'
       - 'tests/writing-plans/**'
+      - 'tests/dependency-operator/**'
       - 'tests/systematic-debugging/**'
       - 'tests/data-collection-pipeline/**'
       - 'tests/eval-skills/**'
@@ -85,6 +87,7 @@ jobs:
           python3 tests/writing-plans/test_continuous_execution_contract.py
           python3 tests/writing-plans/test_worktree_lifecycle_decision.py
           python3 tests/writing-plans/test_expensive_run_preflight.py
+          python3 -m unittest discover -s tests/dependency-operator -q
       - name: Architecture routing and delta
         run: bash tests/writing-skills/test-architecture-routing.sh
       - name: Layered skill and token economics

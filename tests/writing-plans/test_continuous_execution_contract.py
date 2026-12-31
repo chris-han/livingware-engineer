@@ -225,6 +225,27 @@ def test_dependency_projection_boundaries():
         assert "release" not in run("ready", plan)["accepted"]
         assert run("ready", plan)["missing_goal"]
 
+
+def test_attention_isolation_guidance():
+    """Instruction-source contract only, not live runtime or agent evidence."""
+    planning = t("skills/writing-plans/SKILL.md")
+    execution = t("skills/executing-plans/SKILL.md")
+    assert "#attention-isolation" in planning
+    assert "#optional-estimated-critical-path" in planning
+    timing = t("skills/writing-plans/references/computational-dependencies.md")
+    for term in ("authorized Runtime Operations/Decision Engine arbitration interface",
+                 "verify its actual capability", "decision/receipt", "standalone CLI",
+                 "not verified Runtime integration", "implicit network call"):
+        assert term in timing, term
+    rule = execution.split("### Attention isolation", 1)[1].split("\n**", 1)[0]
+    for phrase in ("Direct communication", "publication (durable availability)",
+                   "delivery/read, wake and preemption", "natural safe checkpoint",
+                   "coalesce duplicate/nonurgent", "reason, next trigger and expiry/reassessment",
+                   "prevent starvation", "URGENT label is not wake or preemption authority",
+                   "authorized host/runtime", "atomic operation", "needless model calls",
+                   "continue independent authorized work", "No new coordination owner"):
+        assert phrase in rule, phrase
+
 if __name__ == '__main__':
     test_contract()
     test_plan_integration_authority_contract()
@@ -234,4 +255,5 @@ if __name__ == '__main__':
     test_evidence_earning_retry_and_decision_boundary_recovery()
     test_dependency_applicability_guidance()
     test_dependency_projection_boundaries()
+    test_attention_isolation_guidance()
     print('Continuous execution, single execution and plan integration contract: PASS')

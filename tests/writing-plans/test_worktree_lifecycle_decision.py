@@ -22,7 +22,8 @@ def fixture():
                   intent="retire", branch_policy="delete_integrated")
     evidence = dict(identity=copy.deepcopy(identity), **{key: True for key in L.REQUIRED_TRUE},
                     registered=True, path_exists=True, integration_verified=True,
-                    handoff_accepted=True, branch_unused=True, branch_target_reachable=True)
+                    handoff_accepted=True, branch_unused=True, branch_target_reachable=True,
+                    remote_checkpoint_verified=True)
     return record, evidence
 
 
@@ -79,6 +80,76 @@ def test_handoff_retention_absence_and_branch_order():
     evidence.update(registered=True, path_exists=True)
     assert L.decide(record, evidence)["action"] == "HOLD"
 
+
+
+def test_source_handoff_requires_actual_remote_delivery():
+    record, evidence = fixture()
+    record["outcome"] = "handoff"
+    # Old local-only/ACK payload must not qualify a source handoff for removal.
+    evidence.pop("remote_checkpoint_verified")
+    assert evidence["handoff_accepted"] and evidence["checkpoint_reachable"]
+    assert L.decide(record, evidence)["action"] == "HOLD"
+    for value in (False, None, "true"):
+        evidence["remote_checkpoint_verified"] = value
+        assert L.decide(record, evidence)["action"] == "HOLD"
+    record["intent"] = "preserve"
+    assert L.decide(record, evidence)["action"] == "PRESERVE"
+    record["intent"] = "retire"
+    evidence["remote_checkpoint_verified"] = True
+    assert L.decide(record, evidence)["action"] == "NORMAL_REMOVE_ELIGIBLE"
+    evidence["handoff_accepted"] = False
+    assert L.decide(record, evidence)["action"] == "HOLD"
+    evidence["handoff_accepted"] = True
+    record["handoff_kind"] = "evidence_only"
+    evidence.pop("remote_checkpoint_verified")
+    assert L.decide(record, evidence)["action"] == "NORMAL_REMOVE_ELIGIBLE"
+    record["handoff_kind"] = "unknown"
+    assert L.decide(record, evidence)["action"] == "HOLD"
+
+
+def test_actual_git_source_handoff_local_ref_is_not_remote():
+    # A disposable private local bare remote is an actual Git transport fixture.
+    with tempfile.TemporaryDirectory(prefix="livingware-git-handoff-") as temp:
+        root = Path(temp) / "sender"; remote = Path(temp) / "remote.git"
+        recipient = Path(temp) / "recipient"; work = Path(temp) / "worktree"
+        root.mkdir()
+        def git(*args, cwd=root):
+            return subprocess.check_output(["git", "-C", str(cwd), *args], text=True).strip()
+        git("init", "-q", "-b", "main")
+        git("config", "user.email", "fixture@example.invalid")
+        git("config", "user.name", "Fixture")
+        (root / "base.txt").write_text("base")
+        git("add", "base.txt"); git("commit", "-qm", "base")
+        base = git("rev-parse", "HEAD")
+        git("init", "--bare", "-q", str(remote))
+        git("remote", "add", "origin", str(remote))
+        git("push", "-q", "origin", "main")
+        git("worktree", "add", "-qb", "handoff", str(work), base)
+        (work / "source.txt").write_text("authorized synthetic incomplete source")
+        git("add", "source.txt", cwd=work); git("commit", "-qm", "checkpoint", cwd=work)
+        tip = git("rev-parse", "HEAD", cwd=work)
+        record, evidence = fixture()
+        record["identity"].update(repository_root=str(root.resolve()), common_dir=str((root / ".git").resolve()),
+                                  worktree_path=str(work.resolve()), branch="handoff",
+                                  base_commit=base, execution_commit=tip, child_pins={})
+        record["outcome"] = "handoff"
+        evidence["identity"] = copy.deepcopy(record["identity"])
+        evidence["remote_checkpoint_verified"] = bool(git("ls-remote", "origin", "refs/heads/handoff"))
+        assert not evidence["remote_checkpoint_verified"]
+        assert L.decide(record, evidence)["action"] == "HOLD"
+        git("push", "-q", "origin", "handoff", cwd=work)
+        remote_ref = git("ls-remote", "origin", "refs/heads/handoff").split()[0]
+        assert remote_ref == tip
+        recipient.mkdir()
+        git("init", "-q", cwd=recipient)
+        git("fetch", "-q", str(remote), "refs/heads/handoff", cwd=recipient)
+        assert git("rev-parse", "FETCH_HEAD", cwd=recipient) == tip
+        assert git("rev-parse", "FETCH_HEAD^{tree}", cwd=recipient) == git("rev-parse", "HEAD^{tree}", cwd=work)
+        evidence["remote_checkpoint_verified"] = True
+        # The fixture explicitly accepts only after actual recipient fetch and readback.
+        evidence["handoff_accepted"] = True
+        assert L.decide(record, evidence)["action"] == "NORMAL_REMOVE_ELIGIBLE"
+        assert git("rev-parse", "refs/heads/main") == base  # no forced main integration
 
 def test_blank_and_aliased_identity_holds():
     def check(**changes):
@@ -158,13 +229,25 @@ def test_owner_skill_links_and_no_forced_branch():
         assert target in text
     assert "git branch -D" not in finishing
     assert "git worktree remove --force" not in finishing
+    # Source transfer is not evidence-only retirement; the installed entries
+    # carry the operational cue and the owning reference states the exception.
+    for text in (using, executing):
+        assert "#git-first-source-handoff" in text
+    rule = (ROOT / "skills/using-git-worktrees/references/worktree-lifecycle.md").read_text()
+    section = rule.split("## Git-first source handoff", 1)[1].split("## Terminal dispositions", 1)[0]
+    for phrase in ("authorized remote", "recipient fetches", "explicitly accepts",
+                   "not remote delivery", "REMOTE_DELIVERY_PENDING",
+                   "retain the sender", "evidence-only", "do not require a source push"):
+        assert phrase in section, phrase
 
 
 if __name__ == "__main__":
     test_terminal_dispositions()
     test_unknown_active_stale_failed_closed()
     test_handoff_retention_absence_and_branch_order()
+    test_source_handoff_requires_actual_remote_delivery()
+    test_actual_git_source_handoff_local_ref_is_not_remote()
     test_blank_and_aliased_identity_holds()
     test_actual_git_ignored_checkpoint_and_normal_removal()
     test_owner_skill_links_and_no_forced_branch()
-    print("6 worktree lifecycle decision and routing tests passed")
+    print("8 worktree lifecycle decision and routing tests passed")

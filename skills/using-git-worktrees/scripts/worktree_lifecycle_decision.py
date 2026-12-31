@@ -94,8 +94,14 @@ def decide(record, observed):
             return hold(field + " not independently established")
     if outcome == "success" and observed.get("integration_verified") is not True:
         return hold("integration not verified")
-    if outcome == "handoff" and observed.get("handoff_accepted") is not True:
-        return hold("handoff not accepted")
+    if outcome == "handoff":
+        if observed.get("handoff_accepted") is not True:
+            return hold("handoff not accepted")
+        kind = record.get("handoff_kind", "source")
+        if kind not in ("source", "evidence_only"):
+            return hold("handoff kind unknown")
+        if kind == "source" and observed.get("remote_checkpoint_verified") is not True:
+            return hold("source handoff remote delivery pending")
     registered = observed.get("registered")
     path_exists = observed.get("path_exists")
     if registered is False and path_exists is False:

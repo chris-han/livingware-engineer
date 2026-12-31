@@ -255,6 +255,7 @@ def test_native_dependency_cli_guidance():
     for skill in (planning, execution):
         assert "#native-core-cli" in skill
         assert "invoke" in skill
+        assert "bundled Livingware" in skill
     for text in ("semantier-cli core knowledge capabilities",
                  "semantier-cli core operations validate <governed-plan>",
                  "semantier-cli core operations ready <governed-plan>",
@@ -264,9 +265,33 @@ def test_native_dependency_cli_guidance():
                  "semantier-cli core operations resume <governed-plan>",
                  "operations.critical-path", "same authoritative input",
                  "already returns the ready frontier", "not to bypass",
-                 "once", "do not repeat the same projection", "transitional compatibility",
-                 "not an independent Core solver", "without duplicating algorithms"):
+                 "once", "do not repeat the same projection",
+                 "ordinary Codex engineering", "bundled Livingware operator",
+                 "no Semantier installation or capability discovery",
+                 "independent fixed source copy", "without duplicating algorithms",
+                 "not a mandatory dependency", "Semantier can use Livingware for engineering"):
         assert text in reference, text
+
+
+def test_development_release_boundary_guidance():
+    """Static guidance controls; not evidence of executed or signed acceptance."""
+    law = t("docs/mvl-laws.md")
+    rule = law.split("#### Development and production release are different gates", 1)
+    assert len(rule) == 2
+    rule = rule[1].split("\n**Contract first", 1)[0]
+    for phrase in ("DEVELOPMENT / TEST", "PRODUCTION RELEASE",
+                   "production-only", "missing production publisher",
+                   "real functional and UAT", "actual authorized DEV",
+                   "must not block", "production marketplace",
+                   "cannot claim production readiness", "applicable evidence",
+                   "actual authentication", "data isolation", "enforced protection",
+                   "never fabricate or bypass"):
+        assert phrase in rule, phrase
+    for skill in ("executing-plans", "test-driven-development", "verification-before-completion"):
+        entry = t(f"skills/{skill}/SKILL.md")
+        assert "#development-and-production-release-are-different-gates" in entry, skill
+        # Installed skills must carry the operative distinction even without source docs.
+        assert "DEV" in entry and "publisher" in entry and "signing" in entry, skill
 
 if __name__ == '__main__':
     test_contract()
@@ -279,4 +304,5 @@ if __name__ == '__main__':
     test_dependency_projection_boundaries()
     test_attention_isolation_guidance()
     test_native_dependency_cli_guidance()
+    test_development_release_boundary_guidance()
     print('Continuous execution, single execution and plan integration contract: PASS')

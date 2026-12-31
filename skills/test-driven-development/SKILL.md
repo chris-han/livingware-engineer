@@ -13,7 +13,7 @@ Do not retain debugging instructions after diagnosis is established, and do not 
 
 ## Test Triage
 
-Select the cheapest discriminating check for the current uncertainty and impact. Before writing or running tests, identify the current behavior contract, relevant production path and failure the check can detect.
+Apply [development vs production release gates](../../docs/mvl-laws.md#development-and-production-release-are-different-gates): use the shortest real authorized DEV/TEST path without requiring production-only publisher, release signing or marketplace qualification. Preserve actual security, data isolation, authority and genuine DEV requirements; no fabricated signature or bypass. Select the cheapest discriminating check for the current uncertainty and impact. Before writing or running tests, identify the current behavior contract, relevant production path and failure the check can detect.
 
 - Unresolved diagnosis or implementation approach: use bounded disposable probes/trials; do not write permanent tests for abandoned hypotheses or obsolete paths. Once a correction works, retain only necessary regression coverage for the demonstrated correct behavior.
 - Clear new/changed behavior or reproducible defect: prefer one focused failing behavioral test/reproducer first when cheaper. If exploration already produced a working fix, keep it; add or reuse a focused regression and establish that it rejects the original defect or missing behavior with a proportionate negative control. Never invent a RED result or rebuild costly historical environments just for ceremony; disclose any material verification gap.

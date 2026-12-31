@@ -1,3 +1,9 @@
+# 7.4.19
+
+- Extract the existing deterministic dependency projection into one portable, standard-library-only kernel and shared read-only operation selection. The bundled Livingware CLI and local SQLite custody retain their behavior.
+- Restore the independent software-engineering boundary: ordinary engineering invokes the bundled Livingware tool without Semantier; an equivalent qualified native host projection is optional and never a duplicate. An independently distributed fixed copy of the same kernel may serve Core business operations without duplicating algorithms. Attention isolation, authority and simple graph-free plans remain unchanged. No new scheduler, service, network or storage dependency.
+- Make Function First explicit across DEVELOPMENT / TEST and PRODUCTION RELEASE: real authorized DEV functional/UAT work proceeds without production-only publisher, signing or publication gates; retain actual protections and require applicable production evidence at the release boundary.
+
 # 7.4.18
 
 - Make native Semantier Core dependency execution explicit for materially coupled governed plans, with one relevant capability check, actual supported command invocation, and reuse of its projection. Gate optional critical-path on the installed capability, otherwise reuse the same Livingware operator. No new Runtime API, scheduler, store, mandatory graph or finite-resource schedule.

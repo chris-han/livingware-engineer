@@ -136,6 +136,95 @@ def test_evidence_earning_retry_and_decision_boundary_recovery():
  assert "Uncertain effects" in debugging
 
 
+
+def test_dependency_applicability_guidance():
+    """Static instruction-source contract; not an observed agent behavior."""
+    ref = t("skills/writing-plans/references/computational-dependencies.md")
+    for skill in ("writing-plans", "executing-plans"):
+        text = t(f"skills/{skill}/SKILL.md")
+        assert "#applicability-and-entry" in text, skill
+        assert "materially coupled" in text.lower(), skill
+    for invariant in (
+        "prose or table", "derive the minimum package graph", "not readiness",
+        "existing authoritative plan", "indispensable", "not infer authority",
+        "same unchanged snapshot", "actual stage timings",
+    ):
+        assert invariant in ref, invariant
+
+
+def test_dependency_projection_boundaries():
+    """Execute the existing operator against synthetic package/evidence cases."""
+    import copy
+    import json
+    import subprocess
+    import sys
+    import tempfile
+
+    script = R / "skills/writing-plans/scripts/dependency_operator.py"
+    with tempfile.TemporaryDirectory() as tmp:
+        plan = Path(tmp) / "plan.md"
+        plan.write_text("# Simple plan\n1. Inspect.\n2. Repair.\n")
+        def run(*args):
+            return json.loads(subprocess.check_output([sys.executable, str(script), *map(str, args)]))
+        assert run("ready", plan)["status"] == "NOT_APPLICABLE"
+        plan.write_text("# Coupled plan\n| GPU | UI | publisher | final acceptance |\n")
+        # Computation does not infer the graph; the workflow owns applicability.
+        assert run("validate", plan)["status"] == "NOT_APPLICABLE"
+
+        def package(prop, **kw):
+            return dict(source="fixture requirement", check="fixture check",
+                        authorized=True, produces=[prop], **kw)
+        draft = dict(revision="r1", goal=[["ui"], ["gpu"], ["release"], ["target-proof"]],
+                     packages={"ui": package("ui"), "gpu": package("gpu", resources=["GPU"]),
+                               "release": package("release", requires=[["ui"], ["gpu"], ["publisher"]],
+                                                  acceptance=[["target-proof"]])},
+                     facts={}, occupied=["GPU"])
+        for item in draft["packages"].values():
+            item["authorized"] = False
+        def declare(snapshot):
+            plan.write_text("```livingware-dependencies\n" + json.dumps(snapshot) + "\n```\n")
+        declare(draft)
+        assert run("ready", plan)["ready"] == []
+        active = copy.deepcopy(draft)
+        for item in active["packages"].values():
+            item["authorized"] = True
+        declare(active)
+        result = run("ready", plan)
+        assert result["ready"] == ["ui"] and result["missing_goal"]
+        before = Path(tmp) / "before.json"
+        before.write_text(json.dumps(active))
+        unchanged = run("impact", plan, "--before", before)
+        assert unchanged["potentially_affected"] == [] and unchanged["newly_ready"] == []
+        false_edge = copy.deepcopy(active)
+        false_edge["packages"]["ui"]["requires"] = [["publisher"]]
+        declare(false_edge)
+        assert run("ready", plan)["ready"] == []
+        # Correct only the unnecessary edge, retaining the real final gate.
+        declare(active)
+        assert run("ready", plan)["ready"] == ["ui"]
+        active["packages"]["ui"]["state"] = "done"
+        active["facts"]["ui"] = [dict(property="ui", ref="ui-observed", status="SATISFIED")]
+        before.write_text(json.dumps(active))
+        active["revision"] = "r2"
+        active["occupied"] = []
+        declare(active)
+        impact = run("impact", plan, "--before", before)
+        assert impact["newly_ready"] == ["gpu"] and impact["preserved_acceptance"] == ["ui"]
+        assert run("ready", plan)["missing_goal"]
+        before.write_text(json.dumps(active))
+        active["facts"]["gpu"] = [dict(property="gpu", ref="gpu-observed", status="SATISFIED")]
+        active["facts"]["publisher"] = [dict(property="publisher", ref="publisher-observed", status="SATISFIED")]
+        active["packages"]["gpu"]["state"] = "done"
+        active["revision"] = "r3"
+        declare(active)
+        impact = run("impact", plan, "--before", before)
+        assert impact["newly_ready"] == ["release"] and "ui" in impact["preserved_acceptance"]
+        active["packages"]["release"]["state"] = "done"
+        active["facts"]["release"] = [dict(property="release", ref="assembled", status="SATISFIED")]
+        declare(active)
+        assert "release" not in run("ready", plan)["accepted"]
+        assert run("ready", plan)["missing_goal"]
+
 if __name__ == '__main__':
     test_contract()
     test_plan_integration_authority_contract()
@@ -143,4 +232,6 @@ if __name__ == '__main__':
     test_single_executor_source_contract()
     test_resumable_execution_economy_contract()
     test_evidence_earning_retry_and_decision_boundary_recovery()
+    test_dependency_applicability_guidance()
+    test_dependency_projection_boundaries()
     print('Continuous execution, single execution and plan integration contract: PASS')

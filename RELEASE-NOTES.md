@@ -1,3 +1,8 @@
+# 7.4.16
+
+- At planning/execution entry and material changes, distinguish genuinely simple linear plans from materially coupled prose or tables. For the latter derive and validate the minimum necessary declaration before using the existing dependency projection; absence never proves readiness or authority.
+- Reuse the current projection and qualified evidence; reconsider false dependencies and local resource blockers without weakening required integrated acceptance. No new scheduler, graph store, mandatory benchmark or behavioral efficacy claim.
+
 # 7.4.15
 
 - Preflight materially expensive shared artifact work through the actual acceptance entrypoint and exact expected/observed manifest path-role membership (same-count wrong-member negative), with one accountable owner and a bounded effect/verification frontier.

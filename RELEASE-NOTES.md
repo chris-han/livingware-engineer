@@ -1,3 +1,7 @@
+# 7.4.18
+
+- Make native Semantier Core dependency execution explicit for materially coupled governed plans, with one relevant capability check, actual supported command invocation, and reuse of its projection. Gate optional critical-path on the installed capability, otherwise reuse the same Livingware operator. No new Runtime API, scheduler, store, mandatory graph or finite-resource schedule.
+
 # 7.4.17
 
 - Add an optional, read-only estimated critical-path projection over the existing dependency graph. Report a dependency-only lower bound for a resolved necessary acyclic route with declared remaining durations and provenance; distinguish unknown or conditional routes, separate proof and resource conflicts, and preserve existing readiness and authority. No resource schedule or automatic dispatch.

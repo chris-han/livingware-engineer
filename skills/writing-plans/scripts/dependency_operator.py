@@ -59,7 +59,8 @@ def load(path, *, allow_prose=False):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("operation", choices=["derive", "validate", "ready", "next", "impact", "explain", "resume",
-                                              "init", "snapshot", "transition", "replace", "critical-path"])
+                                              "init", "snapshot", "transition", "replace", "critical-path",
+                                              "form", "compile"])
     parser.add_argument("plan")
     parser.add_argument("--before")
     parser.add_argument("--package")
@@ -68,6 +69,23 @@ def main():
     parser.add_argument("--change")
     args = parser.parse_args()
     try:
+        if args.operation in {"form", "compile"}:
+            from planning_compiler import compile_plan, form_plan
+            if any(x is not None for x in (args.before, args.package, args.source,
+                                           args.expect_revision, args.change)):
+                raise ValueError("formation/compilation accepts normalized JSON only")
+            if args.plan == "-":
+                content = sys.stdin.read()
+            elif Path(args.plan).suffix.lower() == ".json":
+                content = Path(args.plan).read_text(encoding="utf-8-sig")
+            else:
+                raise ValueError("formation/compilation requires a JSON file or stdin")
+            declared = json.loads(content, object_pairs_hook=unique_object)
+            result = form_plan(declared) if args.operation == "form" else compile_plan(declared)
+            print(json.dumps(result, sort_keys=True))
+            if result["status"] == "INVALID":
+                parser.exit(2)
+            return
         if args.operation in {"init", "transition", "replace"}:
             db = storage_path(args.plan)
             if db is None:

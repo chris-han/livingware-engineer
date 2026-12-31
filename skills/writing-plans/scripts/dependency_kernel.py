@@ -29,7 +29,8 @@ def groups(value):
     return result
 
 
-def calculate(snapshot):
+def calculate(snapshot, *, external_inputs=None):
+    """Project declared dependencies; optionally restrict optimistic external seeds."""
     revision = snapshot["revision"]
     if not isinstance(revision, str) or not revision.strip():
         raise ValueError("revision must identify this input snapshot")
@@ -122,7 +123,8 @@ def calculate(snapshot):
     # Optimistic least fixed point: seed externally unresolved inputs, never seed
     # a producer's effects merely because its task is done. Any remainder has
     # no grounded derivation within this catalog, even under that assumption.
-    possible = set(support) | unresolved
+    possible = set(support) | (unresolved if external_inputs is None else
+                                unresolved.intersection(ids(external_inputs)))
     changed = True
     while changed:
         prev_size = len(possible)

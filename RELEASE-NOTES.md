@@ -1,3 +1,8 @@
+# 7.4.20
+
+- Establish Git-first planned source handoff: commit and synchronize the exact checkpoint to its authorized remote, verify actual ref reachability and recipient fetch/lease acceptance before declaring delivery or retirement. Keep incomplete work on an authorized remote topic/review branch; ordinary local archive transfer is custody, not remote delivery. If remote access is unavailable, retain qualified recoverable custody and pending disposition without blocking independent development. Evidence-only workspaces retain their existing proportionate retirement path.
+- The existing advisory lifecycle helper distinguishes source handoff remote proof from local checkpoint and recipient ACK; no new authority, tracker, production release gate, force or scheduler.
+
 # 7.4.19
 
 - Extract the existing deterministic dependency projection into one portable, standard-library-only kernel and shared read-only operation selection. The bundled Livingware CLI and local SQLite custody retain their behavior.

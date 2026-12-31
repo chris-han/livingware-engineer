@@ -30,6 +30,36 @@ preserve the last durable atomic receipt, and transfer the exact lease with expl
 recipient acceptance before a handoff. Other work may continue. Coordination
 fallback, when defined by the project, is receipt only, never authority.
 
+
+## Git-first source handoff
+
+For a planned source handoff between execution owners or hosts, the sender first
+freezes the exact intended source (including reviewed uncommitted/untracked source,
+parent and child pins) as ordinary Git commits. Push the checkpoint to the correct
+authorized remote and verify actual remote ref/commit reachability; independently
+acceptable increments merge/synchronize the canonical target promptly, while
+incomplete or review-only work may remain on an exact authorized remote topic/PR
+branch. Neither a failing candidate nor data outside source-transfer authority
+belongs in main or an unauthorized remote merely to complete the handoff.
+
+The recipient fetches the actual remote checkpoint, verifies exact commit/tree,
+relevant preimages and child pins, and explicitly accepts the scoped mutation
+lease. Only then declare the planned source delivery and ownership transfer complete
+or retire the sender.
+A local commit, ZIP/archive/Library copy, message ACK or successful file transfer
+is not remote delivery. Use a normal Git push/fetch and readback, not force or
+a duplicate approval ceremony. If remote access or transfer authority is genuinely
+unavailable, or policy prohibits the needed push, preserve a verified local Git
+bundle/ref with precise source identity and blocker; an authorized recipient may
+continue from that qualified custody, but record `REMOTE_DELIVERY_PENDING` (or
+the expressly authorized local-only retained disposition), retain the sender's
+recoverable source without concurrent mutation, and identify the exact
+remote-delivery/retirement trigger.
+Do not hold independent DEV work for release-only qualification, invent authority
+or disclose protected data. An evidence-only temporary verification/staging
+workspace, with no implementation source handoff, needs only its actual durable
+evidence and accepted custody; do not require a source push, merge or PR for it.
+
 ## Terminal dispositions and crash reconciliation
 
 Separate task outcome from integration, lease and workspace state. A task can
@@ -44,7 +74,7 @@ just to clean it. For every terminal disposition, use the same closure sequence:
 | Active, unknown owner/status, pending review, live consumer or lock | HOLD or explicitly PRESERVE; report exact reason and responsible owner/retirement trigger |
 | Successful integration | Prove frozen and final required content on intended target and authorized remote; normal child-first pointer closure |
 | Abort/cancel/terminal failure | Preserve unique commits and required evidence via a verified durable ref or explicitly authorized repository evidence location; retain branch where unmerged |
-| Handoff | Verify recipient accepts the exact checkpoint/lease; retain live checkout if recipient requires it; otherwise retire the old owned workspace after dependencies resolve |
+| Handoff | Apply [Git-first source handoff](#git-first-source-handoff); verify exact applicable remote delivery and recipient acceptance; retain live checkout if needed or remote delivery remains pending; otherwise retire the old owned workspace after dependencies resolve |
 | Crash/interrupted cleanup | Reconcile only a known exact lease; prove its owner stopped, no live process/lock or dependent checkout, no unmerged unique evidence lost and no other worktree occupant; unknown stays HOLD |
 | Already retired | Revalidate exact absence, preserved evidence and branch disposition; no repeated remove or age-only prune |
 
@@ -89,7 +119,7 @@ Git or evidence itself and intentionally grants **no authority**; the executor
 must obtain these facts from the real owner and native controls. It returns an
 eligible next step, not actual deletion or completion. Use the table directly
 where the harness cannot run Python. Missing, stale or conflicting facts HOLD. The helper rejects blank/untrimmed identity fields, mixed path platforms and ambiguous dot segments; it compares lexical Windows paths case-insensitively and rejects an equivalent ordinary root. It cannot resolve filesystem links, junctions, short names, mount aliases or native ownership: those remain independently established before any removal.
-Do not create a second manifest merely to invoke the helper. The projection consists of `record.identity` (task_ref, owner_ref, group_ref, repository_root, common_dir, worktree_path, branch or null, base_commit, execution_commit, child_pins map), cleanup_authorized boolean, terminal outcome and intent (retire/preserve), and optional branch_policy=delete_integrated. `observed.identity` is freshly verified against the record. Supply explicit booleans for owner_stopped, no_live_consumers, unlocked, clean, unique_evidence_safe, children_closed, checkpoint_reachable, registered and path_exists; additionally integration_verified on success, handoff_accepted on handoff, removal_readback after removal, and branch_unused/branch_target_reachable before ordinary branch deletion. Run `python3 <skill-root>/scripts/worktree_lifecycle_decision.py` with this JSON projection on stdin. A successful helper exit is advisory; do not treat it as mutation or proof, and do not manufacture booleans to pass. After removal, revalidate the saved preflight checkpoint and fresh actual absence; never claim live clean state for an absent checkout.
+Do not create a second manifest merely to invoke the helper. The projection consists of `record.identity` (task_ref, owner_ref, group_ref, repository_root, common_dir, worktree_path, branch or null, base_commit, execution_commit, child_pins map), cleanup_authorized boolean, terminal outcome and intent (retire/preserve), optional handoff_kind=source/evidence_only (omitted means source on handoff; evidence_only requires actual no source transfer), and optional branch_policy=delete_integrated. Preserve a source handoff with pending remote delivery; no local custody transfer alone makes retirement eligible. `observed.identity` is freshly verified against the record. Supply explicit booleans for owner_stopped, no_live_consumers, unlocked, clean, unique_evidence_safe, children_closed, checkpoint_reachable, registered and path_exists; additionally integration_verified on success, handoff_accepted on handoff, remote_checkpoint_verified on source handoff (actual authorized remote readback and recipient fetch, not local reachability or ACK), removal_readback after removal, and branch_unused/branch_target_reachable before ordinary branch deletion. Run `python3 <skill-root>/scripts/worktree_lifecycle_decision.py` with this JSON projection on stdin. A successful helper exit is advisory; do not treat it as mutation or proof, and do not manufacture booleans to pass. After removal, revalidate the saved preflight checkpoint and fresh actual absence; never claim live clean state for an absent checkout.
 
 ## Optional backend, not a dependency
 

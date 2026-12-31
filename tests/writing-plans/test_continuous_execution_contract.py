@@ -293,6 +293,25 @@ def test_development_release_boundary_guidance():
         # Installed skills must carry the operative distinction even without source docs.
         assert "DEV" in entry and "publisher" in entry and "signing" in entry, skill
 
+
+def test_functional_acceptance_before_packaging_guidance():
+    """Static guidance must separate functional completion from installed-form claims."""
+    law = t("docs/mvl-laws.md").split("**Functional acceptance before packaging:**", 1)[1].split("**PRODUCTION RELEASE:**", 1)[0]
+    for phrase in ("shortest real supported authorized executable entrypoint",
+                   "does not imply a package build, local installation or signing predicate",
+                   "explicitly selected acceptance claim or actual changed behavior requires that form",
+                   "package identity", "protected native interfaces", "keep that qualification separate",
+                   "deferred or unverified", "Never claim installed/package readiness",
+                   "silently change binding acceptance", "bypass a platform protection"):
+        assert phrase in law, phrase
+    assert "do not add a package build or local installation goal by default" in t("skills/writing-plans/SKILL.md")
+    execution = t("skills/executing-plans/SKILL.md")
+    assert "do not wait for packaging or local installation unless" in execution
+    assert "leaving separate unverified package claims open" in execution
+    completion = t("skills/verification-before-completion/SKILL.md")
+    assert "may close without packaging or local installation" in completion
+    assert "never report installed-form acceptance from that DEV evidence" in completion
+
 def test_cross_boundary_escalation_guidance():
     """Static decision-table and conflict controls, not live agent behavior."""
     execution = t("skills/executing-plans/SKILL.md")

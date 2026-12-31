@@ -352,5 +352,8 @@ if __name__ == '__main__':
     test_attention_isolation_guidance()
     test_native_dependency_cli_guidance()
     test_development_release_boundary_guidance()
+    test_functional_acceptance_before_packaging_guidance()
     test_cross_boundary_escalation_guidance()
+    from test_planning_compiler import run_tests
+    run_tests()
     print('Continuous execution, single execution and plan integration contract: PASS')

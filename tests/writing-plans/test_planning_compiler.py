@@ -1,6 +1,9 @@
 """Portable compiler controls; fixture is synthetic, not a real release acceptance."""
+import io
 import json
 import sys
+import tempfile
+from contextlib import redirect_stdout, redirect_stderr
 from copy import deepcopy
 from pathlib import Path
 
@@ -8,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "skills" / "writing-plans" / "scripts"))
 from planning_compiler import compile_plan, form_plan
 from dependency_kernel import calculate
+import dependency_operator
 
 
 def fixture():
@@ -211,11 +215,67 @@ def test_parent_coverage_and_simple():
     invalid(s, "UNSUPPORTED_ACTION", formation=True)
 
 
+
+def call_cli(*args, stdin=""):
+    stdout, stderr = io.StringIO(), io.StringIO()
+    previous_argv, previous_stdin = sys.argv, sys.stdin
+    try:
+        sys.argv = ["dependency_operator.py", *args]
+        sys.stdin = io.StringIO(stdin)
+        with redirect_stdout(stdout), redirect_stderr(stderr):
+            try:
+                dependency_operator.main()
+                rc = 0
+            except SystemExit as exc:
+                rc = exc.code
+    finally:
+        sys.argv, sys.stdin = previous_argv, previous_stdin
+    return rc, stdout.getvalue(), stderr.getvalue()
+
+
+def test_readonly_cli_form_compile_and_invalid():
+    original = fixture()
+    rc, out, err = call_cli("form", "-", stdin=json.dumps(original))
+    assert rc == 0 and not err
+    formed = json.loads(out)
+    assert formed == form_plan(original)
+    rc, out, err = call_cli("compile", "-", stdin=json.dumps(formed["proposal"]))
+    assert rc == 0 and not err and json.loads(out) == compile_plan(formed["proposal"])
+    bad = deepcopy(formed["proposal"])
+    bad["packages"]["verify-windows"]["owner"] = "unknown"
+    rc, out, _ = call_cli("compile", "-", stdin=json.dumps(bad))
+    assert rc == 2 and "UNKNOWN_OWNER" in codes(json.loads(out), "ERROR")
+    rc, out, err = call_cli("compile", "-", stdin='{"revision":"a","revision":"b"}')
+    assert rc == 2 and not out and "duplicate key" in err
+    rc, out, err = call_cli("form", "-", "--expect-revision", "r1", stdin=json.dumps(original))
+    assert rc == 2 and not out and "normalized JSON only" in err
+
+
+def test_legacy_file_entrypoints():
+    # Real CLI file reads. Reuse legacy snapshot and graph-free Markdown contracts.
+    # No existing plan or task store is touched; only disposable fixture files.
+    formed = form_plan(fixture())
+    snapshot = formed["snapshot"]
+    with tempfile.TemporaryDirectory() as folder:
+        legacy = Path(folder) / "legacy.json"
+        legacy.write_text(json.dumps(snapshot), encoding="utf-8")
+        rc, out, err = call_cli("validate", str(legacy))
+        assert rc == 0 and not err and json.loads(out) == calculate(snapshot)
+        rc, out, err = call_cli("ready", str(legacy))
+        assert rc == 0 and not err and json.loads(out) == calculate(snapshot)
+        prose = Path(folder) / "simple.md"
+        prose.write_text("# Simple edit\nPerform the existing authorized edit.\n", encoding="utf-8")
+        for operation in ("validate", "ready", "critical-path"):
+            rc, out, err = call_cli(operation, str(prose))
+            assert rc == 0 and not err and json.loads(out)["status"] == "NOT_APPLICABLE"
+
+
 def run_tests():
     tests = [test_formation_and_independent_join, test_coarse_boundary_errors,
              test_selection_and_explicit_alternatives, test_authority_capability_and_action_site,
              test_evidence_version_and_conflict, test_resource_occupancy_not_false_dependency,
-             test_proof_not_execution_and_or_cycle, test_parent_coverage_and_simple]
+             test_proof_not_execution_and_or_cycle, test_parent_coverage_and_simple,
+             test_readonly_cli_form_compile_and_invalid, test_legacy_file_entrypoints]
     for test in tests:
         test()
     print(f"Planning compiler v1: {len(tests)} control families PASS (synthetic fixture; no execution)")

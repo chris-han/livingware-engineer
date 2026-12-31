@@ -246,6 +246,28 @@ def test_attention_isolation_guidance():
                    "continue independent authorized work", "No new coordination owner"):
         assert phrase in rule, phrase
 
+
+def test_native_dependency_cli_guidance():
+    """Native command routing source contract, not a live Runtime integration test."""
+    planning = t("skills/writing-plans/SKILL.md")
+    execution = t("skills/executing-plans/SKILL.md")
+    reference = t("skills/writing-plans/references/computational-dependencies.md")
+    for skill in (planning, execution):
+        assert "#native-core-cli" in skill
+        assert "invoke" in skill
+    for text in ("semantier-cli core knowledge capabilities",
+                 "semantier-cli core operations validate <governed-plan>",
+                 "semantier-cli core operations ready <governed-plan>",
+                 "semantier-cli core operations next <governed-plan>",
+                 "semantier-cli core operations impact <governed-plan> --before <prior-plan>",
+                 "semantier-cli core operations explain <governed-plan> --package <id>",
+                 "semantier-cli core operations resume <governed-plan>",
+                 "operations.critical-path", "same authoritative input",
+                 "already returns the ready frontier", "not to bypass",
+                 "once", "do not repeat the same projection", "transitional compatibility",
+                 "not an independent Core solver", "without duplicating algorithms"):
+        assert text in reference, text
+
 if __name__ == '__main__':
     test_contract()
     test_plan_integration_authority_contract()
@@ -256,4 +278,5 @@ if __name__ == '__main__':
     test_dependency_applicability_guidance()
     test_dependency_projection_boundaries()
     test_attention_isolation_guidance()
+    test_native_dependency_cli_guidance()
     print('Continuous execution, single execution and plan integration contract: PASS')

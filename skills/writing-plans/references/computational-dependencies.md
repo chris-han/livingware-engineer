@@ -18,6 +18,8 @@ Livingware independently owns the full generic software-engineering method and i
 
 One canonical MIT-licensed pure dependency kernel and contract fixture are maintained in Livingware; the bundled operator supplies its local CLI/input and existing SQLite custody. Another product may carry an independent fixed source copy with its own scoped adapter, without duplicating algorithms or requiring Livingware installation at runtime. A shared calculation does not grant authority, mutate another owner's store or imply a scheduler.
 
+When genuinely coupled normalized action, capability, owner/environment and evidence contracts are available, the optional [portable planning compiler v1](planning-compiler-contract-v1.md) can form a source-bound proposal or verify a declared catalog before adopting it through the existing accountable plan owner. Use the bundled read-only `form`/`compile` commands; a simple task remains graph-free, and a proposal does not activate a plan.
+
 ## Native Core CLI
 
 In an explicitly appropriate Semantier native host or governed project context, an equivalent Core operation may be consumed instead of the bundled Livingware operator, if the actual installed capability and contract are verified. This is not a mandatory dependency for generic engineering. When relevant and not already established for the current installation, run `semantier-cli core knowledge capabilities` once; refresh only when actual capability/version or relevant environment changes. Invoke the advertised native operation against the same authoritative input and use its returned result, not prose reconstruction. Use the actual governed repository-relative plan reference under its existing owner.

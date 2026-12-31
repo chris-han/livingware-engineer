@@ -1,0 +1,262 @@
+{
+  "contract_version": 1,
+  "revision": "v227-regression-r7",
+  "source": "Synthetic normalized replay of V227 generic-integrate boundary; not original acceptance evidence",
+  "mode": "coupled",
+  "goal": [
+    [
+      "live-chat/integrated@r7"
+    ]
+  ],
+  "properties": {
+    "source/candidate@r7": {
+      "source": "fixture frozen source pin",
+      "version": "r7",
+      "kind": "external"
+    },
+    "live-chat/windows@r7": {
+      "source": "Windows-native acceptance contract",
+      "version": "r7",
+      "kind": "deliverable"
+    },
+    "live-chat/linux@r7": {
+      "source": "Linux-owned integration acceptance contract",
+      "version": "r7",
+      "kind": "deliverable"
+    },
+    "live-chat/integrated@r7": {
+      "source": "exact two-lane source-bound join",
+      "version": "r7",
+      "kind": "deliverable"
+    },
+    "optional/help@r7": {
+      "source": "independent documentation option, not selected",
+      "version": "r7",
+      "kind": "deliverable"
+    }
+  },
+  "owners": {
+    "win-owner": {
+      "source": "fixture owner binding",
+      "capabilities": [
+        "windows-test"
+      ],
+      "environments": [
+        "windows"
+      ]
+    },
+    "linux-owner": {
+      "source": "fixture owner binding",
+      "capabilities": [
+        "linux-test"
+      ],
+      "environments": [
+        "linux"
+      ]
+    },
+    "integrator": {
+      "source": "fixture owner binding",
+      "capabilities": [
+        "join",
+        "docs"
+      ],
+      "environments": [
+        "git"
+      ]
+    }
+  },
+  "environments": {
+    "windows": {
+      "source": "fixture native Windows lane",
+      "capabilities": [
+        "windows-test"
+      ],
+      "resources": [
+        "belfast:test-window"
+      ]
+    },
+    "linux": {
+      "source": "fixture Linux lane",
+      "capabilities": [
+        "linux-test"
+      ],
+      "resources": [
+        "linux:test-lane"
+      ]
+    },
+    "git": {
+      "source": "fixture integration lane",
+      "capabilities": [
+        "join",
+        "docs"
+      ],
+      "resources": [
+        "integration:git"
+      ]
+    }
+  },
+  "actions": {
+    "win-check": {
+      "source": "fixture Windows acceptance",
+      "capabilities": [
+        "windows-test"
+      ],
+      "produces": [
+        "live-chat/windows@r7"
+      ],
+      "requires": [
+        [
+          "source/candidate@r7"
+        ]
+      ],
+      "acceptance": [],
+      "reads": [
+        "source/candidate@r7"
+      ],
+      "writes": [
+        "belfast:test-window"
+      ],
+      "resources": [
+        "belfast:test-window"
+      ]
+    },
+    "linux-check": {
+      "source": "fixture Linux acceptance",
+      "capabilities": [
+        "linux-test"
+      ],
+      "produces": [
+        "live-chat/linux@r7"
+      ],
+      "requires": [
+        [
+          "source/candidate@r7"
+        ]
+      ],
+      "acceptance": [],
+      "reads": [
+        "source/candidate@r7"
+      ],
+      "writes": [
+        "linux:test-lane"
+      ],
+      "resources": [
+        "linux:test-lane"
+      ]
+    },
+    "join": {
+      "source": "fixture exact same-candidate join",
+      "capabilities": [
+        "join"
+      ],
+      "produces": [
+        "live-chat/integrated@r7"
+      ],
+      "requires": [
+        [
+          "live-chat/windows@r7"
+        ],
+        [
+          "live-chat/linux@r7"
+        ]
+      ],
+      "acceptance": [],
+      "reads": [
+        "live-chat/windows@r7",
+        "live-chat/linux@r7"
+      ],
+      "writes": [
+        "integration:git"
+      ],
+      "resources": [
+        "integration:git"
+      ]
+    },
+    "docs": {
+      "source": "fixture unrelated docs",
+      "capabilities": [
+        "docs"
+      ],
+      "produces": [
+        "optional/help@r7"
+      ],
+      "requires": [],
+      "acceptance": [],
+      "reads": [],
+      "writes": [],
+      "resources": []
+    }
+  },
+  "bindings": {
+    "verify-windows": {
+      "source": "fixture Windows work binding",
+      "check": "Observe native Windows acceptance on same candidate",
+      "action": "win-check",
+      "owner": "win-owner",
+      "environment": "windows",
+      "authority": {
+        "authorized": true,
+        "ref": "fixture scoped grant: Windows"
+      }
+    },
+    "verify-linux": {
+      "source": "fixture Linux work binding",
+      "check": "Observe Linux-owned acceptance on same candidate",
+      "action": "linux-check",
+      "owner": "linux-owner",
+      "environment": "linux",
+      "authority": {
+        "authorized": true,
+        "ref": "fixture scoped grant: Linux"
+      }
+    },
+    "integrate": {
+      "source": "fixture integration binding",
+      "check": "Verify actual two-lane evidence on exact source",
+      "action": "join",
+      "owner": "integrator",
+      "environment": "git",
+      "authority": {
+        "authorized": true,
+        "ref": "fixture scoped grant: join"
+      }
+    },
+    "optional-docs": {
+      "source": "fixture docs binding",
+      "check": "Read back documentation",
+      "action": "docs",
+      "owner": "integrator",
+      "environment": "git",
+      "authority": {
+        "authorized": true,
+        "ref": "fixture scoped grant: docs"
+      }
+    }
+  },
+  "facts": {
+    "source/candidate@r7": [
+      {
+        "property": "source/candidate@r7",
+        "version": "r7",
+        "ref": "fixture frozen source receipt",
+        "status": "SATISFIED"
+      }
+    ]
+  },
+  "occupied": [],
+  "decompositions": {
+    "generic-integrate": {
+      "source": "fixture prior coarse package, explicit owner-supplied split",
+      "goal": [
+        [
+          "live-chat/integrated@r7"
+        ]
+      ],
+      "children": [
+        "verify-windows",
+        "verify-linux",
+        "integrate"
+      ]
+    }
+  }
+}

@@ -1,8 +1,8 @@
 # Expensive artifact execution: preflight, evidence frontier, and sealed reuse
 
 Load only before a materially expensive shared build/sign/install/integration
-run, or when repeating scans, per-file hashing or acceptance work is a demonstrated
-cost. This refines [Verification Ordering Economy](../../../docs/verification-impact-analysis-v1.md#marginal-assurance-across-delivery-stages)
+run or materially expensive target-specific runtime/model test, or when repeating
+scans, per-file hashing or acceptance work is a demonstrated cost. This refines [Verification Ordering Economy](../../../docs/verification-impact-analysis-v1.md#marginal-assurance-across-delivery-stages)
 and [execution economics](execution-economics.md); it is not another task registry,
 CI service, protected policy, permission, or universal approval gate.
 
@@ -24,6 +24,18 @@ CI service, protected policy, permission, or universal approval gate.
    Distinguish fixture preflight from the acceptance properties introduced by
    later transformation. Do not pre-run full UAT, sign, install, or create
    consequential effects solely to test a path assertion.
+   When native dependency or runtime feasibility can invalidate a costly run,
+   bind the exact current dependency lock/resolved versions, target OS/architecture,
+   relevant ABI, actual toolchain/runtime and effective capability (including
+   loader/driver/backend when applicable). Reuse a qualified environment and its
+   evidence; acquire only genuinely missing authorized inputs. Test the smallest
+   real native import/loader/backend capability first, without loading model weights
+   if the question is independent of them. A no-weight probe does not qualify model
+   behavior. Select supported hardware-specific optimizations or a verified scoped
+   fallback from the actual target capability; a limitation on one target is not
+   a global downgrade decision. Retain the required functional outcome and protected
+   limits. Do not make this a full machine inventory, repeated environment setup or
+   production gate for ordinary portable development.
 3. Compare the **exact normalized logical path → role set** owned by the
    authoritative manifest to independently observed actual members. Reject
    missing, additional, duplicate, aliased, wrong-role or same-count wrong
